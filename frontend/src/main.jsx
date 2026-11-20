@@ -3,6 +3,11 @@ import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.jsx'
 
+
+// ========================
+// use App.jsx to decide which page to show based on the URL
+// ========================
+
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <App />

@@ -1,0 +1,21 @@
+# Dependencies (both frontend and backend)
+node_modules/
+vendor/
+
+# Production builds
+dist/
+build/
+
+# Environment variables & secrets (DB passwords, API keys)
+.env
+.env.*
+!.env.example
+
+# macOS & Editor clutter
+.DS_Store
+.vscode/
+.idea/
+
+# Logs
+*.log
+npm-debug.log*
