@@ -61,3 +61,56 @@
   object-fit: cover;
   display: block;
 }
+
+
+
+/* ================ The Oval place holder for profil pic ================ */
+
+
+
+.profile-container {
+  max-width: 1120px;
+  width: 92%;
+  margin: 0 auto;
+}
+
+
+.avatar-wrapper {
+  display: flex;
+  justify-content: center;
+}
+
+
+.profile-oval {
+  width: 175px;
+  height: 205px;
+  border-radius: 50%; /* Creates a smooth oval when width != height */
+  border: 6px solid #ffffff;
+  background-color: #f7a8a4;
+  margin-top: -115px; /* Overlaps the bottom half of the campus banner */
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s ease;
+}
+
+.profile-oval:hover {
+  transform: scale(1.02);
+}
+
+
+.profile-oval-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Crops any uploaded photo cleanly inside the oval */
+}
+
+.upload-hint {
+  color: #ffffff;
+  font-family: "Garamond", "Georgia", "Times New Roman", serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+}

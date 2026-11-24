@@ -32,94 +32,94 @@ function LandingPage() {
   };
 
 
-return (
+  return (
     <>
-    {/* ================ Header ================ */}
-    <header className="header">
-        <div className="header-left">
-        <img src={mcgillShield} alt="McGill University Shield" className="mcgill-shield" />
-        <span className="brand-title">WeLink</span>
-        </div>
-
-        <span className="header-right">Fall 2026</span>
-    </header>
-
-    {/* ================ Campus Banner ================ */}
-    <div className="campus-banner">
-        <img src={mcgillBanner} alt="McGill University banner" className="mcgill-banner" />
-    </div>
-
-    {/* ================ Main Body ================ */}
-    <main className="hero-container">
-        <div className="hero-left">
-          <h1>Your McGill life, all in one place</h1>
-          <p>Find study groups, join your class chats, meet people and find housing.</p>
-
-          <div className="feature-list">
-            {features.map((item) => (
-              <section className="feature" key={item.title}>
-                <div className="pill-left">
-                  <img src={item.icon} alt={`${item.title} icon`} className="pill-icon" />
-                  <b>{item.title}</b>
-                </div>
-                <span>{item.desc}</span>
-              </section>
-            ))}
+      {/* ================ Header ================ */}
+      <header className="header">
+          <div className="header-left">
+          <img src={mcgillShield} alt="McGill University Shield" className="mcgill-shield" />
+          <span className="brand-title">WeLink</span>
           </div>
-        </div>
 
-        {/* Right: Static Login / Create Account Card */}
-        <div className="auth-card">
+          <span className="header-right">Fall 2026</span>
+      </header>
 
-            <h2 className="auth-title">
-            {isRegisterMode ? 'Create an account' : 'Log in'}
-            </h2>
+      {/* ================ Campus Banner ================ */}
+      <div className="campus-banner">
+          <img src={mcgillBanner} alt="McGill University banner" className="mcgill-banner" />
+      </div>
 
-            <form className="auth-form" onSubmit={handleLogin}>
-                <input
-                type="email"
-                placeholder="McGill email"
-                className="auth-input"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                required
-                />
-                <input
-                type="text"
-                placeholder="Student ID"
-                className="auth-input"
-                value={studentId}
-                onChange={(e) => setStudentId(e.target.value)}
-                required
-                />
-                <input
-                type="password"
-                placeholder="Password"
-                className="auth-input"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                required
-                />
+      {/* ================ Main Body ================ */}
+      <main className="hero-container">
+          <div className="hero-left">
+            <h1>Your McGill life, all in one place</h1>
+            <p>Find study groups, join your class chats, meet people and find housing.</p>
 
-                <button type="submit" className="auth-submit-btn">
-                {isRegisterMode ? 'Sign up' : 'Log in'}
-                </button>
-            </form>
-            
-            <p className="auth-switch">
-                {isRegisterMode ? 'Already have an account? ' : 'New here? '}
-                <button
-                type="button"
-                className="auth-switch-link"
-                onClick={() => setIsRegisterMode(!isRegisterMode)}
-                >
-                {isRegisterMode ? 'Log in' : 'Create an account'}
-                </button>
-            </p>
-        </div>
-    </main>
+            <div className="feature-list">
+              {features.map((item) => (
+                <section className="feature" key={item.title}>
+                  <div className="pill-left">
+                    <img src={item.icon} alt={`${item.title} icon`} className="pill-icon" />
+                    <b>{item.title}</b>
+                  </div>
+                  <span>{item.desc}</span>
+                </section>
+              ))}
+            </div>
+          </div>
+
+          {/* Right: Static Login / Create Account Card */}
+          <div className="auth-card">
+
+              <h2 className="auth-title">
+              {isRegisterMode ? 'Create an account' : 'Log in'}
+              </h2>
+
+              <form className="auth-form" onSubmit={handleLogin}>
+                  <input
+                  type="email"
+                  placeholder="McGill email"
+                  className="auth-input"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  required
+                  />
+                  <input
+                  type="text"
+                  placeholder="Student ID"
+                  className="auth-input"
+                  value={studentId}
+                  onChange={(e) => setStudentId(e.target.value)}
+                  required
+                  />
+                  <input
+                  type="password"
+                  placeholder="Password"
+                  className="auth-input"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  required
+                  />
+
+                  <button type="submit" className="auth-submit-btn">
+                  {isRegisterMode ? 'Sign up' : 'Log in'}
+                  </button>
+              </form>
+              
+              <p className="auth-switch">
+                  {isRegisterMode ? 'Already have an account? ' : 'New here? '}
+                  <button
+                  type="button"
+                  className="auth-switch-link"
+                  onClick={() => setIsRegisterMode(!isRegisterMode)}
+                  >
+                  {isRegisterMode ? 'Log in' : 'Create an account'}
+                  </button>
+              </p>
+          </div>
+      </main>
     </>
-);
+  );
 }
 
 

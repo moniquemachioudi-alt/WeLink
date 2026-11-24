@@ -1,45 +1,51 @@
 import React, { useState } from 'react';
-import './LandingPage.css';
-import mcgillShield from '../images/shield.png';
+import './MyProfile.css';
+import Navbar from '../components/Navbar'; // 1. Import it at the top
 import mcgillBanner from '../images/banner1.png';
+import mcgillShield from '../images/shield.png';
 
-// Icons for the landing page
-import connectIcon from '../images/connect.png';
-import chatIcon from '../images/chat1.png';
-import marketIcon from '../images/market.png';
 
-const features = [
-{ title: 'Connect', desc: 'Class, hobbies, clubs', icon: connectIcon },
-{ title: 'Class chats', desc: 'Join a class chat with a code', icon: chatIcon },
-{ title: 'Marketplace', desc: 'Buy, sell, lease', icon: marketIcon },
-];
+function MyProfile() {
+  const [avatarUrl, setAvatarUrl] = useState(null);
 
-function LandingPage() {
-const [isRegisterMode, setIsRegisterMode] = useState(false);
+  const handleImageUpload = (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      setAvatarUrl(URL.createObjectURL(file));
+    }
+  };
 
-return (
+  return (
     <>
-    {/* ================ Header ================ */}
-    <header className="header">
-        <div className="header-left">
-        <img src={mcgillShield} alt="McGill University Shield" className="mcgill-shield" />
-        <span className="brand-title">WeLink</span>
-        </div>
-
-        <span className="header-right">Fall 2026</span>
-    </header>
+    {/* No need for header here, it is in NavBar.jsx */}
+    {/* Import the nav bar here */}
+    <Navbar avatarUrl={avatarUrl} />
 
     {/* ================ Campus Banner ================ */}
     <div className="campus-banner">
         <img src={mcgillBanner} alt="McGill University banner" className="mcgill-banner" />
     </div>
 
-    {/* ================ Main Body ================ */}
-    <main className="hero-container">
-        <p> Test </p>
+    {/* ================ The Oval place holder for profil ================ */}
+    <main className="profile-container">
+      <div className="avatar-wrapper">
+        <label className="profile-oval" title="Click to upload profile photo">
+          {avatarUrl ? (
+            <img src={avatarUrl} alt="Profile" className="profile-oval-img" />
+          ) : (
+            <span className="upload-hint">+ Photo</span>
+          )}
+          <input
+            type="file"
+            accept="image/*"
+            onChange={handleImageUpload}
+            hidden
+          />
+        </label>
+      </div>
     </main>
     </>
-);
+  );
 }
 
-export default LandingPage;
+export default MyProfile;
