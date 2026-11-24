@@ -1,7 +1,10 @@
 import React, { useState } from 'react';
+
+import { useNavigate } from 'react-router-dom';
+
 import './LandingPage.css';
 import mcgillShield from '../images/shield.png';
-import mcgillBanner from '../images/banner.jpg';
+import mcgillBanner from '../images/banner1.png';
 
 // Icons for the landing page
 import connectIcon from '../images/connect.png';
@@ -15,7 +18,19 @@ const features = [
 ];
 
 function LandingPage() {
-const [isRegisterMode, setIsRegisterMode] = useState(false);
+  const [isRegisterMode, setIsRegisterMode] = useState(false);
+  const [email, setEmail] = useState('');
+  const [studentId, setStudentId] = useState('');
+  const [password, setPassword] = useState('');
+
+  const navigate = useNavigate();
+
+  const handleLogin = (e) => {
+    e.preventDefault();
+    // Later, send { email, studentId, password } to your teammate's SQL backend here
+    navigate('/profile');
+  };
+
 
 return (
     <>
@@ -55,34 +70,58 @@ return (
 
         {/* Right: Static Login / Create Account Card */}
         <div className="auth-card">
+
             <h2 className="auth-title">
             {isRegisterMode ? 'Create an account' : 'Log in'}
             </h2>
 
-            <form className="auth-form" onSubmit={(e) => e.preventDefault()}>
-            <input type="email" placeholder="McGill email" className="auth-input" required />
-            <input type="text" placeholder="Student ID" className="auth-input" required />
-            <input type="password" placeholder="Password" className="auth-input" required />
+            <form className="auth-form" onSubmit={handleLogin}>
+                <input
+                type="email"
+                placeholder="McGill email"
+                className="auth-input"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
+                />
+                <input
+                type="text"
+                placeholder="Student ID"
+                className="auth-input"
+                value={studentId}
+                onChange={(e) => setStudentId(e.target.value)}
+                required
+                />
+                <input
+                type="password"
+                placeholder="Password"
+                className="auth-input"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                required
+                />
 
-            <button type="submit" className="auth-submit-btn">
+                <button type="submit" className="auth-submit-btn">
                 {isRegisterMode ? 'Sign up' : 'Log in'}
-            </button>
+                </button>
             </form>
-
+            
             <p className="auth-switch">
-            {isRegisterMode ? 'Already have an account? ' : 'New here? '}
-            <button
+                {isRegisterMode ? 'Already have an account? ' : 'New here? '}
+                <button
                 type="button"
                 className="auth-switch-link"
                 onClick={() => setIsRegisterMode(!isRegisterMode)}
-            >
+                >
                 {isRegisterMode ? 'Log in' : 'Create an account'}
-            </button>
+                </button>
             </p>
         </div>
     </main>
     </>
 );
 }
+
+
 
 export default LandingPage;

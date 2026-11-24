@@ -4,6 +4,7 @@ import LandingPage from './pages/LandingPage.jsx';
 import LoginPage from './pages/LoginPage.jsx';
 import Marketplace from './pages/Marketplace.jsx';
 import MyProfile from './pages/MyProfile.jsx';
+// import MyChats from './pages/MyChats.jsx';
 
 import './App.css'
 
@@ -18,20 +19,13 @@ function App() {
 
   return (
     <BrowserRouter>
-    
-      {/* <nav>
-        <Link to="/">LoginPage </Link>
-      </nav> */}
-
-
       <Routes>
         <Route path="/" element={<LandingPage />} />
-        <Route path="/login" element={<LoginPage />} />
+        <Route path="/profile" element={<MyProfile />} />
         <Route path="/connect" element={<Connect />} />
         <Route path="/marketplace" element={<Marketplace />} />
+        {/* <Route path="/chats" element={<MyChats />} /> */}
       </Routes>
-
-
     </BrowserRouter>
   )
 

@@ -1,34 +1,38 @@
 import React from 'react';
+import { NavLink } from 'react-router-dom';
+import mcgillShield from '../images/shield.png';
+import './Navbar.css';
 
-// 1. Standalone Navbar Component (easy to move to Navbar.jsx later)
+const navItems = [
+  { label: 'Connect', path: '/connect' },
+  { label: 'MyChats', path: '/chats' },
+  { label: 'Marketplace', path: '/marketplace' },
+  { label: 'MyProfile', path: '/profile' },
+];
+
 function Navbar() {
   return (
-    <nav
-      style={{
-        display: 'flex',
-        justifyContent: 'space-between',
-        alignItems: 'center',
-        padding: '1rem 2rem',
-        borderBottom: '1px solid #ddd',
-      }}
-    >
-      {/* Logo / Brand */}
-      <a href="/" style={{ fontWeight: 'bold', textDecoration: 'none', color: 'inherit' }}>
-        MyBrand
-      </a>
-
-      {/* Navigation Links */}
-      <div style={{ display: 'flex', gap: '1.5rem' }}>
-        <a href="#features" style={{ textDecoration: 'none', color: 'inherit' }}>Features</a>
-        <a href="#about" style={{ textDecoration: 'none', color: 'inherit' }}>About</a>
-        <a href="#contact" style={{ textDecoration: 'none', color: 'inherit' }}>Contact</a>
+    <header className="header">
+      <div className="header-left">
+        <img src={mcgillShield} alt="McGill University Shield" className="mcgill-shield" />
+        <span className="brand-title">WeLink</span>
+        <span className="header-divider">|</span>
+        <span className="header-term">Fall 2026</span>
       </div>
 
-      {/* Action Button */}
-      <button onClick={() => alert('Sign up clicked!')}>
-        Sign Up
-      </button>
-    </nav>
+      <nav className="header-nav">
+        {navItems.map((item) => (
+          <NavLink
+            key={item.path}
+            to={item.path}
+            className={({ isActive }) => (isActive ? 'nav-pill active' : 'nav-pill')}
+          >
+            {item.label}
+          </NavLink>
+        ))}
+      </nav>
+    </header>
   );
 }
 
+export default Navbar;
