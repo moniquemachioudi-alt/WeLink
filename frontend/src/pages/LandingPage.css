@@ -1,0 +1,213 @@
+/* ================ Header ================ */
+.header {
+  width: 100%;
+  height: 100px;
+  background-color: #bd2b26;
+  color: #ffffff;
+  font-family: "Garamond", "Georgia", "Times New Roman", serif;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 36px;
+  box-sizing: border-box;
+}
+
+.header-left {
+  /* display: flex; */
+  align-items: center;
+  gap: 14px;
+  flex:1;
+}
+
+.mcgill-shield {
+  height: 30px;
+  width: auto;
+  object-fit: contain;
+}
+
+.brand-title {
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+.header-right {
+  font-size: 1.5rem;
+  font-weight: 400;
+}
+
+/* ================ Campus Banner ================ */
+.campus-banner {
+  width: 100%;
+  height: 150px;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+.mcgill-banner {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ================ Main Body ================ */
+.hero-container {
+  max-width: 1000px;
+  width: 90%;
+  margin: 45px auto;      /* space between container and header h1 */
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start; /* match the height bt login and h1 */
+  gap: 44px;
+  text-align: left;
+}
+
+.hero-container h1 {
+  font-family: "Garamond", "Georgia", "Times New Roman", serif;
+  color: #bd2b26;
+  font-size: 2.7rem;
+  line-height: 1.2;
+  margin-bottom: 6px;
+  margin-top: 0;
+}
+
+.hero-container p {
+  max-width: 540px;
+  font-family: "Victor Mono", "Cascadia Code", serif;
+  color: #6f6f6f;
+  font-size: 1.15rem;
+  line-height: 1.4;
+  margin-bottom: 5px;
+}
+
+/* ================ Side-by-Side Split ================ */
+.bottom-split {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 44px;
+}
+
+/* Left Feature Pills */
+.feature-list {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.feature {
+  background-color: #df8380;
+  color: #ffffff;
+  font-family: "Garamond", "Georgia", "Times New Roman", serif;
+  border-radius: 999px;
+  padding: 13px 36px;    /* adjust the height and width of the red box */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  user-select: none;
+}
+
+.feature b {
+  font-size: 1.35rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.feature span {
+  font-size: 0.9rem;
+  text-align: right;
+  max-width: 200px;
+  line-height: 1.3;
+}
+
+.pill-left {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.pill-icon {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  flex-shrink: 0;
+  transform: scale(1.2);
+}
+
+/* Right Login / Register Card */
+.auth-card {
+  width: 310px;
+  flex-shrink: 0;
+  background-color: #fbe9e8;
+  border: 2px solid #f0c2c0;
+  border-radius: 28px;
+  padding: 26px 22px;
+  box-sizing: border-box;
+  text-align: center;
+  font-family: "Garamond", "Georgia", "Times New Roman", serif;
+}
+
+.auth-title {
+  margin: 0 0 18px 0;
+  font-size: 1.7rem;
+  font-weight: 400;
+  color: #222222;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.auth-input {
+  width: 100%;
+  padding: 11px 18px;
+  border-radius: 999px;
+  border: 1.5px solid #cccccc;
+  background-color: #ffffff;
+  font-family: inherit;
+  font-size: 1rem;
+  box-sizing: border-box;
+  outline: none;
+}
+
+.auth-input:focus {
+  border-color: #bd2b26;
+}
+
+.auth-submit-btn {
+  margin-top: 6px;
+  width: 100%;
+  padding: 11px;
+  border-radius: 999px;
+  border: none;
+  background-color: #bd2b26;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.auth-submit-btn:hover {
+  background-color: #9e221e;
+}
+
+.auth-switch {
+  margin: 16px 0 0 0;
+  font-size: 0.95rem;
+  color: #444444;
+}
+
+.auth-switch-link {
+  background: none;
+  border: none;
+  padding: 0;
+  color: #1a73e8;
+  text-decoration: underline;
+  font-family: inherit;
+  font-size: inherit;
+  cursor: pointer;
+}

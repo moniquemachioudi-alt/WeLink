@@ -1,53 +1,88 @@
 import React, { useState } from 'react';
 import './LandingPage.css';
-// import heroBg from './src/images/mcgillUniLogo.png'; // Import your local image
-// frontend/src/images/mcgillUniLogo.png
-import heroBg from '.././images/mcgillUniLogo.png';
+import mcgillShield from '../images/shield.png';
+import mcgillBanner from '../images/banner.jpg';
 
+// Icons for the landing page
+import connectIcon from '../images/connect.png';
+import chatIcon from '../images/chat1.png';
+import marketIcon from '../images/market.png';
 
+const features = [
+{ title: 'Connect', desc: 'Class, hobbies, clubs', icon: connectIcon },
+{ title: 'Class chats', desc: 'Join a class chat with a code', icon: chatIcon },
+{ title: 'Marketplace', desc: 'Buy, sell, lease', icon: marketIcon },
+];
 
 function LandingPage() {
-    const bannerStyle = {
-        
-    };
+const [isRegisterMode, setIsRegisterMode] = useState(false);
 
-  return (
-    <main>
-        <div>
-
+return (
+    <>
+    {/* ================ Header ================ */}
+    <header className="header">
+        <div className="header-left">
+        <img src={mcgillShield} alt="McGill University Shield" className="mcgill-shield" />
+        <span className="brand-title">WeLink</span>
         </div>
-        <section class="hero-banner" style={bannerStyle}>
-            <div class="hero-content">
-            {/* <h1>WeLink</h1> */}
-            <h1>Your McGill life, all in one place</h1>
-            <p>Find study groups, join your class chats, meet people and find housing.</p>
 
-                <div>
-                    <b>Connect</b>
+        <span className="header-right">Fall 2026</span>
+    </header>
+
+    {/* ================ Campus Banner ================ */}
+    <div className="campus-banner">
+        <img src={mcgillBanner} alt="McGill University banner" className="mcgill-banner" />
+    </div>
+
+    {/* ================ Main Body ================ */}
+    <main className="hero-container">
+        <div className="hero-left">
+          <h1>Your McGill life, all in one place</h1>
+          <p>Find study groups, join your class chats, meet people and find housing.</p>
+
+          <div className="feature-list">
+            {features.map((item) => (
+              <section className="feature" key={item.title}>
+                <div className="pill-left">
+                  <img src={item.icon} alt={`${item.title} icon`} className="pill-icon" />
+                  <b>{item.title}</b>
                 </div>
+                <span>{item.desc}</span>
+              </section>
+            ))}
+          </div>
+        </div>
 
-                <div>
-                    <b>Class chats</b>
-                </div>
+        {/* Right: Static Login / Create Account Card */}
+        <div className="auth-card">
+            <h2 className="auth-title">
+            {isRegisterMode ? 'Create an account' : 'Log in'}
+            </h2>
 
-                <div>
-                     <b>Marketplace</b>
-                </div>
+            <form className="auth-form" onSubmit={(e) => e.preventDefault()}>
+            <input type="email" placeholder="McGill email" className="auth-input" required />
+            <input type="text" placeholder="Student ID" className="auth-input" required />
+            <input type="password" placeholder="Password" className="auth-input" required />
 
+            <button type="submit" className="auth-submit-btn">
+                {isRegisterMode ? 'Sign up' : 'Log in'}
+            </button>
+            </form>
 
-            <a href="#signup" class="cta-button">Login</a>
-            </div>
-        </section>
-
+            <p className="auth-switch">
+            {isRegisterMode ? 'Already have an account? ' : 'New here? '}
+            <button
+                type="button"
+                className="auth-switch-link"
+                onClick={() => setIsRegisterMode(!isRegisterMode)}
+            >
+                {isRegisterMode ? 'Log in' : 'Create an account'}
+            </button>
+            </p>
+        </div>
     </main>
-
-
-
-
-)
-
-
-
+    </>
+);
 }
 
-export default LandingPage
+export default LandingPage;
