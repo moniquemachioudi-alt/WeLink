@@ -1,38 +1,49 @@
 /* ================ Header ================ */
 .header {
   width: 100%;
-  height: 100px;
+  height: 66px;
   background-color: #bd2b26;
   color: #ffffff;
   font-family: "Garamond", "Georgia", "Times New Roman", serif;
   display: flex;
-  justify-content: space-between;
+  /* justify-content: space-between; */
+  justify-content: flex-start; /* make space between WeLink and Fall 2026 */
   align-items: center;
   padding: 0 36px;
   box-sizing: border-box;
+  gap: 16px; /* make space between WeLink and Fall 2026 */
 }
 
 .header-left {
-  /* display: flex; */
+  display: flex;
   align-items: center;
   gap: 14px;
-  flex:1;
+  /* flex: 1; */
 }
 
 .mcgill-shield {
-  height: 30px;
+  height: 22px;
   width: auto;
   object-fit: contain;
 }
 
 .brand-title {
-  font-size: 1.8rem;
+  font-size: 1.5rem;
   font-weight: 700;
+  /* margin: 45px auto;  */
 }
 
 .header-right {
   font-size: 1.5rem;
   font-weight: 400;
+  display: flex;
+  align-items: center;
+  gap: 16px; 
+}
+
+.header-right::before {
+  content: "|";
+  opacity: 0.7;
 }
 
 /* ================ Campus Banner ================ */
