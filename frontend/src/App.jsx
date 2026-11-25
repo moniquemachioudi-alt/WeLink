@@ -1,7 +1,7 @@
 import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
 import Connect from './pages/Connect.jsx'
 import LandingPage from './pages/LandingPage.jsx';
-import LoginPage from './pages/LoginPage.jsx';
+import LoginPage from './pages/Registration.jsx';
 import Marketplace from './pages/Marketplace.jsx';
 import MyProfile from './pages/MyProfile.jsx';
 // import MyChats from './pages/MyChats.jsx';
