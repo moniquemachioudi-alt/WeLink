@@ -7,9 +7,9 @@ import mcgillShield from '../images/shield.png';
 import mcgillBanner from '../images/banner1.png';
 
 // Icons for the landing page
-import connectIcon from '../images/connect.png';
-import chatIcon from '../images/chat1.png';
-import marketIcon from '../images/market.png';
+import connectIcon from '../images/connect1.png';
+import chatIcon from '../images/chat2.png';
+import marketIcon from '../images/market1.png';
 
 const features = [
 { title: 'Connect', desc: 'Class, hobbies, clubs', icon: connectIcon },

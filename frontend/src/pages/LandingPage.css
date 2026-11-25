@@ -144,7 +144,7 @@
   height: 44px;
   object-fit: contain;
   flex-shrink: 0;
-  transform: scale(1.2);
+  transform: scale(1.1);  /* zoom into the icons image */
 }
 
 /* Right Login / Register Card */
