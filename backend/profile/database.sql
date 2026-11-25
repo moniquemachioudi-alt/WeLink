@@ -14,7 +14,7 @@ CREATE TABLE profile (
     program_minor VARCHAR(20), 
     instagram VARCHAR(255),
     linkedin VARCHAR(255),
-    location VARCHAR(20), -- Need to decide text or coordinates 
+    -- location VARCHAR(20), -- Need to decide text or coordinates 
     PRIMARY KEY (student_id),
     FOREIGN KEY (student_id) REFERENCES users(student_id) ON DELETE CASCADE
 
@@ -40,7 +40,7 @@ CREATE TABLE student_hobbies (
 -- Courses Pick List -- 
 CREATE TABLE courses (
     courses_id INT PRIMARY KEY AUTO_INCREMENT, 
-    name VARCHAR(10) NOT NULL UNIQUE -- COMP 307
+    name VARCHAR(100) NOT NULL UNIQUE -- COMP 307
 );
 
 -- Link Table: which student picked which class 

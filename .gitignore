@@ -19,3 +19,6 @@ build/
 # Logs
 *.log
 npm-debug.log*
+
+# Backend 
+/backend/profile/db.php
