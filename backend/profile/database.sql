@@ -1,3 +1,5 @@
+-- =============== THIS IS USED TO STORE EACH PERSONS INFO (ex. hobbies, classes, etc. ) ================
+
 -- Users Table for Login -- 
 -- Tbale is incomplet 
 CREATE TABLE users (
@@ -11,7 +13,7 @@ CREATE TABLE profile (
     firstname VARCHAR(20) NOT NULL, 
     lastname VARCHAR(20) NOT NULL, 
     program_major VARCHAR(50), 
-    program_minor VARCHAR(20), 
+    program_minor VARCHAR(50), 
     instagram VARCHAR(255),
     linkedin VARCHAR(255),
     -- location VARCHAR(20), -- Need to decide text or coordinates 
@@ -56,4 +58,4 @@ CREATE TABLE student_courses (
 );
 
 -- Incomplete -- 
-CREATE TABLE friends ();
+-- CREATE TABLE friends ();

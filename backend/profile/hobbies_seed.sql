@@ -1,3 +1,5 @@
+-- =============== THIS IS A PRE-SELECTION OF HOBBIES TO BE PICKED FROM! ================
+
 INSERT IGNORE INTO hobbies (name) VALUES 
 ('GAMING'),
 ('COOKING'),
@@ -22,7 +24,10 @@ INSERT IGNORE INTO hobbies (name) VALUES
 ('HOCKEY'),
 ('CLIMBING'),
 ('DIY-ING'),
+('SWIMMING'),
 ('POETRY'),
 ('PODCASTING'),
 ('NATURE WATCHING'),
-('CAMPING');
+('CAMPING'),
+('BOXING'),
+
