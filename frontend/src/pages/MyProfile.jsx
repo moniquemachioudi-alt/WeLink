@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect} from 'react';
 import './MyProfile.css';
 import Navbar from '../components/Navbar'; // 1. Import it at the top
 import mcgillBanner from '../images/banner1.png';
@@ -42,6 +42,7 @@ const initialProfile = {
   instagram: 'its_mia',
   linkedln: 'Mia James',
   major: 'Major in Joint Physics and Computer',
+  major: '',
   degree: 'Bachelors of Science',
   // Store selected labels cleanly so editing/matching is straightforward
   classes: [
@@ -165,15 +166,32 @@ function MyProfile() {
           <img src={gradCap} alt="Major" className="major-icon" />
           <div className="major-text">
             {isEditing ? (
-              <input
-                type="text"
-                className="major-edit-input"
-                value={profile.major}
-                onChange={(e) => setProfile({ ...profile, major: e.target.value })}
-                placeholder="Enter your major..."
-              />
+              <>
+                {/* Place holder for Major */}
+                <input
+                  type="text"
+                  className="major-edit-input"
+                  value={profile.major}
+                  size={Math.max((profile.major || '').length, 18)}  // make the text box grow wider as your type
+                  onChange={(e) => setProfile({ ...profile, major: e.target.value })}
+                  placeholder="Enter your major..."
+                />
+                {/* Place holder for Minor */}
+                <input
+                  type="text"
+                  className="minor-edit-input"
+                  value={profile.minor || ''}
+                  size={Math.max((profile.minor || '').length, 18)}  // make the text box grow wider as your type
+                  onChange={(e) => setProfile({ ...profile, minor: e.target.value })}
+                  placeholder="Minor (optional)..."
+                />
+              </>
+              
             ) : (
-              <b>{profile.major}</b>
+              <>
+                <b>{profile.major}</b>
+                {profile.minor && <span className="minor-label">{profile.minor}</span>}
+              </>
             )}
             <span>{profile.degree}</span>
           </div>
