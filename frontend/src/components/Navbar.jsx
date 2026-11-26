@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { NavLink } from 'react-router-dom';
 import './Navbar.css';
 
@@ -15,6 +15,9 @@ const navItems = [
 ];
 
 function Navbar({ avatarUrl }) {
+  // create a state variable to track whether a menu is open/closed
+  const [menuOpen, setMenuOpen] = useState(false);
+
   return (
     <header className="header">
       <div className="header-left">
@@ -23,7 +26,21 @@ function Navbar({ avatarUrl }) {
       </div>
       <span className="header-right">Fall 2026</span>
 
-      <nav className="header-nav">
+
+      {/* Make a Hamburger button for smaller screeen size  */}
+      <button
+        type="button"
+        className={`hamburger-btn ${menuOpen ? 'open' : ''}`}
+        onClick={() => setMenuOpen((prev) => !prev)}
+        aria-label="Toggle navigation menu"
+        aria-expanded={menuOpen}
+        >
+          <span />
+          <span />
+          <span />
+      </button>
+
+      <nav className={`header-nav ${menuOpen ? 'open' : ''}`}>
         {navItems.map((item) => (
           <NavLink
             key={item.path}

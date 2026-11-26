@@ -1,4 +1,8 @@
 -- =============== THIS IS USED TO STORE EACH PERSONS INFO (ex. hobbies, classes, etc. ) ================
+-- i.e. designed for multiple people
+
+
+
 
 -- Users Table for Login -- 
 -- Tbale is incomplet 

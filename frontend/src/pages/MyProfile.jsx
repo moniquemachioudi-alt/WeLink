@@ -1,7 +1,9 @@
 import React, { useState, useEffect} from 'react';
-import './MyProfile.css';
 import Navbar from '../components/Navbar'; // 1. Import it at the top
+
+import './MyProfile.css';
 import mcgillBanner from '../images/banner1.png';
+
 import instagram from '../images/instagram.jpeg';
 import linkedln from '../images/linkedln1.png';
 import edit from '../images/edit.png';

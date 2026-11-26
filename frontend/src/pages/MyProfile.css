@@ -80,7 +80,8 @@
   flex-direction: column;
   gap: 10px;
   font-family: system-ui, -apple-system, sans-serif;
-  font-size: 0.9rem;
+  /* font-size: 0.9rem; */
+  font-size: clamp(0.7rem, 0.9vw, 1.3rem); /* to resize as the window reiszes too */
   color: #222222;
 }
 
@@ -120,11 +121,10 @@
   transition: transform 0.2s ease;
 }
 
-
-/* profil pic in the nav bar */
-.profile-oval:hover {
+/* make the profil pic hovering (when you want to add a photo */
+/* .profile-oval:hover {
   transform: scale(1.02);
-}
+} */
 
 .profile-oval-img {
   width: 100%;
@@ -163,7 +163,8 @@
 }
 
 .btn-edit-profile {
-  width: 165px;
+  width: 100%;
+  max-width: 160px;
   padding: 9px 18px;
   border-radius: 999px;
   background-color: #bfe4f9;
@@ -189,7 +190,8 @@
 .major-pill {
   /* max-width: 400px;       allow for the red text box holder to adjust */
   position: relative; /* Anchor for the fixed left icon */
-  width: 800px; /* Fixed width so the pill never resizes when text changes
+  width: 100%;         /* Fills available width on smaller screens */
+  max-width: 800px; /* Fixed width so the pill never resizes when text changes
   max-width: 100%; /* Keeps it responsive on smaller screens */
   min-height: 68px;
   box-sizing: border-box;
@@ -312,7 +314,9 @@
 }
 
 .section-pill-text b {
-  font-size: 1.2rem;
+  /* font-size: 1.2rem; */
+  font-size: clamp(0.5rem, 3vw, 1rem); /* to resize as the window reiszes too */
+
 }
 
 .section-pill-text span {
