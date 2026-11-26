@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 
-import { useNavigate } from 'react-router-dom';
+//import { useNavigate } from 'react-router-dom';
 
 import './LandingPage.css';
 import mcgillShield from '../images/shield.png';
@@ -23,13 +23,13 @@ function LandingPage() {
   const [studentId, setStudentId] = useState('');
   const [password, setPassword] = useState('');
 
-  const navigate = useNavigate();
+  // const navigate = useNavigate();
 
-  const handleLogin = (e) => {
-    e.preventDefault();
-    // Later, send { email, studentId, password } to your teammate's SQL backend here
-    navigate('/profile');
-  };
+  // const handleLogin = (e) => {
+  //   e.preventDefault();
+  //   // Later, send { email, studentId, password } to your teammate's SQL backend here
+  //   navigate('/profile');
+  // };
 
 
   return (
@@ -74,10 +74,14 @@ function LandingPage() {
               <h2 className="auth-title">
               {isRegisterMode ? 'Create an account' : 'Log in'}
               </h2>
-
-              <form className="auth-form" onSubmit={handleLogin}>
+              <form
+                className="auth-form"
+                action="http://localhost/WeLink/backend/register.php"
+                method="POST"
+                >
                   <input
                   type="email"
+                  name="email"
                   placeholder="McGill email"
                   className="auth-input"
                   value={email}
@@ -86,6 +90,7 @@ function LandingPage() {
                   />
                   <input
                   type="text"
+                  name="studentId"
                   placeholder="Student ID"
                   className="auth-input"
                   value={studentId}
@@ -94,15 +99,15 @@ function LandingPage() {
                   />
                   <input
                   type="password"
+                  name="password"
                   placeholder="Password"
                   className="auth-input"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   required
                   />
-
                   <button type="submit" className="auth-submit-btn">
-                  {isRegisterMode ? 'Sign up' : 'Log in'}
+                  Sign up
                   </button>
               </form>
               
