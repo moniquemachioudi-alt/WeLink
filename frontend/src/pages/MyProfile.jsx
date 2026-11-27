@@ -169,6 +169,8 @@ function MyProfile() {
         <div className="major-pill">
           <img src={gradCap} alt="Major" className="major-icon" />
           <div className="major-text">
+
+            {/* IF WE ARE IN EDITING MODE */}
             {isEditing ? (
               <>
                 {/* Place holder for Major */}
