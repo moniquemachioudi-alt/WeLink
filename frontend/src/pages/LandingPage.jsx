@@ -76,7 +76,10 @@ function LandingPage() {
               </h2>
               <form
                 className="auth-form"
-                action="http://localhost/WeLink/backend/register.php"
+                action={ isRegisterMode 
+                ? "http://localhost/WeLink/backend/register.php"
+                : "http://localhost/WeLink/backend/login.php" 
+              }
                 method="POST"
                 >
                   <input
@@ -107,7 +110,7 @@ function LandingPage() {
                   required
                   />
                   <button type="submit" className="auth-submit-btn">
-                  Sign up
+                    {isRegisterMode ? 'Sign up' : 'Log in'}
                   </button>
               </form>
               
