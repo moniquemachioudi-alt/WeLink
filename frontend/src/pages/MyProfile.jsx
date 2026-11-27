@@ -110,9 +110,11 @@ function MyProfile() {
       <Navbar avatarUrl={avatarUrl} />
 
       {/* ================ Campus Banner ================ */}
-      <div className="campus-banner">
+      {/* <div className="campus-banner">
         <img src={mcgillBanner} alt="McGill University banner" className="mcgill-banner" />
-      </div>
+      </div> */}
+      <img src={mcgillBanner} alt="McGill University banner" className="mcgill-banner" />
+
 
       {/* ================ Main Profile content ================ */}
       <main className="profile-container">

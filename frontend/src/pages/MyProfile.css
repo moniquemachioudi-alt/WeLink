@@ -44,7 +44,7 @@
 }
 
 /* ================ Campus Banner ================ */
-.campus-banner {
+/* .campus-banner {
   width: 100%;
   height: 166px;
   display: flex;
@@ -55,6 +55,13 @@
 .mcgill-banner {
   height: 100%;
   width: 100%;
+  object-fit: cover;
+  display: block;
+} */
+
+.mcgill-banner {
+  width: 100%;
+  height: 166px;
   object-fit: cover;
   display: block;
 }

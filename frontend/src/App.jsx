@@ -24,6 +24,7 @@ function App() {
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<LandingPage />} />
+        <Route path="/register" element={<Registration />} />
         <Route path="/profile" element={<MyProfile />} />
         <Route path="/connect" element={<Connect />} />        <Route path="/connect" element={<Connect />} />
         <Route path="/chats" element={<Chats />} />

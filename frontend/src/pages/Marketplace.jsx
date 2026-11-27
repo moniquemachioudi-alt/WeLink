@@ -23,9 +23,7 @@ function Marketplace() {
       <Navbar avatarUrl={avatarUrl} />
 
       {/* ================ Campus Banner ================ */}
-      <div className="campus-banner">
-          <img src={mcgillBanner} alt="McGill University banner" className="mcgill-banner" />
-      </div>
+      <img src={mcgillBanner} alt="McGill University banner" className="mcgill-banner" />
 
     
     </>

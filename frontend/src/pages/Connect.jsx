@@ -16,11 +16,24 @@ function Connect() {
     };
 
     return (
-
       <>
         {/* No need for header here, it is in NavBar.jsx */}
         {/*  ================ NAV BAR ================ */}
         <Navbar avatarUrl={avatarUrl} />
+
+
+        {/* ================ Campus Banner ================ */}
+        <img src={mcgillBanner} alt="McGill University banner" className="background-banner" />
+
+
+
+
+
+
+
+
+
+
       </>
 
 
