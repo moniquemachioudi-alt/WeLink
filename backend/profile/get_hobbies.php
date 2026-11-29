@@ -8,8 +8,8 @@ header("Content-Type: application/json");
 
 
 
-require 'require_login.php';
-require 'db.php'; //PHP is not connected due to issues with Mimi 
+require 'backend/require_login.php';
+require 'backend/db.php'; //PHP is not connected due to issues with Mimi 
 
 // header ('Content-Type: application/json');
 

@@ -1,6 +1,6 @@
 <?php
-require 'require_login.php';
-require 'db.php';
+require 'backend/require_login.php';
+require 'backend/db.php';
 mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 
 // Only accept POST

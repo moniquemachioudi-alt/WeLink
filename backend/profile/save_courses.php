@@ -1,7 +1,7 @@
 <?php
-require 'require_login.php';
-require 'db.php';
-require 'term.php';
+require 'backend/require_login.php';
+require 'backend/db.php';
+require 'backend/term.php';
 mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
