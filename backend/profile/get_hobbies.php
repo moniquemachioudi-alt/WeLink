@@ -6,9 +6,11 @@ header("Access-Control-Allow-Credentials: true");
 header("Content-Type: application/json");
 
 
-session_start();
-$_SESSION['student_id'] = 111; //temporary before login.php is created
+
+
+require 'require_login.php';
 require 'db.php'; //PHP is not connected due to issues with Mimi 
+
 // header ('Content-Type: application/json');
 
 // Require the User to be Logged in 
