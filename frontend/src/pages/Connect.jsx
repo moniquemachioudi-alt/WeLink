@@ -3,6 +3,7 @@ import Navbar from '../components/Navbar';
 import './Connect.css';
 import mcgillBanner from '../images/banner1.png';
 
+
 // const MOCK_CANDIDATES = [
 //   {
 //     firstname: 'Mia',
@@ -25,24 +26,29 @@ import mcgillBanner from '../images/banner1.png';
 //     sharedHobbies: ['HIKING', 'WRITING'],
 //   },
 // ];
+
 const API = 'http://localhost:8000';
 
-function Connect() {
-  const [candidates, setCandidates] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const currentPerson = candidates[currentIndex];
 
+function Connect() {
+  const [candidates, setCandidates] = useState([]);       // 'candidates' is the whole deck of people 
+  const [loading, setLoading] = useState(true);           // 'loading' = "finding your matches"
+  const [currentIndex, setCurrentIndex] = useState(0);    // which card you are currently looking at
+  const currentPerson = candidates[currentIndex];         
+
+  // loading the deck 
   useEffect(() => {
-    fetch(`${API}/connect/get_matches.php`, { credentials: 'include' })
+    fetch(`${API}/connect/get_matches.php`, { credentials: 'include' })     
       .then((res) => res.json())
       .then((data) => setCandidates(data.matches || []))
       .catch((err) => console.error('Could not load matches', err))
       .finally(() => setLoading(false));
   }, []);
 
-  const handleNext = () => setCurrentIndex((prev) => prev + 1);
+  // moving to the next card 
+  const handleNext = () => setCurrentIndex((prev) => prev + 1);    
 
+  // to connect (link) with another person
   const handleLink = async () => {
     try {
       const res = await fetch(`${API}/connect/link_student.php`, {
@@ -63,6 +69,7 @@ function Connect() {
     }
   };
 
+  // to dimiss the connection with another person
   const handleDismiss = async () => {
   try {
     const res = await fetch(`${API}/connect/dismiss_student.php`, {
@@ -82,6 +89,7 @@ function Connect() {
     alert('Could not reach the server');
   }
 };
+
 
   return (
     <>
@@ -144,7 +152,7 @@ function Connect() {
 
             <div className="card-actions">
               <button type="button" onClick={handleDismiss}>Dismiss Card</button>
-              <button type="button" onClick={handleNext}>Link, Say Hi</button>
+              <button type="button" onClick={handleLink}>Link, Say Hi</button>
             </div>
           </div>
         ) : (
