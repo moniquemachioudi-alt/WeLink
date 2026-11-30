@@ -2,8 +2,6 @@
 -- i.e. designed for multiple people
 
 
-
-
 -- Users Table for Login -- 
 -- Table is incomplete 
 CREATE TABLE users (
@@ -62,5 +60,15 @@ CREATE TABLE student_courses (
     FOREIGN KEY (courses_id) REFERENCES courses(courses_id)
 );
 
--- Incomplete -- 
--- CREATE TABLE friends ();
+
+CREATE TABLE friends (
+  sender_id INT NOT NULL, 
+  receiver_id INT NOT NULL, 
+  status ENUM('Pending', 'Accepted', 'Dismissed', 'Declined') NOT NULL DEFAULT 'Pending',
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP, 
+  PRIMARY KEY (sender_id, receiver_id), 
+  FOREIGN KEY (sender_id) REFERENCES users(student_id) ON DELETE CASCADE,
+  FOREIGN KEY (receiver_id) REFERENCES users(student_id) ON DELETE CASCADE, 
+  CHECK (sender_id <> receiver_id)
+);
+

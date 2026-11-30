@@ -51,7 +51,7 @@ function MyProfile() {
   const [allCourses, setAllCourses] = useState([]);
 
 useEffect (() => {
-  fetch(`${API}/get_hobbies.php`, {credentials: 'include'})
+  fetch(`${API}/profile/get_hobbies.php`, {credentials: 'include'})
   .then ((res) => res.json ())
   .then ((data) => {
     setAllHobbies(data.all);
@@ -65,7 +65,7 @@ useEffect (() => {
   }, []);
 
 useEffect(() => {
-  fetch(`${API}/get_courses.php`, { credentials: 'include' })
+  fetch(`${API}/profile/get_courses.php`, { credentials: 'include' })
     .then((res) => res.json())
     .then((data) => {
       setAllCourses(data.all || []);
@@ -112,7 +112,7 @@ useEffect(() => {
   // to save the selected hobbies
   const saveHobbies = async () => {
   try {
-    const res = await fetch(`${API}/save_hobbies.php`, {
+    const res = await fetch(`${API}/profile/save_hobbies.php`, {
       method: 'POST',
       credentials: 'include',
       headers: { 'Content-Type': 'application/json' },
@@ -133,7 +133,7 @@ useEffect(() => {
 
   const saveCourses = async () => {
   try {
-    const res = await fetch(`${API}/save_courses.php`, {
+    const res = await fetch(`${API}/profile/save_courses.php`, {
       method: 'POST',
       credentials: 'include',
       headers: { 'Content-Type': 'application/json' },

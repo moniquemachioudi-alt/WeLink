@@ -118,7 +118,8 @@
   height: 240px;
   border-radius: 42%; /* Creates a smooth oval when width != height */
   border: 6px solid #ffffff;
-  background-color: #f7a8a4;
+  /* background-color: #ffe682; */
+  background-color: rgba(186, 130, 72, 1);
   margin-top: -125px; /* Overlaps the bottom half of the campus banner */
   overflow: hidden;
   display: flex;
