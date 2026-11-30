@@ -143,7 +143,7 @@ function Connect() {
             </div>
 
             <div className="card-actions">
-              <button type="button" onClick={handleNext}>Dismiss Card</button>
+              <button type="button" onClick={handleDismiss}>Dismiss Card</button>
               <button type="button" onClick={handleNext}>Link, Say Hi</button>
             </div>
           </div>
