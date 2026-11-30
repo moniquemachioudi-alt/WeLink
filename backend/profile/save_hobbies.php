@@ -1,6 +1,6 @@
 <?php
-require 'backend/require_login.php';
-require 'backend/db.php';
+require __DIR__ . '/../require_login.php';
+require __DIR__ . '/../db.php';
 mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 
 // Only accept POST

@@ -1,5 +1,5 @@
 <?php
-require 'cors.php';
+require __DIR__ . '/cors.php';
 header('Content-Type: application/json');
 session_start();
 

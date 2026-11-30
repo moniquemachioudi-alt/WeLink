@@ -6,9 +6,10 @@ header("Content-Type: application/json");
 
 // the necessities fo rthe code to run, need sto be a loggged in session
 // connected to the database and have a term and year selected. 
-require 'backend/require_login.php';
-require 'backend/db.php';
-require 'backend/term.php';
+
+require __DIR__ . '/../require_login.php';
+require __DIR__ . '/../db.php';
+require __DIR__ . '/../term.php';
 
 
 $all = $conn->query("SELECT name FROM courses ORDER BY name")

@@ -1,36 +1,87 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Navbar from '../components/Navbar';
 import './Connect.css';
 import mcgillBanner from '../images/banner1.png';
 
-const MOCK_CANDIDATES = [
-  {
-    firstname: 'Mia',
-    lastname: 'J.',
-    major: 'Joint Physics and Computer Science',
-    minor: 'Bioengineering',
-    matchScore: 78,
-    mutuals: ['Cameron Diaz', 'Andrew Mackenzie', 'Serena Williams', 'Micheal Garrett'],
-    sharedClasses: ['COMP-307 - PRINCIPLES OF WEB DEVELOPMENT', 'COMP-310 - OPERATING SYSTEMS', 'COMP-360 - ALGORITHM DESIGN'],
-    sharedHobbies: ['WRITING', 'CHESS'],
-  },
-  {
-    firstname: 'Thomas',
-    lastname: 'G.',
-    major: 'Major in Computer Science',
-    minor: 'Bioengineering',
-    matchScore: 60,
-    mutuals: ['Andrew Mackenzie'],
-    sharedClasses: ['COMP-307 - PRINCIPLES OF WEB DEVELOPMENT', 'COMP-360 - ALGORITHM DESIGN'],
-    sharedHobbies: ['HIKING', 'WRITING'],
-  },
-];
+// const MOCK_CANDIDATES = [
+//   {
+//     firstname: 'Mia',
+//     lastname: 'J.',
+//     major: 'Joint Physics and Computer Science',
+//     minor: 'Bioengineering',
+//     matchScore: 78,
+//     mutuals: ['Cameron Diaz', 'Andrew Mackenzie', 'Serena Williams', 'Micheal Garrett'],
+//     sharedClasses: ['COMP-307 - PRINCIPLES OF WEB DEVELOPMENT', 'COMP-310 - OPERATING SYSTEMS', 'COMP-360 - ALGORITHM DESIGN'],
+//     sharedHobbies: ['WRITING', 'CHESS'],
+//   },
+//   {
+//     firstname: 'Thomas',
+//     lastname: 'G.',
+//     major: 'Major in Computer Science',
+//     minor: 'Bioengineering',
+//     matchScore: 60,
+//     mutuals: ['Andrew Mackenzie'],
+//     sharedClasses: ['COMP-307 - PRINCIPLES OF WEB DEVELOPMENT', 'COMP-360 - ALGORITHM DESIGN'],
+//     sharedHobbies: ['HIKING', 'WRITING'],
+//   },
+// ];
+const API = 'http://localhost:8000';
 
 function Connect() {
+  const [candidates, setCandidates] = useState([]);
+  const [loading, setLoading] = useState(true);
   const [currentIndex, setCurrentIndex] = useState(0);
-  const currentPerson = MOCK_CANDIDATES[currentIndex];
+  const currentPerson = candidates[currentIndex];
+
+  useEffect(() => {
+    fetch(`${API}/connect/get_matches.php`, { credentials: 'include' })
+      .then((res) => res.json())
+      .then((data) => setCandidates(data.matches || []))
+      .catch((err) => console.error('Could not load matches', err))
+      .finally(() => setLoading(false));
+  }, []);
 
   const handleNext = () => setCurrentIndex((prev) => prev + 1);
+
+  const handleLink = async () => {
+    try {
+      const res = await fetch(`${API}/connect/link_student.php`, {
+        method: 'POST',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ student_id: currentPerson.student_id }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        alert(data.error || 'Could not send request');
+        return;
+      }
+      handleNext();
+    } catch (err) {
+      console.error('Could not send request', err);
+      alert('Could not reach the server');
+    }
+  };
+
+  const handleDismiss = async () => {
+  try {
+    const res = await fetch(`${API}/connect/dismiss_student.php`, {
+      method: 'POST',
+      credentials: 'include',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ student_id: currentPerson.student_id }),
+    });
+    if (!res.ok) {
+      const data = await res.json();
+      alert(data.error || 'Could not dismiss');
+      return;
+    }
+    handleNext();
+  } catch (err) {
+    console.error('Could not dismiss', err);
+    alert('Could not reach the server');
+  }
+};
 
   return (
     <>
@@ -98,7 +149,7 @@ function Connect() {
           </div>
         ) : (
           <div className="match-card">
-            <h2>No more people in your deck right now!</h2>
+            <h2>{loading ? 'Finding your matches...' : 'No more people in your deck right now!'}</h2>
           </div>
         )}
       </div>
