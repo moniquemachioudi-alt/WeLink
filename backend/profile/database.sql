@@ -47,7 +47,7 @@ CREATE TABLE student_hobbies (
 -- Courses Pick List -- 
 CREATE TABLE courses (
     courses_id INT PRIMARY KEY AUTO_INCREMENT, 
-    name VARCHAR(10) NOT NULL UNIQUE -- COMP 307
+    name VARCHAR(100) NOT NULL UNIQUE -- COMP 307
 );
 
 -- Link Table: which student picked which class 
