@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import './MyProfile.css';
-import Navbar from '../components/Navbar'; // 1. Import it at the top
+import './Marketplace.css';
+import Navbar from '../components/Navbar'; 
+
 import mcgillBanner from '../images/banner1.png';
 import mcgillShield from '../images/shield.png';
 
@@ -17,14 +18,12 @@ function Marketplace() {
 
   return (
     <>
-    {/* No need for header here, it is in NavBar.jsx */}
-    {/* Import the nav bar here */}
-    <Navbar avatarUrl={avatarUrl} />
+      {/*  ================ NAV BAR ================ */}
+      {/* No need for header here, it is in NavBar.jsx */}
+      <Navbar avatarUrl={avatarUrl} />
 
-    {/* ================ Campus Banner ================ */}
-    <div className="campus-banner">
-        <img src={mcgillBanner} alt="McGill University banner" className="mcgill-banner" />
-    </div>
+      {/* ================ Campus Banner ================ */}
+      <img src={mcgillBanner} alt="McGill University banner" className="mcgill-banner" />
 
     
     </>

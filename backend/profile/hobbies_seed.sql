@@ -1,0 +1,33 @@
+-- =============== THIS IS A PRE-SELECTION OF HOBBIES TO BE PICKED FROM! ================
+
+INSERT IGNORE INTO hobbies (name) VALUES 
+('GAMING'),
+('COOKING'),
+('READING'),
+('PHOTOGRAPHY'),
+('DANCING'),
+('SINGING'),
+('HIKING'),
+('MUSIC'),
+('BAKING'),
+('WRITING'),
+('FITNESS'),
+('CHESS'),
+('PUZZLES'),
+('PARTYING'),
+('COLLECTING'),
+('ACTING'),
+('LANGUAGES'),
+('CODING'),
+('SOCCER'),
+('FOOTBALL'),
+('HOCKEY'),
+('CLIMBING'),
+('DIY-ING'),
+('SWIMMING'),
+('POETRY'),
+('PODCASTING'),
+('NATURE WATCHING'),
+('CAMPING'),
+('BOXING')
+

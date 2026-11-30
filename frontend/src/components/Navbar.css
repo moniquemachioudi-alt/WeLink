@@ -1,3 +1,7 @@
+.header {
+  position: relative; /* Anchors the mobile dropdown menu to the navbar */
+}
+
 .header-nav {
   margin-left: auto;
   display: flex;
@@ -55,4 +59,87 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+
+/* Hamburger Button (hidden on desktop) */
+.hamburger-btn {
+  display: none;
+  margin-left: auto;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+}
+
+.hamburger-btn span {
+  display: block;
+  width: 24px;
+  height: 2.5px;
+  background-color: #ffffff;
+  border-radius: 2px;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+/* Morph into an "X" when open */
+.hamburger-btn.open span:nth-child(1) {
+  transform: translateY(7.5px) rotate(45deg);
+}
+.hamburger-btn.open span:nth-child(2) {
+  opacity: 0;
+}
+.hamburger-btn.open span:nth-child(3) {
+  transform: translateY(-7.5px) rotate(-45deg);
+}
+
+
+
+
+
+/* Mobile Layout */
+@media (max-width: 888px) {
+  .header {
+    padding: 0 20px;
+    gap: 10px;
+  }
+
+  .brand-title,
+  .header-right {
+    font-size: 1.25rem;
+    gap: 10px;
+  }
+
+  .hamburger-btn {
+    display: flex;
+  }
+
+  .header-nav {
+    display: none;
+    position: absolute;
+    top: 66px; /* Matches .header height */
+    left: 0;
+    width: 100%;
+    background-color: #bd2b26;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 12px 20px 20px;
+    box-sizing: border-box;
+    gap: 8px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+    z-index: 1000;
+  }
+
+  .header-nav.open {
+    display: flex;
+  }
+
+  .nav-item {
+    padding: 10px 16px;
+    width: 100%;
+    box-sizing: border-box;
+  }
 }

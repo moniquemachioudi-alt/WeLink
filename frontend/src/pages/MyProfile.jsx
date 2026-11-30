@@ -1,39 +1,19 @@
-import React, { useState } from 'react';
-import './MyProfile.css';
+import React, { useState, useEffect} from 'react';
 import Navbar from '../components/Navbar'; // 1. Import it at the top
+
+import './MyProfile.css';
 import mcgillBanner from '../images/banner1.png';
+
 import instagram from '../images/instagram.jpeg';
 import linkedln from '../images/linkedln1.png';
 import edit from '../images/edit.png';
 import gradCap from '../images/gradCap.png';
 
-// Select available CS CLASSES (later defined in our sql list to choose from)
-// have pre-written one here for testing purposes
-const CS_CLASSES = [
-  'COMP-202 - FOUNDATIONS OF PROGRAMMING',
-  'COMP-206 - INTRODUCTION TO SOFTWARE SYSTEMS',
-  'COMP-250 - INTRODUCTION TO COMPUTER SCIENCE',
-  'COMP-251 - ALGORITHMS AND DATA STRUCTURES',
-  'COMP-302 - PROGRAMMING LANGUAGES AND PARADIGMS',
-  'COMP-307 - PRINCIPLES OF WEB DEVELOPMENT',
-  'COMP-310 - OPERATING SYSTEMS',
-  'COMP-360 - ALGORITHM DESIGN',
-];
 
-// Select available HOBBIES classes (later defined in our sql list to choose from)
-// have pre-written one here for testing purposes
-const AVAILABLE_HOBBIES = [
-  'READING',
-  'BOXING',
-  'BAKING AND COOKING',
-  'DANCING',
-  'HIKING',
-  'PHOTOGRAPHY',
-  'GAMING',
-  'CLIMBING',
-];
+const API = 'http://localhost:8000';
 
-// This is a "mock" profile
+
+
 // eventually this data would come from the sql database, after the user creates their profile
 const initialProfile = {
   name: 'Mia James',
@@ -42,6 +22,7 @@ const initialProfile = {
   instagram: 'its_mia',
   linkedln: 'Mia James',
   major: 'Major in Joint Physics and Computer',
+  major: '',
   degree: 'Bachelors of Science',
   // Store selected labels cleanly so editing/matching is straightforward
   classes: [
@@ -64,6 +45,37 @@ function MyProfile() {
   const [profile, setProfile] = useState(initialProfile);
   const [isEditing, setIsEditing] = useState(false);
   const [activePicker, setActivePicker] = useState(null); // 'classes' | 'hobbies' | null
+  //This is the connected list of hobbies for the profile page, they were created and added to the sql. 
+  const [allHobbies, setAllHobbies] = useState([]); 
+  //This is the connected list of courses for the profile page, they were created and added to the sql. 
+  const [allCourses, setAllCourses] = useState([]);
+
+useEffect (() => {
+  fetch(`${API}/get_hobbies.php`, {credentials: 'include'})
+  .then ((res) => res.json ())
+  .then ((data) => {
+    setAllHobbies(data.all);
+    setProfile((p) => ({
+      ...p,
+      hobbies: data.selected.map((label) => ({ count: 0 , label})),
+      }));
+    })
+  .catch ((err) => console.error('Could not load hobbies', err));
+
+  }, []);
+
+useEffect(() => {
+  fetch(`${API}/get_courses.php`, { credentials: 'include' })
+    .then((res) => res.json())
+    .then((data) => {
+      setAllCourses(data.all || []);
+      setProfile((p) => ({
+        ...p,
+        classes: (data.selected || []).map((label) => ({ count: 0, label })),
+      }));
+    })
+    .catch((err) => console.error('Could not load courses', err));
+}, []);
 
   const handleImageUpload = (e) => {
     const file = e.target.files[0];
@@ -97,6 +109,51 @@ function MyProfile() {
     setProfile({ ...profile, hobbies: updatedHobbies });
   };
 
+  // to save the selected hobbies
+  const saveHobbies = async () => {
+  try {
+    const res = await fetch(`${API}/save_hobbies.php`, {
+      method: 'POST',
+      credentials: 'include',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ hobbies: profile.hobbies.map((h) => h.label) }),
+    });
+    const data = await res.json();
+    if (!res.ok) {
+      alert(data.error || 'Could not save hobbies');
+      return false;
+    }
+    return true;
+  } catch (err) {
+    console.error('Could not save hobbies', err);
+    alert('Could not reach the server');
+    return false;
+  }
+};
+
+  const saveCourses = async () => {
+  try {
+    const res = await fetch(`${API}/save_courses.php`, {
+      method: 'POST',
+      credentials: 'include',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ courses: profile.classes.map((c) => c.label) }),
+    });
+    const data = await res.json();
+    if (!res.ok) {
+      alert(data.error || 'Could not save hobbies');
+      return false;
+    }
+    return true;
+  } catch (err) {
+    console.error('Could not save hobbies', err);
+    alert('Could not reach the server');
+    return false;
+  }
+};
+
+
+
   const classMatchesTotal = profile.classes.reduce((sum, item) => sum + item.count, 0);
   const hobbyMatchesTotal = profile.hobbies.reduce((sum, item) => sum + item.count, 0);
 
@@ -107,9 +164,11 @@ function MyProfile() {
       <Navbar avatarUrl={avatarUrl} />
 
       {/* ================ Campus Banner ================ */}
-      <div className="campus-banner">
+      {/* <div className="campus-banner">
         <img src={mcgillBanner} alt="McGill University banner" className="mcgill-banner" />
-      </div>
+      </div> */}
+      <img src={mcgillBanner} alt="McGill University banner" className="mcgill-banner" />
+
 
       {/* ================ Main Profile content ================ */}
       <main className="profile-container">
@@ -164,16 +223,35 @@ function MyProfile() {
         <div className="major-pill">
           <img src={gradCap} alt="Major" className="major-icon" />
           <div className="major-text">
+
+            {/* IF WE ARE IN EDITING MODE */}
             {isEditing ? (
-              <input
-                type="text"
-                className="major-edit-input"
-                value={profile.major}
-                onChange={(e) => setProfile({ ...profile, major: e.target.value })}
-                placeholder="Enter your major..."
-              />
+              <>
+                {/* Place holder for Major */}
+                <input
+                  type="text"
+                  className="major-edit-input"
+                  value={profile.major}
+                  size={Math.max((profile.major || '').length, 18)}  // make the text box grow wider as your type
+                  onChange={(e) => setProfile({ ...profile, major: e.target.value })}
+                  placeholder="Enter your major..."
+                />
+                {/* Place holder for Minor */}
+                <input
+                  type="text"
+                  className="minor-edit-input"
+                  value={profile.minor || ''}
+                  size={Math.max((profile.minor || '').length, 18)}  // make the text box grow wider as your type
+                  onChange={(e) => setProfile({ ...profile, minor: e.target.value })}
+                  placeholder="Minor (optional)..."
+                />
+              </>
+              
             ) : (
-              <b>{profile.major}</b>
+              <>
+                <b>{profile.major}</b>
+                {profile.minor && <span className="minor-label">{profile.minor}</span>}
+              </>
             )}
             <span>{profile.degree}</span>
           </div>
@@ -191,7 +269,14 @@ function MyProfile() {
               <button
                 type="button"
                 className="section-add-btn"
-                onClick={() => setActivePicker(activePicker === 'classes' ? null : 'classes')}
+                onClick={async () => {
+                  if (activePicker === 'classes') {
+                    const ok = await saveCourses();
+                    if (ok) setActivePicker(null);
+                  } else {
+                    setActivePicker('classes');
+                  }
+                }}
               >
                 {activePicker === 'classes' ? '✓' : '+'}
               </button>
@@ -200,7 +285,7 @@ function MyProfile() {
             {activePicker === 'classes' ? (
               <div className="picker-box">
                 <p className="picker-hint">Select your CS classes:</p>
-                {CS_CLASSES.map((cls) => {
+                {allCourses.map((cls) => {
                   const checked = profile.classes.some((c) => c.label === cls);
                   return (
                     <label key={cls} className="picker-option">
@@ -218,7 +303,7 @@ function MyProfile() {
               <ul className="section-items">
                 {profile.classes.map((item) => (
                   <li key={item.label} className="section-item-row">
-                    <span className="item-count">{item.count}</span>
+                    {/* <span className="item-count">{item.count}</span> */}
                     <span className="item-label">{item.label}</span>
                   </li>
                 ))}
@@ -236,7 +321,14 @@ function MyProfile() {
               <button
                 type="button"
                 className="section-add-btn"
-                onClick={() => setActivePicker(activePicker === 'hobbies' ? null : 'hobbies')}
+                onClick={async () => {
+                  if (activePicker === 'hobbies') {
+                    const ok = await saveHobbies();
+                    if (ok) setActivePicker(null);
+                  } else {
+                    setActivePicker('hobbies');
+                  }
+                }}
               >
                 {activePicker === 'hobbies' ? '✓' : '+'}
               </button>
@@ -245,7 +337,7 @@ function MyProfile() {
             {activePicker === 'hobbies' ? (
               <div className="picker-box">
                 <p className="picker-hint">Pick up to 3 hobbies ({profile.hobbies.length}/3):</p>
-                {AVAILABLE_HOBBIES.map((hobby) => {
+                {allHobbies.map((hobby) => {
                   const checked = profile.hobbies.some((h) => h.label === hobby);
                   const disabled = !checked && profile.hobbies.length >= 3;
                   return (
@@ -268,7 +360,7 @@ function MyProfile() {
               <ul className="section-items">
                 {profile.hobbies.map((item) => (
                   <li key={item.label} className="section-item-row">
-                    <span className="item-count">{item.count}</span>
+                    {/* <span className="item-count">{item.count}</span> */}
                     <span className="item-label">{item.label}</span>
                   </li>
                 ))}

@@ -1,3 +1,9 @@
+-- =============== THIS IS USED TO STORE EACH PERSONS INFO (ex. hobbies, classes, etc. ) ================
+-- i.e. designed for multiple people
+
+
+
+
 -- Users Table for Login -- 
 -- Table is incomplete 
 CREATE TABLE users (
@@ -12,10 +18,10 @@ CREATE TABLE profile (
     firstname VARCHAR(20) NOT NULL, 
     lastname VARCHAR(20) NOT NULL, 
     program_major VARCHAR(50), 
-    program_minor VARCHAR(20), 
+    program_minor VARCHAR(50), 
     instagram VARCHAR(255),
     linkedin VARCHAR(255),
-    location VARCHAR(120), -- Need to decide text or coordinates 
+    -- location VARCHAR(20), -- Need to decide text or coordinates 
     PRIMARY KEY (student_id),
     FOREIGN KEY (student_id) REFERENCES users(student_id) ON DELETE CASCADE
 
@@ -41,7 +47,7 @@ CREATE TABLE student_hobbies (
 -- Courses Pick List -- 
 CREATE TABLE courses (
     courses_id INT PRIMARY KEY AUTO_INCREMENT, 
-    name VARCHAR(20) NOT NULL UNIQUE -- COMP 307
+    name VARCHAR(10) NOT NULL UNIQUE -- COMP 307
 );
 
 -- Link Table: which student picked which class 
@@ -57,4 +63,4 @@ CREATE TABLE student_courses (
 );
 
 -- Incomplete -- 
-CREATE TABLE friends ();
+-- CREATE TABLE friends ();

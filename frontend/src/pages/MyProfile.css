@@ -44,7 +44,7 @@
 }
 
 /* ================ Campus Banner ================ */
-.campus-banner {
+/* .campus-banner {
   width: 100%;
   height: 166px;
   display: flex;
@@ -55,6 +55,13 @@
 .mcgill-banner {
   height: 100%;
   width: 100%;
+  object-fit: cover;
+  display: block;
+} */
+
+.mcgill-banner {
+  width: 100%;
+  height: 166px;
   object-fit: cover;
   display: block;
 }
@@ -80,7 +87,8 @@
   flex-direction: column;
   gap: 10px;
   font-family: system-ui, -apple-system, sans-serif;
-  font-size: 0.9rem;
+  /* font-size: 0.9rem; */
+  font-size: clamp(0.7rem, 0.9vw, 1.3rem); /* to resize as the window reiszes too */
   color: #222222;
 }
 
@@ -120,11 +128,10 @@
   transition: transform 0.2s ease;
 }
 
-
-/* profil pic in the nav bar */
-.profile-oval:hover {
+/* make the profil pic hovering (when you want to add a photo */
+/* .profile-oval:hover {
   transform: scale(1.02);
-}
+} */
 
 .profile-oval-img {
   width: 100%;
@@ -163,7 +170,8 @@
 }
 
 .btn-edit-profile {
-  width: 165px;
+  width: 100%;
+  max-width: 160px;
   padding: 9px 18px;
   border-radius: 999px;
   background-color: #bfe4f9;
@@ -187,13 +195,20 @@
 
 /* ================ For the major ================ */
 .major-pill {
-  max-width: 500px;
+  /* max-width: 400px;       allow for the red text box holder to adjust */
+  position: relative; /* Anchor for the fixed left icon */
+  width: 100%;         /* Fills available width on smaller screens */
+  max-width: 800px; /* Fixed width so the pill never resizes when text changes
+  max-width: 100%; /* Keeps it responsive on smaller screens */
+  min-height: 68px;
+  box-sizing: border-box;
+
   margin: 20px auto 28px;
   background-color: #bd2b26;
   color: #ffffff;
   font-family: "Garamond", "Georgia", "Times New Roman", serif;
   border-radius: 999px;
-  padding: 12px 32px;
+  padding: 12px 64px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -201,19 +216,24 @@
 }
 
 .major-icon {
+  /* position: absolute; */
+  left: 10 px; /* Locks the grad cap at the exact same spot from the left edge */
+  top: 50%;
   width: 36px;
   height: 36px;
   object-fit: contain;
 }
 
 .major-text {
+  width: 100%;
   display: flex;
   flex-direction: column;
+  align-items: center;
   text-align: center;
 }
 
 .major-text b {
-  font-size: 1.25rem;
+  font-size: 1.3rem;
   font-weight: 700;
 }
 
@@ -223,6 +243,12 @@
 }
 
 .major-edit-input {
+  /* max-width: 700px; */
+  width: auto;
+  min-width: 180px;
+  max-width: 100%; /* Stops expanding before hitting the 64px icon buffer */
+  box-sizing: border-box;
+  
   background-color: rgba(255, 255, 255, 0.18);
   border: 1.5px solid #ffffff;
   border-radius: 999px;
@@ -239,6 +265,32 @@
 .major-edit-input::placeholder {
   color: rgba(255, 255, 255, 0.75);
 }
+
+/* ================ For the minor ================ */
+.minor-label {
+  font-size: 1rem;
+  font-weight: 600;
+  opacity: 0.95;
+  margin-bottom: 2px;
+}
+
+.minor-edit-input {
+  background-color: rgba(255, 255, 255, 0.14);
+  border: 1px dashed rgba(255, 255, 255, 0.85);
+  border-radius: 999px;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.95rem;
+  padding: 3px 12px;
+  text-align: center;
+  outline: none;
+  margin-bottom: 4px;
+}
+
+.minor-edit-input::placeholder {
+  color: rgba(255, 255, 255, 0.7);
+}
+
 
 /* ================ Bottom 2-Column Match Sections ================ */
 .sections-grid {
@@ -269,7 +321,9 @@
 }
 
 .section-pill-text b {
-  font-size: 1.2rem;
+  /* font-size: 1.2rem; */
+  font-size: clamp(0.5rem, 3vw, 1rem); /* to resize as the window reiszes too */
+
 }
 
 .section-pill-text span {
