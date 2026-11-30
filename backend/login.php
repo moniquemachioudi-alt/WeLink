@@ -1,5 +1,6 @@
 
 <?php
+session_start();
 
 ini_set('display_errors', 1);
 error_reporting(E_ALL);
@@ -22,7 +23,15 @@ $stmt->execute();
 $stmt->bind_result($passwordHash);
 
 if ($stmt->fetch() && password_verify($password, $passwordHash)) {
-    echo "Login successful!";
+    if (session_status() === PHP_SESSION_ACTIVE) {
+    session_regenerate_id(true);
+}
+
+    $_SESSION['student_id'] = $studentId;
+    $_SESSION['email'] = $email;
+
+    header("Location: http://localhost:5173/profile");
+    exit();
 } else {
     echo "Invalid student ID, email or password.";
 }
