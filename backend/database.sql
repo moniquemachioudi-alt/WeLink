@@ -3,25 +3,23 @@
 
 
 -- Users Table for Login -- 
--- Tbale is incomplet 
+-- Table is incomplete 
 CREATE TABLE users (
-    student_id INT PRIMARY KEY NOT NULL, 
-    school_email VARCHAR(50) NOT NULL UNIQUE
+    student_id INT PRIMARY KEY NOT NULL,
+    school_email VARCHAR(50) NOT NULL UNIQUE,
+    password_hash VARCHAR(255) NOT NULL
 );
 
 -- Profile Table for profile and perhaps registration
 CREATE TABLE profile (
-    student_id INT NOT NULL, 
+    student_id INT PRIMARY KEY NOT NULL, 
     firstname VARCHAR(20) NOT NULL, 
     lastname VARCHAR(20) NOT NULL, 
     program_major VARCHAR(50), 
     program_minor VARCHAR(50), 
     instagram VARCHAR(255),
     linkedin VARCHAR(255),
-    -- location VARCHAR(20), -- Need to decide text or coordinates 
-    PRIMARY KEY (student_id),
     FOREIGN KEY (student_id) REFERENCES users(student_id) ON DELETE CASCADE
-
 );
 
 

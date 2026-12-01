@@ -1,8 +1,8 @@
-INSERT IGNORE INTO users (student_id, school_email) VALUES
-  (111, 'me@mail.mcgill.ca'),
-  (222, 'a@mail.mcgill.ca'),
-  (333, 'b@mail.mcgill.ca'),
-  (444, 'c@mail.mcgill.ca');
+INSERT IGNORE INTO users (student_id, school_email, password_hash) VALUES
+  (111, 'me@mail.mcgill.ca', 'xxxx'),
+  (222, 'a@mail.mcgill.ca', 'yyyy'),
+  (333, 'b@mail.mcgill.ca', 'zzzz'),
+  (444, 'c@mail.mcgill.ca', 'aaaa');
 
 INSERT IGNORE INTO profile (student_id, firstname, lastname, program_major, program_minor) VALUES
   (111, 'Test', 'User', 'Computer Science', NULL),
