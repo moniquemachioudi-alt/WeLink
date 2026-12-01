@@ -10,31 +10,46 @@ import edit from '../images/edit.png';
 import gradCap from '../images/gradCap.png';
 
 
-const API = 'http://localhost:8000';
+// const API = 'http://localhost:8000';
+const API = import.meta.env.DEV ? 'http://localhost:8000' : './backend';
 
 
 
 // eventually this data would come from the sql database, after the user creates their profile
+// const initialProfile = {
+//   name: 'Mia James',
+//   connections: 30,
+//   // location: 'Griffintown',
+//   instagram: 'its_mia',
+//   linkedln: 'Mia James',
+//   major: 'Major in Joint Physics and Computer',
+//   major: '',
+//   degree: 'Bachelors of Science',
+//   // Store selected labels cleanly so editing/matching is straightforward
+//   classes: [
+//     { count: 3, label: 'COMP-307 - PRINCIPLES OF WEB DEVELOPMENT' },
+//     { count: 2, label: 'COMP-251 - ALGORITHMS AND DATA STRUCTURES' },
+//     { count: 1, label: 'COMP-360 - ALGORITHM DESIGN' },
+//   ],
+//   hobbies: [
+//     { count: 8, label: 'READING' },
+//     { count: 1, label: 'BOXING' },
+//     { count: 2, label: 'BAKING AND COOKING' },
+//   ],
+// };
+
+// connecting with an actual backend 
 const initialProfile = {
-  name: 'Mia James',
-  connections: 30,
-  // location: 'Griffintown',
-  instagram: 'its_mia',
-  linkedln: 'Mia James',
-  major: 'Major in Joint Physics and Computer',
+  firstname: '',
+  lastname: '',
+  connections: 0,
+  instagram: '',
+  linkedin: '',
   major: '',
-  degree: 'Bachelors of Science',
-  // Store selected labels cleanly so editing/matching is straightforward
-  classes: [
-    { count: 3, label: 'COMP-307 - PRINCIPLES OF WEB DEVELOPMENT' },
-    { count: 2, label: 'COMP-251 - ALGORITHMS AND DATA STRUCTURES' },
-    { count: 1, label: 'COMP-360 - ALGORITHM DESIGN' },
-  ],
-  hobbies: [
-    { count: 8, label: 'READING' },
-    { count: 1, label: 'BOXING' },
-    { count: 2, label: 'BAKING AND COOKING' },
-  ],
+  minor: '',
+  degree: 'Bachelor of Science',
+  classes: [],
+  hobbies: [],
 };
 
 function MyProfile() {
@@ -77,12 +92,66 @@ useEffect(() => {
     .catch((err) => console.error('Could not load courses', err));
 }, []);
 
+
+useEffect(() => {
+  fetch(`${API}/profile/get_profile.php`, { credentials: 'include' })
+    .then((res) => res.json())
+    .then((data) => {
+      if (!data.exists) {
+        // Brand-new student: open edit mode right away so they can create their profile
+        setIsEditing(true);
+      }
+      setProfile((p) => ({
+        ...p,
+        firstname: data.profile.firstname || '',
+        lastname: data.profile.lastname || '',
+        major: data.profile.program_major || '',
+        minor: data.profile.program_minor || '',
+        instagram: data.profile.instagram || '',
+        linkedin: data.profile.linkedin || '',
+        connections: data.connections ?? 0,
+      }));
+    })
+    .catch((err) => console.error('Could not load profile', err));
+}, []);
+
+
   const handleImageUpload = (e) => {
     const file = e.target.files[0];
     if (file) {
       setAvatarUrl(URL.createObjectURL(file));
     }
   };
+
+
+  const saveProfile = async () => {
+  try {
+    const res = await fetch(`${API}/profile/save_profile.php`, {
+      method: 'POST',
+      credentials: 'include',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        firstname: profile.firstname,
+        lastname: profile.lastname,
+        program_major: profile.major,
+        program_minor: profile.minor,
+        instagram: profile.instagram,
+        linkedin: profile.linkedin,
+      }),
+    });
+    const data = await res.json();
+    if (!res.ok) {
+      alert(data.error || 'Could not save profile');
+      return false;
+    }
+    return true;
+  } catch (err) {
+    console.error('Could not save profile', err);
+    alert('Could not reach the server');
+    return false;
+  }
+};
+
 
   // to toggle classes on/off
   const toggleClass = (classLabel) => {
@@ -97,6 +166,8 @@ useEffect(() => {
     setProfile({ ...profile, classes: updatedClasses });
   };
 
+
+
   // to toggle hobby on/off (max 3 hobbies)
   const toggleHobby = (hobbyLabel) => {
     const exists = profile.hobbies.some((h) => h.label === hobbyLabel);
@@ -108,6 +179,8 @@ useEffect(() => {
 
     setProfile({ ...profile, hobbies: updatedHobbies });
   };
+
+
 
   // to save the selected hobbies
   const saveHobbies = async () => {
@@ -130,6 +203,8 @@ useEffect(() => {
     return false;
   }
 };
+
+
 
   const saveCourses = async () => {
   try {
@@ -174,12 +249,34 @@ useEffect(() => {
       <main className="profile-container">
         <div className="profile-top-grid">
           {/* On the left we have the social media outlinks */}
+          
+          {/* actually lets user enter SOCIAL LINKS, and save them to backend */}
           <div className="social-links">
             <div className="social-item">
-              <img src={instagram} alt="Instagram" className="social-icon" /> <b>{profile.instagram}</b>
+              <img src={instagram} alt="Instagram" className="social-icon" />
+              {isEditing ? (
+                <input
+                  type="text"
+                  value={profile.instagram}
+                  onChange={(e) => setProfile({ ...profile, instagram: e.target.value })}
+                  placeholder="Instagram handle"
+                />
+              ) : (
+                <b>{profile.instagram || '—'}</b>
+              )}
             </div>
             <div className="social-item">
-              <img src={linkedln} alt="LinkedIn" className="social-icon" /> <b>{profile.linkedln}</b>
+              <img src={linkedln} alt="LinkedIn" className="social-icon" />
+              {isEditing ? (
+                <input
+                  type="text"
+                  value={profile.linkedin}
+                  onChange={(e) => setProfile({ ...profile, linkedin: e.target.value })}
+                  placeholder="LinkedIn username/name"
+                />
+              ) : (
+                <b>{profile.linkedin || '—'}</b>
+              )}
             </div>
           </div>
 
@@ -199,7 +296,31 @@ useEffect(() => {
               />
             </label>
 
-            <h1 className="profile-name">{profile.name}</h1>
+
+
+            {/* Allows user to enter their name and saves into our backend */}
+            {isEditing ? (
+              <div className="name-edit-row">
+                <input
+                  type="text"
+                  value={profile.firstname}
+                  onChange={(e) => setProfile({ ...profile, firstname: e.target.value })}
+                  placeholder="First name *"
+                />
+                <input
+                  type="text"
+                  value={profile.lastname}
+                  onChange={(e) => setProfile({ ...profile, lastname: e.target.value })}
+                  placeholder="Last name *"
+                />
+              </div>
+            ) : (
+              <h1 className="profile-name">
+                {profile.firstname || profile.lastname
+                  ? `${profile.firstname} ${profile.lastname}`
+                  : 'Create Your Profile'}
+              </h1>
+            )}
             <p className="profile-connections">{profile.connections} connections</p>
             {/* <p className="profile-location">📍 {profile.location}</p> */}
           </div>
@@ -209,13 +330,18 @@ useEffect(() => {
             <button
               type="button"
               className="btn-edit-profile"
-              onClick={() => {
+              onClick={async () => {
+                if (isEditing) {
+                  const ok = await saveProfile();
+                  if (!ok) return;
+                }
                 setIsEditing(!isEditing);
                 setActivePicker(null);
               }}
             >
               <img src={edit} alt="Edit" className="btn-icon" /> {isEditing ? 'Save profile' : 'Edit profile'}
             </button>
+
           </div>
         </div>
 
