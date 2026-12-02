@@ -1,7 +1,7 @@
 
 <?php
 
-$conn = new mysqli("localhost", "cs307-user", "vOMlIN9qHLOaFwSP47ib", "comp-307-db");
+$conn = new mysqli("127.0.0.1", "root", "", "welink");
 
 
 if ($conn->connect_error) {
