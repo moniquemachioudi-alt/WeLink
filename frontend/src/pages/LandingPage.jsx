@@ -77,8 +77,8 @@ function LandingPage() {
               <form
                 className="auth-form"
                 action={ isRegisterMode 
-                ? "/backend/register.php"
-                : "/backend/login.php" 
+                ? "http://localhost:8001/register.php"
+                : "http://localhost:8001/login.php" 
               }
                 method="POST"
                 >
