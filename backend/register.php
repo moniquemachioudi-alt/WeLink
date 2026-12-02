@@ -1,5 +1,5 @@
 <?php
-
+require_once 'cors.php';    // allow cross-talking between diff host
 include 'db_connect.php';
 
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {

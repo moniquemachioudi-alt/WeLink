@@ -123,3 +123,5 @@ export default function MarketplaceMap({ pins = [], origin = null, onSelectPin, 
   if (error) return <div style={{ padding: 16, background: '#f5e1e1', borderRadius: 8 }}>{error}</div>;
   return <div ref={divRef} style={{ width: '100%', height, borderRadius: 8 }} />;
 }
+
+
