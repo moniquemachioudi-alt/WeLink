@@ -1,6 +1,289 @@
-.mcgill-banner {
+/* ================ Background image ================ */
+.connect-page,
+.background-banner {
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
   width: 100%;
-  height: 166px;
-  object-fit: cover;
+  height: calc(100vh - 66px); /* Exact screen height minus main Navbar */
+  padding: 20px;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.chats-page {
+  width: 100%;
+  max-width: 900px;
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto 1fr; 
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+/* =================== Implement a sub-nav Bar ===================  */
+.chat-subnav {
+  display: flex;
+  gap: 8px;
+  padding: 12px 16px;
+  background: #faf8f5;
+  border-bottom: 1px solid #e5e0d8;
+}
+
+.chat-subnav button {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 20px;
+  background: transparent;
+  color: #555;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.chat-subnav button:hover {
+  background: #eee9e1;
+}
+
+.chat-subnav button.active {
+  background: #bd2b26; /* McGill red */
+  color: #fff;
+}
+
+
+/* =================== Groups Chats & Class Chats => Coming Soon Box =================== */
+.coming-soon-box {
+  height: 100%;
+  min-height: 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #444;
+  padding: 20px;
+}
+
+/* =================== Split Container =================== */
+.chat-split-container {
+  display: grid;
+  /* grid-template-columns: 300px 1fr;  */
+  grid-template-columns: minmax(140px, 1fr) 2fr;      /* Left = 1/3 (min 140px), Right = 2/3 */
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* ---------------- Left Panel : Only display accepted connections ---------------- */
+.chat-sidebar {
+  font-family: "Garamond", "Georgia", "Times New Roman", serif;
+  overflow-y: auto; 
+  min-height: 0;
+  border-right: 1px solid #e5e0d8;
+  background: #fcfbf9;
+}
+
+.empty-sidebar {
+  padding: 24px 16px;
+  color: #777;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+.chat-contact {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-bottom: 1px solid #f0ece4;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.chat-contact:hover {
+  background: #f4efe6;
+}
+
+.chat-contact.selected {
+  background: #f0e6e5;
+  border-left: 4px solid #bd2b26;
+}
+
+.contact-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #bd2b26;
+  color: #fff;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.contact-info {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.contact-preview {
+  font-size: 0.85rem;
+  color: #666;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+
+/* ---------------- Right Panel : Display the convo ----------------  */
+.convo-window {
+  position: relative;
+  display: flex; 
+  flex-direction: column; 
+  height: 100%;
+  min-height: 0; /* Crucial: stops messages from pushing the input bar out */
+  /* overflow: hidden; */
+}
+
+/* to make the text input stick to the bottom! */
+.convo-window > div {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0; /* Crucial: passes the height lock down to the feed */
+}
+
+
+/* ---------------- everything chat customization ----------------  */
+.chat-placeholder {
+  margin: auto;
+  color: #777;
+}
+
+.chat-window-header {
+  font-family: "Garamond", "Georgia", "Times New Roman", serif;
+  flex-shrink: 0;
+  padding: 14px 20px;
+  border-bottom: 1px solid #e5e0d8;
+  background: #fff;
+}
+
+.chat-window-header h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  color: #222;
+}
+
+.chat-messages-feed {
+  flex: 1; 
+  min-height: 0;
+  overflow-y: auto; 
+  display: flex; 
+  flex-direction: column; 
+  gap: 10px; 
+  padding: 16px;
+}
+
+.chat-input-bar {
+  flex-shrink: 0;
+  display: flex;
+  align-items: flex-end;  /* Keeps Send button aligned at the bottom even if the text box grows */
+  gap: 10px;
+  padding: 12px 16px;
+  border-top: 1px solid #e5e0d8;
+  background: #faf8f5;
+  max-height: 33%;    /* Max entire input area at 1/3 of the convo window */
+  box-sizing: border-box;
+}
+
+.chat-input-bar textarea {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 14px;
+  border: 1px solid #d5cfc5;
+  border-radius: 18px;
+  outline: none;
+  font-size: 0.95rem;
+  font-family: inherit;
+  line-height: 1.4;
+  resize: none;          /* Hides manual drag corner */
+  overflow-y: auto;      /* Scrolls internally once it hits max-height */
+  max-height: 22vh;      /* Stops growing at ~1/3 of the chat window and scrolls instead */
+  box-sizing: border-box;
+}
+
+.chat-input-bar textarea:focus {
+  border-color: #bd2b26;
+}
+
+.chat-input-bar input {
+  flex: 1;
+  padding: 10px 14px;
+  border: 1px solid #d5cfc5;
+  border-radius: 20px;
+  outline: none;
+  font-size: 0.95rem;
+}
+
+.chat-input-bar input:focus {
+  border-color: #bd2b26;
+}
+
+.chat-input-bar button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 20px;
+  background: #bd2b26;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.chat-input-bar button:hover {
+  background: #9e221e;
+}
+
+/* ---------------- Message Bubbles ---------------- */
+.message-bubble {
+  max-width: 66%;               /* Caps bubble width at 2/3 of the convo window */
+  padding: 10px 14px;
+  border-radius: 16px;
+  line-height: 1.4;
+  overflow-wrap: break-word;    /* Breaks long continuous words/URLs onto a new line */
+  word-wrap: break-word;
+  word-break: break-word;
+  white-space: pre-wrap;        /* Preserves Shift+Enter line breaks */
+}
+
+.message-bubble p {
+  margin: 0 0 4px 0;
+}
+
+.message-bubble small {
   display: block;
+  font-size: 0.7rem;
+  opacity: 0.8;
+  text-align: right;
+}
+
+.message-bubble.outgoing {
+  align-self: flex-end; 
+  background: #bd2b26; 
+  color: #fff;
+  border-bottom-right-radius: 4px;
+}
+
+.message-bubble.incoming {
+  align-self: flex-start; 
+  background: #f6f2eb; 
+  color: #222;
+  border-bottom-left-radius: 4px;
 }
