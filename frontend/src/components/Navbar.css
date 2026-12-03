@@ -21,6 +21,21 @@
   transition: background-color 0.2s ease;
   /* transform: scale(1.1); */
 }
+.logout-btn {
+  font-family: inherit;
+  font-size: 1.05rem;
+  color: #ffcccc;
+  font-weight: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+}
+
+.logout-btn:hover {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.15);
+}
 
 .nav-item:hover {
   background-color: rgba(255, 255, 255, 0.15);
