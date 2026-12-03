@@ -26,7 +26,8 @@ if (!$otherId || $otherId === $studentId) {
 }
 
 // reject missing/non-integer IDs or messaging yourself
-if ($content === '' || mb_strlen($content) > 500) {
+// if ($content === '' || mb_strlen($content) > 500) {
+if ($content === '' || strlen($content) > 500) {
     http_response_code(400);
     echo json_encode(['error' => 'Message must be 1 to 500 characters']);
     exit;
