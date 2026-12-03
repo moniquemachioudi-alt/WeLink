@@ -5,25 +5,117 @@ import './Chats.css';
 import mcgillBanner from '../images/banner1.png';
 const API = 'http://localhost:8000';
 
-// Make mock connections for like testing
-const MOCK_CONNECTIONS = [
-  { student_id: 201, first_name: 'Sarah', last_name: 'Jenkins', last_message: 'Hey! Are you going to Trottier?' },
-  { student_id: 202, first_name: 'Marcus', last_name: 'Vance', last_message: 'Sounds good!' },
-];
+// // Make mock connections for like testing
+// const MOCK_CONNECTIONS = [
+//   { student_id: 201, first_name: 'Sarah', last_name: 'Jenkins', last_message: 'Hey! Are you going to Trottier?' },
+//   { student_id: 202, first_name: 'Marcus', last_name: 'Vance', last_message: 'Sounds good!' },
+// ];
+
 
 
 function Chats() {
 
   const [activeTab, setActiveTab] = useState('private');                        // to remember which tab you are viewing 'private' | 'groups' | 'classes'
-  const [connections, setConnections] = useState(MOCK_CONNECTIONS);
-  const [selectedFriend, setSelectedFriend] = useState(MOCK_CONNECTIONS[0]);    // to rememebr what tab is currently open
+  const [connections, setConnections] = useState([]);
+  const [selectedFriend, setSelectedFriend] = useState(null);    // to rememebr what tab is currently open
   const [messages, setMessages] = useState([]);                                 // to holds the list of chat messages 
-  const [draft, setDraft] = useState('');                                       // to rememebr the text you drafted
+                                       // to rememebr the text you drafted
   const bottomRef = useRef(null);
-  const textareaRef = useRef(null);                                             // text grows as you type
+  const textareaRef = useRef(null);     
+  
+  // the user's id returned by the backend to style outgoing
+  const [currentUserId, setCurrentUserId] = useState(null); 
 
+  // this is for draft text in the message box. 
+  const [draft, setDraft] = useState(''); 
+  const [loadingConvos, setLoadingConvos] = useState(true);
+  const [error, setError] = useState('');
 
+// load conversation list from get_conversations.php on mount
+  useEffect(() => {
+    let isMounted = true;
 
+    async function loadConversations() {
+      setLoadingConvos(true);
+      setError('');
+
+      try {
+        const res = await fetch(`${API}/chat/get_conversations.php`, {
+          credentials: 'include',
+        });
+        const data = await res.json();
+
+        if (!res.ok || !data.success) {
+          throw new Error(data.error || 'Failed to load conversations');
+        }
+
+        if (!isMounted) return;
+
+        // normalize backend fields (other_student_id, firstname, lastname) for the UI
+        const normalized = (data.conversations || []).map((c) => ({
+          conversation_id: c.conversation_id,
+          student_id: Number(c.other_student_id),
+          first_name: c.firstname || '',
+          last_name: c.lastname || '',
+          last_message: c.last_message || '',
+          last_message_at: c.last_message_at,
+        }));
+
+        setConnections(normalized);
+        if (data.current_user_id) {
+          setCurrentUserId(Number(data.current_user_id));
+        }
+        // select the first thread automatically if none is selected yet
+        setSelectedFriend((prev) => prev ?? normalized[0] ?? null);
+      } catch (err) {
+        if (isMounted) setError(err.message);
+      } finally {
+        if (isMounted) setLoadingConvos(false);
+      }
+    }
+
+    loadConversations();
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
+  // load message history whenever the selected chat partner changes
+  useEffect(() => {
+    if (!selectedFriend?.student_id) {
+      setMessages([]);
+      return;
+    }
+
+    let isMounted = true;
+
+    async function loadMessages() {
+      try {
+        const res = await fetch(
+          `${API}/chat/get_messages.php?student_id=${encodeURIComponent(selectedFriend.student_id)}`,
+          { credentials: 'include' }
+        );
+        const data = await res.json();
+
+        if (!res.ok || !data.success) {
+          throw new Error(data.error || 'Failed to load messages');
+        }
+
+        if (!isMounted) return;
+        if (data.current_user_id) {
+          setCurrentUserId(Number(data.current_user_id));
+        }
+        setMessages(data.messages || []);
+      } catch (err) {
+        if (isMounted) setError(err.message);
+      }
+    }
+
+    loadMessages();
+    return () => {
+      isMounted = false;
+    };
+  }, [selectedFriend]);
 
   // Auto-scroll to bottom when a new messages arrive
   useEffect(() => {
@@ -31,24 +123,51 @@ function Chats() {
   }, [messages]);
 
   // when you hit "send" display the text in the screen (not the chat box)
-  const handleSend = (e) => {
+  const handleSend = async (e) => {
     e.preventDefault();
-    if (!draft.trim() || !selectedFriend) return;
-
-    // Temporary UI append (later becomes POST send_message.php)
-    setMessages((prev) => [
-      ...prev,
-      {
-        message_id: Date.now(),
-        sender_id: 'me',
-        content: draft.trim(),
-        sent_at: new Date().toISOString(),
-      },
-    ]);
-    setDraft('');
-    if (textareaRef.current) {
-    textareaRef.current.style.height = 'auto'; // Reset input box height after sending
+    const trimmed = draft.trim();
+    if (!trimmed || !selectedFriend) return;
+    setError('');
+    try {
+      const res = await fetch(`${API}/chat/send_message.php`, {
+        method: 'POST', 
+        headers: {'Content-Type': application/json},
+        credentials: 'include', 
+        body: JSON.stringify ({
+          student_id: selectedFriend.student_id, 
+          content: trimmed,
+        }),
+      });
+      const data = await res.json(); 
+      if (!res.ok || !data.success) {
+        throw new Error(data.error || 'Failed to send message'); 
+      }
+      setCurrentUserId(Number(data.sender_id)); 
+      setMessages((prev) => [
+        ...prev,
+        {
+          message_id: data.message_id, 
+          sender_id: Number(data.sender_id), 
+          receiver_id: Number(data,receiver_id), 
+          content: data.content, 
+          sent_at: new Date().toISOString(),
+        }
+      ]);
+      setConnections((prev) => 
+        prev.map((person) => 
+          person.student_id === selectedFriend.student_id
+            ? {...person, last_message: trimmed }
+          : person
+        )
+      );
+      setDraft('');
+      if (textareaRef.current){
+        textareaRef.current.style.height = 'auto';
+      }
+    } catch (err) {
+      setError(err.message);
     }
+
   };
 
   // when you write, text box grows in height until set max-height
@@ -162,15 +281,18 @@ function Chats() {
                       </header>
 
                       <div className="chat-messages-feed">
-                        {messages.map((msg) => (
+                        {messages.map((msg) => {
+                          const isOutgoing = Number(msg.sender_id) === Number(currentUserId);
+                          return (
                           <div
                             key={msg.message_id}
-                            className={`message-bubble ${msg.sender_id === 'me' ? 'outgoing' : 'incoming'}`}
+                            className={`message-bubble ${isOutgoing ? 'outgoing' : 'incoming'}`}
                           >
                             <p>{msg.content}</p>
                             <small>{new Date(msg.sent_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</small>
-                          </div>
-                        ))}
+                            </div>
+                        );
+                      })}
                         <div ref={bottomRef} />
                       </div>
 
