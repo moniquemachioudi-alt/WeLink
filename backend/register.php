@@ -25,10 +25,22 @@ $sql = "INSERT INTO users
 $stmt = $conn->prepare($sql);
 $stmt->bind_param("sss", $studentId, $email, $passwordHash);
 
-if ($stmt->execute()) {
-    echo "Registration successful!";
-} else {
-    echo "Registration failed.";
+try{
+    if ($stmt->execute()) {
+        header("Location: http://localhost:5173/profile");
+        exit();
+    } 
+} catch (mysqli_sql_exception $e) {
+        if ($e->getCode() === 1062) { // Duplicate user entry
+            echo "<h2>Student ID or email already exists.</h2>";
+        } else {
+            echo "<h2>Registration failed.</h2>";
+        }
+    
+    echo '<a href="http://localhost:5173/">
+            <button>Back to Landing Page</button>
+          </a>';
+
 }
 
 $stmt->close();

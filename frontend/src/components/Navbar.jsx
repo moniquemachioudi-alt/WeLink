@@ -18,6 +18,10 @@ function Navbar({ avatarUrl }) {
   // create a state variable to track whether a menu is open/closed
   const [menuOpen, setMenuOpen] = useState(false);
 
+  const handleLogout = () => {
+    window.location.href = 'http://localhost:8000/logout.php';
+  };
+
   return (
     <header className="header">
       <div className="header-left">
@@ -57,6 +61,9 @@ function Navbar({ avatarUrl }) {
             <span>{item.label}</span>
           </NavLink>
         ))}
+        <button className="nav-item logout-btn" onClick={handleLogout}>
+          Log out
+        </button>
       </nav>
     </header>
   );
