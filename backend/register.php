@@ -27,7 +27,7 @@ $stmt->bind_param("sss", $studentId, $email, $passwordHash);
 
 try{
     if ($stmt->execute()) {
-        header("Location: /profile");
+        header("Location: /#/profile");
         exit();
     } 
 } catch (mysqli_sql_exception $e) {

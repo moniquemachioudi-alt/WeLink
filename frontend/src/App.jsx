@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
+import { HashRouter, Routes, Route, Link } from 'react-router-dom';
 
 import LandingPage from './pages/LandingPage.jsx';
 import Registration from './pages/Registration.jsx';
@@ -21,7 +21,7 @@ import './App.css'
 function App() {
 
   return (
-    <BrowserRouter>
+    <HashRouter>
       <Routes>
         <Route path="/" element={<LandingPage />} />
         <Route path="/register" element={<Registration />} />
@@ -31,7 +31,7 @@ function App() {
         <Route path="/marketplace" element={<Marketplace />} />
         {/* <Route path="/chats" element={<MyChats />} /> */}
       </Routes>
-    </BrowserRouter>
+    </HashRouter>
   )
 
 }

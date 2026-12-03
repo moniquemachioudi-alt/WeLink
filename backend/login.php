@@ -30,7 +30,7 @@ if ($stmt->fetch() && password_verify($password, $passwordHash)) {
     $_SESSION['student_id'] = $studentId;
     $_SESSION['email'] = $email;
 
-    header("Location: /profile");
+    header("Location: /#/profile");
     exit();
 } else {
     echo "Invalid student ID, email or password.";
