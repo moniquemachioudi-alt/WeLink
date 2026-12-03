@@ -79,7 +79,6 @@ function LandingPage() {
                 action={ isRegisterMode 
                 ? "http://localhost:8000/register.php"
                 : "http://localhost:8000/login.php" 
-
               }
                 method="POST"
                 >

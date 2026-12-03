@@ -49,6 +49,14 @@
 /* =====================================================================
    MARKETPLACE: every class starts with "mk-" because the CSS of all pages is shared
    ===================================================================== */
+/* Defined on :root (not on .mk-page) because the pop-ups are drawn OUTSIDE .mk-page */
+:root {
+  --mk-red: #bd2b26;
+  --mk-dark: #8f1d19;
+  --mk-pink: #df8380;
+  --mk-bg: #f8eeee;
+}
+
 .mk-page {
   --mk-red: #bd2b26;
   --mk-dark: #8f1d19;
@@ -148,17 +156,30 @@
 .mk-card-title { font-size: 1rem; margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .mk-card-meta { font-size: 0.85rem; color: #6b5a5a; margin-top: 4px; min-height: 1.1em; }
 
+/* your own listings: visible Delete button under the card */
+.mk-card-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 12px 12px; }
+.mk-tag { font-size: 0.8rem; font-weight: 700; color: var(--mk-dark); background: var(--mk-bg); border-radius: 999px; padding: 3px 10px; }
+
+/* where am I + how far to look */
+.mk-nearbar { background: var(--mk-bg); border: 1px solid var(--mk-pink); border-radius: 12px; padding: 10px 16px; }
+.mk-near-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.mk-near-radius { display: flex; align-items: center; gap: 8px; margin-left: auto; font-weight: 700; }
+.mk-near-radius select { font: inherit; padding: 5px 10px; border: 1px solid #bbb; border-radius: 8px; background: #fff; }
+.mk-near-form { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.mk-near-form input { font: inherit; padding: 7px 10px; border: 1px solid #bbb; border-radius: 8px; min-width: 200px; }
+
 /* ---------- buttons ---------- */
 .mk-btn { background: var(--mk-red); color: #fff; border: 2px solid var(--mk-red); border-radius: 999px; padding: 9px 20px; font: inherit; font-weight: 700; cursor: pointer; }
 .mk-btn:hover { background: var(--mk-dark); border-color: var(--mk-dark); }
 .mk-btn:disabled { opacity: 0.6; cursor: wait; }
 .mk-btn.ghost { background: #fff; color: var(--mk-red); }
 .mk-btn.ghost:hover { background: var(--mk-bg); }
-.mk-btn.danger { background: #fff; color: #b00020; border-color: #b00020; }
+.mk-btn.danger { background: #b00020; color: #fff; border-color: #b00020; }
+.mk-btn.danger:hover { background: #7f0017; border-color: #7f0017; }
 .mk-btn.small { padding: 6px 14px; font-size: 0.95rem; }
 
 /* ---------- pop-ups ---------- */
-.mk-overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.55); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 1000; }
+.mk-overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.55); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 2000; }
 .mk-modal { position: relative; background: #fff; border-radius: 18px; width: 100%; max-width: 760px; max-height: 90vh; overflow-y: auto; display: flex; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35); }
 .mk-close { position: absolute; top: 10px; right: 14px; z-index: 2; background: rgba(255, 255, 255, 0.9); border: none; border-radius: 50%; width: 34px; height: 34px; font-size: 1.5rem; line-height: 1; cursor: pointer; }
 
@@ -172,13 +193,28 @@
 .mk-modal-seller { color: #6b5a5a; font-size: 0.95rem; margin-top: 12px; }
 .mk-modal-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
 
-/* create form */
-.mk-form { flex-direction: column; gap: 12px; padding: 24px 26px; max-width: 560px; }
-.mk-form h2 { margin: 0; color: #2b1a1a; }
-.mk-form label { display: flex; flex-direction: column; gap: 4px; font-weight: 700; font-size: 0.95rem; flex: 1; }
+/* create form: the fields scroll, the Save / Cancel buttons always stay visible */
+.mk-form { flex-direction: column; max-width: 560px; padding: 0; overflow: hidden; }
+.mk-form-head { flex-shrink: 0; padding: 20px 26px 4px; }
+.mk-form-head h2 { margin: 0; color: #2b1a1a; }
+.mk-form-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 8px 26px 16px; display: flex; flex-direction: column; gap: 12px; }
+.mk-form-body > * { flex-shrink: 0; }
+.mk-form-footer { flex-shrink: 0; border-top: 1px solid #e3d3d3; padding: 12px 26px 16px; background: #fff; }
+.mk-form-buttons { display: flex; justify-content: flex-end; gap: 10px; }
+.mk-form label { display: flex; flex-direction: column; gap: 4px; font-weight: 700; font-size: 0.95rem; }
 .mk-form input, .mk-form select, .mk-form textarea { font: inherit; font-weight: 400; padding: 8px 10px; border: 1px solid #bbb; border-radius: 8px; }
 .mk-row { display: flex; gap: 12px; flex-wrap: wrap; }
+.mk-row label { flex: 1 1 140px; }
 .mk-preview { max-height: 140px; align-self: flex-start; border-radius: 10px; }
+
+/* one-time message above the map */
+.mk-notice { display: flex; justify-content: space-between; align-items: center; gap: 12px; background: #fff4d6; border: 1px solid #e6c36a; border-radius: 10px; padding: 10px 14px; }
+.mk-notice button { background: none; border: none; font-size: 1.3rem; cursor: pointer; line-height: 1; }
+
+/* map (Leaflet). isolation keeps the map's own layers from floating above the pop-ups */
+.mk-map-wrap { position: relative; z-index: 0; isolation: isolate; border-radius: 10px; overflow: hidden; border: 1px solid #ddd; }
+.mk-map-error { padding: 16px; background: #f5e1e1; border-radius: 10px; }
+.mk-map-btn { margin-top: 6px; background: #bd2b26; color: #fff; border: none; border-radius: 999px; padding: 4px 12px; font: inherit; cursor: pointer; }
 
 /* ---------- small screens ---------- */
 @media (max-width: 800px) {

@@ -56,7 +56,7 @@ function ListingModal({ listing, onClose, onToggleSave, onSetStatus, onDelete })
                 ) : (
                   <button type="button" className="mk-btn" onClick={() => onSetStatus(listing, 'Active')}>Re-activate</button>
                 )}
-                <button type="button" className="mk-btn danger" onClick={() => onDelete(listing)}>Delete</button>
+                <button type="button" className="mk-btn danger" onClick={() => onDelete(listing)}>🗑 Delete listing</button>
               </>
             ) : (
               <>
