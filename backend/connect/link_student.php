@@ -1,6 +1,6 @@
 <?php
 
-// Adds a pending request, or accpeted it they had already asked you
+// Adds a pending request, or accpeted it they had already asked you 
 require __DIR__ . '/../require_login.php';
 require __DIR__ . '/../db.php';
 

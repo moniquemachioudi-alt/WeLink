@@ -1,4 +1,6 @@
 <?php
+
+// Adds a Dismissed row so the card never returns
 require __DIR__ . '/../require_login.php';
 require __DIR__ . '/../db.php';
 

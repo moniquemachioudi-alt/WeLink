@@ -1,4 +1,6 @@
 <?php
+
+// Send the CORS headers so the Vite page on the localhost can call PHP with cookies 
 header('Access-Control-Allow-Origin: http://localhost:5173');
 header('Access-Control-Allow-Credentials: true');
 header('Access-Control-Allow-Headers: Content-Type');
