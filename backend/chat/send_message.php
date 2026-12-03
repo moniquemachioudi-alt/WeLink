@@ -26,6 +26,9 @@ if (!$otherId || $otherId === $studentId) {
 }
 
 // reject missing/non-integer IDs or messaging yourself
+
+// PHP's built-in way to count how many characters/bytes are in a message
+// use strlen, cause mb_strlen is not installed on McGill server kiet
 // if ($content === '' || mb_strlen($content) > 500) {
 if ($content === '' || strlen($content) > 500) {
     http_response_code(400);
