@@ -1,7 +1,5 @@
 <?php
 
-header("Access-Control-Allow-Origin: http://localhost:5173");
-header("Access-Control-Allow-Credentials: true");
 header("Content-Type: application/json");
 
 // the necessities fo rthe code to run, need sto be a loggged in session

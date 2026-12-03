@@ -27,7 +27,7 @@ $stmt->bind_param("sss", $studentId, $email, $passwordHash);
 
 try{
     if ($stmt->execute()) {
-        header("Location: http://localhost:5173/profile");
+        header("Location: /profile");
         exit();
     } 
 } catch (mysqli_sql_exception $e) {
@@ -37,7 +37,7 @@ try{
             echo "<h2>Registration failed.</h2>";
         }
     
-    echo '<a href="http://localhost:5173/">
+    echo '<a href="/">
             <button>Back to Landing Page</button>
           </a>';
 

@@ -1,8 +1,5 @@
 <?php
 
-// Allow my local React app (localhost:5173) to fetch from PHP
-header("Access-Control-Allow-Origin: http://localhost:5173");
-header("Access-Control-Allow-Credentials: true");
 header("Content-Type: application/json");
 
 
