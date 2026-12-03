@@ -1,8 +1,5 @@
 <?php
 
-// Allow my local React app (localhost:5173) to fetch from PHP
-header("Access-Control-Allow-Origin: http://localhost:5173");
-header("Access-Control-Allow-Credentials: true");
 header("Content-Type: application/json");
 
 
@@ -10,7 +7,7 @@ header("Content-Type: application/json");
 
 
 require __DIR__ . '/../require_login.php';
-require __DIR__ . '/../db.php'; //PHP is not connected due to issues with Mimi 
+require __DIR__ . '/../db_connect.php'; //PHP is not connected due to issues with Mimi 
 
 // header ('Content-Type: application/json');
 

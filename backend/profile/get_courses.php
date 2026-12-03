@@ -1,14 +1,12 @@
 <?php
 
-header("Access-Control-Allow-Origin: http://localhost:5173");
-header("Access-Control-Allow-Credentials: true");
 header("Content-Type: application/json");
 
 // the necessities fo rthe code to run, need sto be a loggged in session
 // connected to the database and have a term and year selected. 
 
 require __DIR__ . '/../require_login.php';
-require __DIR__ . '/../db.php';
+require __DIR__ . '/../db_connect.php';
 require __DIR__ . '/../term.php';
 
 

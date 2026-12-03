@@ -19,7 +19,7 @@ function Navbar({ avatarUrl }) {
   const [menuOpen, setMenuOpen] = useState(false);
 
   const handleLogout = () => {
-    window.location.href = 'http://localhost:8000/logout.php';
+    window.location.href = '/backend/logout.php';
   };
 
   return (
