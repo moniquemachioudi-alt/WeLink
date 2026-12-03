@@ -13,7 +13,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST'){
 
 // read JSON request body and extract receiver_id and content 
 
-$input = json_decode(file_get_contents('php://inupt'), true);
+$input = json_decode(file_get_contents('php://input'), true);
 $otherId = filter_var($input['student_id'] ?? null, FILTER_VALIDATE_INT);
 $content = trim($input['content'] ?? '');
 
@@ -26,9 +26,9 @@ if (!$otherId || $otherId === $studentId) {
 }
 
 // reject missing/non-integer IDs or messaging yourself
-if (!$otherId || $otherId === $studentId) {
+if ($content === '' || mb_strlen($content) > 500) {
     http_response_code(400);
-    echo json_encode(['error' => 'Invalid student']);
+    echo json_encode(['error' => 'Message must be 1 to 500 characters']);
     exit;
 }
 
@@ -60,11 +60,11 @@ try {
 
     // insert a new conversation row or update last_message_id if the pair already chats
     $conv = $conn->prepare(
-        "INSERT INTO conversations (user_one_id, user_two_id, last_message_id)
+        "INSERT INTO conversations (user_1, user_2, last_message_id)
          VALUES (?, ?, ?)
          ON DUPLICATE KEY UPDATE
              last_message_id = VALUES(last_message_id),
-             updated_at = CURRENT_TIMESTAMP"
+             last_message_at = CURRENT_TIMESTAMP"
     );
     $conv->bind_param('iii', $userOneId, $userTwoId, $messageId);
     $conv->execute();

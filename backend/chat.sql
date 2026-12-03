@@ -16,6 +16,8 @@ CREATE TABLE messages (
 -- Tracks the threads between Users, so that we can list who a student
 -- has chatted with and preview teh most recent message without scanning the entire messages table. 
 
+DROP TABLE IF EXISTS conversations; 
+
 CREATE TABLE conversations (
     conversation_id INT AUTO_INCREMENT PRIMARY KEY, 
     user_1 INT NOT NULL, 
@@ -25,6 +27,6 @@ CREATE TABLE conversations (
     UNIQUE KEY uq_user_pair (user_1, user_2),
     FOREIGN KEY (user_1) REFERENCES users(student_id) ON DELETE CASCADE, 
     FOREIGN KEY (user_2) REFERENCES users(student_id) ON DELETE CASCADE, 
-    FOREIGN KEY (last_message) REFERENCES messages(message_id) ON DELETE CASCADE
+    FOREIGN KEY (last_message_id) REFERENCES messages(message_id) ON DELETE SET NULL
 
 );
