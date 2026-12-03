@@ -1,6 +1,6 @@
 <?php
 require __DIR__ . '/../require_login.php';
-require __DIR__ . '/../db.php';
+require __DIR__ . '/../db_connect.php';
 
 //Returns the people who've asked to connect with you. 
 

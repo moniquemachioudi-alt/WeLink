@@ -2,7 +2,7 @@
 
 // authetication 
 require __DIR__ . '/../require_login.php';
-require __DIR__ . '/../db.php'; 
+require __DIR__ . '/../db_connect.php'; 
 
 // only allow GET requests for fetching conversations
 if ($_SERVER['REQUEST_METHOD'] !== 'GET') {

@@ -2,7 +2,7 @@
 
 // To ensure authetication to be able 
 require __DIR__ . '/../require_login.php'; 
-require __DIR__ . '/../db.php'; 
+require __DIR__ . '/../db_connect.php'; 
 
 // Only allow post requests for sending a message 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST'){
