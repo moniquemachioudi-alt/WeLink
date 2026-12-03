@@ -3,7 +3,7 @@ import Navbar from '../components/Navbar';
 
 import './Chats.css';
 import mcgillBanner from '../images/banner1.png';
-const API = 'http://localhost:8000';
+const API = '/backend';
 
 // // Make mock connections for like testing
 // const MOCK_CONNECTIONS = [
