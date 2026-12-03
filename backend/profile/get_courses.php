@@ -6,7 +6,7 @@ header("Content-Type: application/json");
 // connected to the database and have a term and year selected. 
 
 require __DIR__ . '/../require_login.php';
-require __DIR__ . '/../db.php';
+require __DIR__ . '/../db_connect.php';
 require __DIR__ . '/../term.php';
 
 

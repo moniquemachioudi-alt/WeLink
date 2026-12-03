@@ -7,7 +7,7 @@ header("Content-Type: application/json");
 
 
 require __DIR__ . '/../require_login.php';
-require __DIR__ . '/../db.php'; //PHP is not connected due to issues with Mimi 
+require __DIR__ . '/../db_connect.php'; //PHP is not connected due to issues with Mimi 
 
 // header ('Content-Type: application/json');
 

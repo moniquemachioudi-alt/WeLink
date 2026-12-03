@@ -1,5 +1,5 @@
 <?php
-
+session_start();
 include 'db_connect.php';
 
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
@@ -7,11 +7,11 @@ if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     exit("Invalid request method.");
 }
 
-$studentId = $_POST['studentId'] ?? '';
-$email = $_POST['email'] ?? '';
+$studentId = (int) ($_POST['studentId'] ?? 0);
+$email = trim($_POST['email'] ?? '');
 $password = $_POST['password'] ?? '';
 
-if (empty($studentId) || empty($email) || empty($password)) {
+if ($studentId <= 0 || empty($email) || empty($password)) {
     http_response_code(400);
     exit("Please fill in all fields.");
 }
@@ -23,27 +23,25 @@ $sql = "INSERT INTO users
         VALUES (?, ?, ?)";
 
 $stmt = $conn->prepare($sql);
-$stmt->bind_param("sss", $studentId, $email, $passwordHash);
+$stmt->bind_param("iss", $studentId, $email, $passwordHash);
 
-try{
+try {
     if ($stmt->execute()) {
+        session_regenerate_id(true);
+        $_SESSION['student_id'] = $studentId;
+        $_SESSION['school_email'] = $email;
         header("Location: /#/profile");
         exit();
-    } 
+    }
 } catch (mysqli_sql_exception $e) {
-        if ($e->getCode() === 1062) { // Duplicate user entry
-            echo "<h2>Student ID or email already exists.</h2>";
-        } else {
-            echo "<h2>Registration failed.</h2>";
-        }
-    
-    echo '<a href="/">
-            <button>Back to Landing Page</button>
-          </a>';
-
+    if ($e->getCode() === 1062) {
+        echo "<h2>Student ID or email already exists.</h2>";
+    } else {
+        echo "<h2>Registration failed.</h2>";
+    }
+    echo '<a href="/"><button>Back to Landing Page</button></a>';
 }
 
 $stmt->close();
 $conn->close();
-
 ?>
