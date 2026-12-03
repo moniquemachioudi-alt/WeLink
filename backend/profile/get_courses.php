@@ -1,5 +1,6 @@
 <?php
 
+// a GET fro all and selcted courses for teh current term.
 header("Access-Control-Allow-Origin: http://localhost:5173");
 header("Access-Control-Allow-Credentials: true");
 header("Content-Type: application/json");

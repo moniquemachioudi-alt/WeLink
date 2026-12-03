@@ -1,4 +1,6 @@
 <?php
+
+// POST profile updates into the backend and database
 require_once __DIR__ . '/../cors.php';
 require_once __DIR__ . '/../db.php';
 require_once __DIR__ . '/../require_login.php';

@@ -1,5 +1,7 @@
 <?php
 
+//Saves a message (1 to 500 characters) and updates the thread. Doesn't yet check that you're friends.
+
 // To ensure authetication to be able 
 require __DIR__ . '/../require_login.php'; 
 require __DIR__ . '/../db.php'; 

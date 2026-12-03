@@ -1,4 +1,5 @@
 <?php
+// Lists the Pending requests sent to you
 require __DIR__ . '/../require_login.php';
 require __DIR__ . '/../db.php';
 

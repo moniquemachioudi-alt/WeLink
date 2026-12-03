@@ -1,3 +1,5 @@
+<!-- THIS FILE IS ABOUT ALL THE HOBBIES AND THE SELECTED ONES FROM TEH STUDENT -->
+
 <?php
 
 // Allow my local React app (localhost:5173) to fetch from PHP

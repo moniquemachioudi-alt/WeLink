@@ -1,4 +1,6 @@
 <?php
+
+//Loads cors.php, sets the JSON, starts the header and teh session
 require __DIR__ . '/cors.php';
 header('Content-Type: application/json');
 session_start();

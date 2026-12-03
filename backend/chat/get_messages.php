@@ -1,5 +1,7 @@
 <?php
 
+//Loads the history between you and one student
+
 // authentication 
 require __DIR__ . '/../require_login.php'; 
 require __DIR__ . '/../db.php'; 

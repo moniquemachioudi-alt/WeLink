@@ -1,4 +1,5 @@
 <?php
+//Lists your threads with the other student's name and the last message
 
 // authetication 
 require __DIR__ . '/../require_login.php';

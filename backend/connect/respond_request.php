@@ -1,4 +1,6 @@
 <?php
+
+//accept or decline a pending request
 require __DIR__ . '/../require_login.php';
 require __DIR__ . '/../db.php';
 
