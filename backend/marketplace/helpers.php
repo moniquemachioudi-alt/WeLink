@@ -43,6 +43,11 @@ function read_input(): array {
         $data = json_decode(file_get_contents('php://input'), true);
         return is_array($data) ? $data : [];
     }
+    // When a request is bigger than PHP's post_max_size, PHP silently throws away the whole body
+    // (fields AND photo). Without this check the student would just see "title is required".
+    if (empty($_POST) && empty($_FILES) && (int)($_SERVER['CONTENT_LENGTH'] ?? 0) > 0) {
+        fail(413, 'That upload is too large. Please use a photo under 5 MB.');
+    }
     return $_POST;
 }
 
@@ -64,6 +69,16 @@ function run_query(mysqli $conn, string $sql, string $types = '', array $params 
     return $stmt;
 }
 
+// Number of characters in a text. Uses mbstring when it is installed, otherwise counts UTF-8 characters itself,
+// so the marketplace also works on PHP installs where the mbstring extension is switched off.
+function text_len(string $s): int {
+    if (function_exists('mb_strlen')) {
+        return mb_strlen($s);
+    }
+    $count = preg_match_all('/./us', $s);
+    return $count === false ? strlen($s) : $count;
+}
+
 function blank($v): bool {
     return $v === null || $v === '';
 }
@@ -82,30 +97,53 @@ function normalize_postal_code($raw): ?string {
 }
 
 // GET a URL and decode the JSON. Throws RuntimeException if the service can't be reached.
+// A 404 is treated as "nothing found" and returns []. The real reason for a failure goes to the PHP error log
+// (look at the window where `php -S` is running).
 function http_get_json(string $url, array $headers = []): array {
     $headers[] = 'Accept: application/json';
+    // On a laptop with XAMPP, PHP often has no list of trusted certificates and every https call fails with
+    // "SSL certificate problem". geo_config.php can switch the check off for local testing only.
+    $verify = !(defined('GEO_SSL_VERIFY') && GEO_SSL_VERIFY === false);
+    $code = 200;
+
     if (function_exists('curl_init')) {
         $ch = curl_init($url);
         curl_setopt_array($ch, [
             CURLOPT_RETURNTRANSFER => true,
-            CURLOPT_TIMEOUT        => 6,
-            CURLOPT_CONNECTTIMEOUT => 4,
+            CURLOPT_FOLLOWLOCATION => true,
+            CURLOPT_TIMEOUT        => 8,
+            CURLOPT_CONNECTTIMEOUT => 5,
             CURLOPT_HTTPHEADER     => $headers,
+            CURLOPT_SSL_VERIFYPEER => $verify,
+            CURLOPT_SSL_VERIFYHOST => $verify ? 2 : 0,
         ]);
         $body = curl_exec($ch);
         $err  = curl_error($ch);
-        curl_close($ch);
+        $code = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE);
+        if (PHP_VERSION_ID < 80000) {
+            curl_close($ch);
+        }
     } else {
-        $ctx  = stream_context_create(['http' => ['timeout' => 6, 'header' => implode("\r\n", $headers)]]);
+        $ctx = stream_context_create([
+            'http' => ['timeout' => 8, 'header' => implode("\r\n", $headers)],
+            'ssl'  => ['verify_peer' => $verify, 'verify_peer_name' => $verify],
+        ]);
         $body = @file_get_contents($url, false, $ctx);
-        $err  = $body === false ? 'request failed' : '';
+        $err  = $body === false ? 'request failed (is the openssl extension enabled in php.ini?)' : '';
     }
-    if ($body === false || $body === null || $err) {
-        throw new RuntimeException('Location service unreachable: ' . $err);
+
+    if ($body === false || $body === null || $err !== '') {
+        throw new RuntimeException("Could not reach $url: $err");
+    }
+    if ($code === 404) {
+        return [];
+    }
+    if ($code >= 400) {
+        throw new RuntimeException("$url answered HTTP $code");
     }
     $data = json_decode($body, true);
     if (!is_array($data)) {
-        throw new RuntimeException('Location service returned something unexpected');
+        throw new RuntimeException("$url did not return JSON");
     }
     return $data;
 }
@@ -126,13 +164,36 @@ function geocode_with_provider(string $postal): ?array {
         return $loc ? [(float)$loc['lat'], (float)$loc['lng']] : null;
     }
 
-    // Free fallback. Full codes are sparse in OpenStreetMap, so try the whole code, then the first 3 characters.
-    foreach ([$postal, substr($postal, 0, 3)] as $query) {
-        $url = 'https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&country=Canada&postalcode='
-             . urlencode($query);
-        $d = http_get_json($url, ['User-Agent: WeLink-COMP307-student-project']);
-        if (!empty($d[0]['lat']) && !empty($d[0]['lon'])) {
-            return [(float)$d[0]['lat'], (float)$d[0]['lon']];
+    $fsa = substr($postal, 0, 3);
+
+    // 1) OpenStreetMap Nominatim (free). Full codes are sparse in OpenStreetMap, so try the whole code,
+    //    then the first 3 characters.
+    $nominatimError = null;
+    try {
+        foreach ([$postal, $fsa] as $query) {
+            $url = 'https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&country=Canada&postalcode='
+                 . urlencode($query);
+            $d = http_get_json($url, ['User-Agent: WeLink-COMP307-student-project']);
+            if (!empty($d[0]['lat']) && !empty($d[0]['lon'])) {
+                return [(float)$d[0]['lat'], (float)$d[0]['lon']];
+            }
+        }
+    } catch (RuntimeException $e) {
+        error_log($e->getMessage());
+        $nominatimError = $e;
+    }
+
+    // 2) Zippopotam (free, no key): only knows the first 3 characters, which is plenty for a map pin
+    try {
+        $d = http_get_json('https://api.zippopotam.us/ca/' . urlencode($fsa));
+        $p = $d['places'][0] ?? null;
+        if ($p && isset($p['latitude'], $p['longitude'])) {
+            return [(float)$p['latitude'], (float)$p['longitude']];
+        }
+    } catch (RuntimeException $e) {
+        error_log($e->getMessage());
+        if ($nominatimError) {
+            throw $e;   // both services unreachable
         }
     }
     return null;
@@ -166,6 +227,34 @@ function geocode_or_fail(mysqli $conn, string $postal): array {
         fail(422, "We couldn't find the postal code $postal");
     }
     return $coords;
+}
+
+// Coordinates sent by the BROWSER next to a postal code. The browser can look a code up even when this server
+// can't (no certificate problems, works on any server), so the frontend does the lookup and sends the result.
+// Only points inside Canada are accepted. Returns [lat, lng] or null.
+function hint_coords(array $in): ?array {
+    $lat = $in['latitude'] ?? null;
+    $lng = $in['longitude'] ?? null;
+    if (!is_numeric($lat) || !is_numeric($lng)) {
+        return null;
+    }
+    $lat = (float)$lat;
+    $lng = (float)$lng;
+    if ($lat < 41.0 || $lat > 84.0 || $lng < -142.0 || $lng > -52.0) {
+        return null;
+    }
+    return [$lat, $lng];
+}
+
+// Like geocode_or_fail, but never stops the request: returns [lat, lng], or null when the code could not be placed
+// (lookup service down, or code unknown). Listings use it: they are still saved, just without a map pin.
+function geocode_or_null(mysqli $conn, string $postal): ?array {
+    try {
+        return geocode_postal_code($conn, $postal);
+    } catch (RuntimeException $e) {
+        error_log($e->getMessage());
+        return null;
+    }
 }
 
 function client_ip(): string {
@@ -271,12 +360,12 @@ function validate_listing_fields(array $in, bool $partial): array {
 
     if (!$partial || array_key_exists('title', $in)) {
         $t = trim((string)($in['title'] ?? ''));
-        if ($t === '' || mb_strlen($t) > 100) fail(400, 'title is required (max 100 characters)');
+        if ($t === '' || text_len($t) > 100) fail(400, 'title is required (max 100 characters)');
         $out['title'] = $t;
     }
     if (array_key_exists('description', $in)) {
         $d = trim((string)$in['description']);
-        if (mb_strlen($d) > 2000) fail(400, 'description is limited to 2000 characters');
+        if (text_len($d) > 2000) fail(400, 'description is limited to 2000 characters');
         $out['description'] = $d;
     }
     if (!$partial || array_key_exists('price', $in)) {
@@ -298,7 +387,7 @@ function validate_listing_fields(array $in, bool $partial): array {
     }
     if (array_key_exists('location_text', $in)) {
         $l = trim((string)$in['location_text']);
-        if (mb_strlen($l) > 100) fail(400, 'location_text is limited to 100 characters');
+        if (text_len($l) > 100) fail(400, 'location_text is limited to 100 characters');
         $out['location_text'] = $l === '' ? null : $l;
     }
 
@@ -343,19 +432,31 @@ function save_listing_image(): ?string {
         return null;
     }
     $f = $_FILES['image'];
-    if ($f['error'] !== UPLOAD_ERR_OK) fail(400, 'Image upload failed');
-    if ($f['size'] > MAX_IMAGE_BYTES) fail(400, 'Image must be 5 MB or smaller');
+    if ($f['error'] === UPLOAD_ERR_INI_SIZE || $f['error'] === UPLOAD_ERR_FORM_SIZE) {
+        fail(413, 'That photo is too large. Please use one under 5 MB.');
+    }
+    if ($f['error'] !== UPLOAD_ERR_OK) {
+        fail(400, 'The photo upload failed (error code ' . $f['error'] . ')');
+    }
+    if ($f['size'] > MAX_IMAGE_BYTES) {
+        fail(413, 'That photo is too large. Please use one under 5 MB.');
+    }
 
-    $mime = (new finfo(FILEINFO_MIME_TYPE))->file($f['tmp_name']);
+    // getimagesize reads the real file header (needs no PHP extension) and proves it is a picture,
+    // whatever the file is called
+    $info = @getimagesize($f['tmp_name']);
+    $mime = $info['mime'] ?? '';
     $allowed = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp'];
-    if (!isset($allowed[$mime])) fail(400, 'Image must be a JPG, PNG or WebP');
+    if (!isset($allowed[$mime])) {
+        fail(400, 'The photo must be a JPG, PNG or WebP image');
+    }
 
-    if (!is_dir(LISTING_UPLOAD_DIR)) {
-        mkdir(LISTING_UPLOAD_DIR, 0775, true);
+    if (!is_dir(LISTING_UPLOAD_DIR) && !mkdir(LISTING_UPLOAD_DIR, 0775, true)) {
+        fail(500, 'The server cannot create the uploads folder');
     }
     $name = bin2hex(random_bytes(12)) . '.' . $allowed[$mime];
     if (!move_uploaded_file($f['tmp_name'], LISTING_UPLOAD_DIR . $name)) {
-        fail(500, 'Could not save image');
+        fail(500, 'The server could not save the photo (is backend/uploads writable?)');
     }
     return LISTING_UPLOAD_URL . $name;
 }

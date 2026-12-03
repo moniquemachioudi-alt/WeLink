@@ -20,9 +20,15 @@ if ((int)$listing['seller_id'] !== $studentId) fail(403, 'You can only edit your
 
 $fields = validate_listing_fields($in, true);
 
-// new postal code -> new map pin
+// new postal code -> new map pin (listing is still saved without a pin if the lookup fails)
+$warning = null;
 if (isset($fields['postal_code'])) {
-    [$fields['latitude'], $fields['longitude']] = geocode_or_fail($conn, $fields['postal_code']);
+    $coords = hint_coords($in) ?? geocode_or_null($conn, $fields['postal_code']);
+    $fields['latitude']  = $coords ? $coords[0] : null;
+    $fields['longitude'] = $coords ? $coords[1] : null;
+    if (!$coords) {
+        $warning = "Saved, but we couldn't place that postal code on the map.";
+    }
 }
 
 if (array_key_exists('status', $in)) {
@@ -58,4 +64,4 @@ if (array_key_exists('image_path', $fields)) {
 }
 
 $rows = query_rows($conn, listing_select(viewer_origin($conn, $studentId)) . ' WHERE l.listing_id = ?', 'ii', [$studentId, $id]);
-echo json_encode(['success' => true, 'listing' => format_listing($rows[0], $studentId)]);
+echo json_encode(['success' => true, 'listing' => format_listing($rows[0], $studentId), 'warning' => $warning]);

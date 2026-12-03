@@ -8,7 +8,6 @@ session login through `require_login.php`, JSON in / JSON out, `credentials: 'in
     backend/reset_db.sh                 (2 lines added at the end: marketplace tables + seed)
     frontend/src/api/marketplace.js     (fetch helpers)
     frontend/src/components/MarketplaceMap.jsx   (map with pins)
-    frontend/.env.example
 
 Add to `.gitignore`:
 
@@ -23,19 +22,32 @@ Photos are saved in `backend/uploads/listings/` and served at `http://localhost:
 
 ### Postal codes -> map pins (geocoding)
 Creating a listing requires a Canadian postal code. The server turns it into coordinates and saves them
-(each code is cached in `postal_code_cache`, so it is only looked up once).
-- **With a Google key (recommended, matches the plan):** copy `geo_config.example.php` to `geo_config.php`,
-  paste a Google key with the **Geocoding API** enabled. This is a *server* key, separate from the browser key.
-- **Without a key:** it falls back to OpenStreetMap Nominatim (free, less precise for full postal codes).
-Pins sit on the postal code's location, not the seller's door, and other students only see the first 3
-characters (`postal_area`, e.g. H3A). The full code is only returned to the seller.
+(each code is cached in `postal_code_cache`, so it is only looked up once). It tries, in order: Google (only if
+you put a key in `geo_config.php`), OpenStreetMap Nominatim, then Zippopotam. **If every service is down or the code
+isn't found, the listing is still saved, just without a pin, and the student sees a warning.**
+Pins sit on the postal code's area, not the seller's door (and are nudged ~50 m so stacked pins stay visible).
+Other students only see the first 3 characters (`postal_area`, e.g. H3A). The full code goes only to the seller.
+
+**"SSL certificate problem" (XAMPP on Windows).** The window running `php -S` prints the real reason when a lookup
+fails. If it says `SSL certificate problem: unable to get local issuer certificate`, PHP has no list of trusted
+certificates. Proper fix: download https://curl.se/ca/cacert.pem to `C:\xampp\php\extras\ssl\cacert.pem`, then in
+`C:\xampp\php\php.ini` set `curl.cainfo="C:\xampp\php\extras\ssl\cacert.pem"` and
+`openssl.cafile="C:\xampp\php\extras\ssl\cacert.pem"`, and restart `php -S`. Quick fix for your own computer only:
+copy `geo_config.example.php` to `geo_config.php` and set `GEO_SSL_VERIFY` to `false`.
+
+### Photos
+Max 5 MB, JPG/PNG/WebP. The browser shrinks big photos (over 1 MB) to 1600 px before uploading. The server checks the
+real file type, saves it in `backend/uploads/listings/` and serves it at `http://localhost:8000/uploads/listings/<file>`
+(so `php -S` must be started from inside `backend/`). If uploads are refused as too large, raise `upload_max_filesize`
+and `post_max_size` in php.ini (XAMPP's defaults are fine). On the course server `backend/uploads` must be writable.
 
 ### Map in React
-    cp frontend/.env.example frontend/.env    # then paste VITE_GOOGLE_MAPS_API_KEY (Maps JavaScript API)
+Leaflet + OpenStreetMap, loaded from a CDN: no API key, no billing, no npm install. It only needs internet.
 
 ## Endpoints (base: http://localhost:8000/marketplace/)
 | Method | File | What it does |
 |---|---|---|
+| GET  | diagnose.php?postal=H2T1S6 | DEV ONLY health check (local requests only): PHP extensions, upload limits, database, tables, postal-code lookup |
 | POST | set_location.php | save where I am: `{latitude, longitude}` or `{postal_code}` or `{source:"ip"}` |
 | GET  | get_location.php | my saved location or `{location: null}` |
 | GET  | get_listings.php | browse/search. Params: `q`, `category`, `min_price`, `max_price`, `sort` (newest/price_asc/price_desc/**distance**), `max_km`, `lat`+`lng`, `exclude_mine`, `limit`, `offset` |
@@ -96,3 +108,16 @@ List endpoints answer `{ listings: [...], origin: {lat, lng} | null }`. A listin
     curl -c jar -b jar -X POST localhost:8000/marketplace/create_listing.php \
       -H "Content-Type: application/json" \
       -d '{"title":"Lab coat","price":15,"category":"Class material","postal_code":"H2T 1S6"}'
+
+## Troubleshooting "Failed to fetch"
+That message means the browser could not talk to the PHP server at all (it is not an error from the code).
+1. Is `php -S localhost:8000` running, from inside `backend/`? Open `http://localhost:8000/marketplace/diagnose.php` in the browser.
+   You should see JSON. If the page does not load, the server is not running.
+2. Is the app open at exactly `http://localhost:5173`? `cors.php` only allows that address (not 127.0.0.1, not port 5174).
+3. Add `?postal=H2T1S6` to the diagnose address to see why a postal-code lookup fails. Note the app does the lookup in
+   the browser first, so a failing server-side lookup no longer blocks anything.
+
+## Location bar and distance
+On entering the Marketplace the student is asked for a postal code (or "Use my current location"). Afterwards a bar shows
+`Near H2T 1S6 · Change · Show listings within [10 km]`. The distance filters Today's Picks, the grid and the map pins, and
+the map zooms to exactly that circle. "Any distance" shows everything.
