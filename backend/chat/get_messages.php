@@ -1,10 +1,8 @@
 <?php
 
-//Loads the history between you and one student
-
 // authentication 
 require __DIR__ . '/../require_login.php'; 
-require __DIR__ . '/../db.php'; 
+require __DIR__ . '/../db_connect.php'; 
 
 //only allow GET requests for laoding chat history
 if ($_SERVER['REQUEST_METHOD'] !== 'GET') {

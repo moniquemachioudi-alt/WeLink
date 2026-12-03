@@ -2,7 +2,7 @@
 
 <?php
 require __DIR__ . '/../require_login.php';
-require __DIR__ . '/../db.php';
+require __DIR__ . '/../db_connect.php';
 mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 
 // Only accept POST

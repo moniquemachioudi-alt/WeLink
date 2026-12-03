@@ -3,7 +3,7 @@ import Navbar from '../components/Navbar';
 
 import './Chats.css';
 import mcgillBanner from '../images/banner1.png';
-const API = 'http://localhost:8000';
+const API = '/backend';
 
 // // Make mock connections for like testing
 // const MOCK_CONNECTIONS = [
@@ -122,7 +122,7 @@ function Chats() {
     bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages]);
 
-  // when you hit "send" display the text in the screen (not the chat box)
+  // dispaly the new connection in the Chats, when two people connect
   const handleSend = async (e) => {
     e.preventDefault();
     const trimmed = draft.trim();
@@ -131,7 +131,7 @@ function Chats() {
     try {
       const res = await fetch(`${API}/chat/send_message.php`, {
         method: 'POST', 
-        headers: {'Content-Type': application/json},
+        headers: {'Content-Type': 'application/json'},
         credentials: 'include', 
         body: JSON.stringify ({
           student_id: selectedFriend.student_id, 
@@ -148,7 +148,7 @@ function Chats() {
         {
           message_id: data.message_id, 
           sender_id: Number(data.sender_id), 
-          receiver_id: Number(data,receiver_id), 
+          receiver_id: Number(data.receiver_id), 
           content: data.content, 
           sent_at: new Date().toISOString(),
         }

@@ -3,7 +3,7 @@
 // Finds students sharing a hobby or a same-term course, hides anyone you already have a 
 // friends row with, and returns names, shared lists, mutual friends, and matchScore
 require __DIR__ . '/../require_login.php';
-require __DIR__ . '/../db.php';
+require __DIR__ . '/../db_connect.php';
 
 function rows($conn, $sql, $types, ...$params) {
     $stmt = $conn->prepare($sql);
@@ -70,8 +70,8 @@ foreach ($candidates as $cand) {
                       FROM profile WHERE student_id = ?", 'i', $id)[0] ?? null;
 
     // each part is worth a third: 3 hobbies, 9 classes, all of your friends
-    $h = min(count($hobbies) / 3, 1);
-    $c = min(count($classes) / 9, 1);
+    $h = min(count($hobbies) / 1, 1);
+    $c = min(count($classes) / 1, 1);
     $m = $myFriendCount > 0 ? count($mutuals) / $myFriendCount : 0;
     $pct = (int)round(100 / 3 * ($h + $c + $m));
 

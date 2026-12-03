@@ -21,10 +21,8 @@ build/
 npm-debug.log*
 
 # Backend 
-/backend/profile/db.php
 
 
-db.php
 db_connect.php
 chat.sql
 cs307-group16-key

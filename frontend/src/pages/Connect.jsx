@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import Navbar from '../components/Navbar';
 import './Connect.css';
 import mcgillBanner from '../images/banner1.png';
-const API = 'http://localhost:8000';
+const API = '/backend';
 
 // const MOCK_CANDIDATES = [
 //   {
