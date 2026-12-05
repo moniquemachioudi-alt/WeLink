@@ -329,17 +329,22 @@ useEffect(() => {
           <div className="profile-actions">
             <button
               type="button"
-              className="btn-edit-profile"
+              className={`btn-edit-profile ${isEditing ? 'is-saving' : ''}`}
               onClick={async () => {
                 if (isEditing) {
-                  const ok = await saveProfile();
-                  if (!ok) return;
+                  const [okProfile, okCourses, okHobbies] = await Promise.all([
+                    saveProfile(),
+                    saveCourses(),
+                    saveHobbies(),
+                  ]);
+                  if (!okProfile || !okCourses || !okHobbies) return;
                 }
                 setIsEditing(!isEditing);
                 setActivePicker(null);
               }}
             >
-              <img src={edit} alt="Edit" className="btn-icon" /> {isEditing ? 'Save profile' : 'Edit profile'}
+              <img src={edit} alt="Edit" className="btn-icon" /> 
+              {isEditing ? 'Save profile' : 'Edit profile'}
             </button>
 
           </div>
@@ -386,26 +391,23 @@ useEffect(() => {
         {/* Underneath, we have the two columns 1. CS classes 2. hobbies (later more columns) */}
         <div className="sections-grid">
           {/* 1. CS Classes */}
-          <div className="section-column">
+          <div className={`section-column ${isEditing ? 'editing-mode' : ''}`}>
             <div className="section-pill">
               <div className="section-pill-text">
                 <b>From classes</b>
                 <span>{classMatchesTotal} matches</span>
               </div>
-              <button
-                type="button"
-                className="section-add-btn"
-                onClick={async () => {
-                  if (activePicker === 'classes') {
-                    const ok = await saveCourses();
-                    if (ok) setActivePicker(null);
-                  } else {
-                    setActivePicker('classes');
-                  }
-                }}
-              >
-                {activePicker === 'classes' ? '✓' : '+'}
-              </button>
+
+              {/* only dsplay the '+' button in editing mode */}
+              {isEditing && (
+                <button
+                  type="button"
+                  className="section-add-btn"
+                  onClick={() => setActivePicker(activePicker === 'classes' ? null : 'classes')}
+                >
+                  {activePicker === 'classes' ? '✓' : '+'}
+                </button>
+              )}
             </div>
 
             {activePicker === 'classes' ? (
@@ -438,26 +440,23 @@ useEffect(() => {
           </div>
 
           {/* 2. Hobbies (Max 3) */}
-          <div className="section-column">
+          <div className={`section-column ${isEditing ? 'editing-mode' : ''}`}>
             <div className="section-pill">
               <div className="section-pill-text">
                 <b>From similar hobbies</b>
                 <span>{hobbyMatchesTotal} matches</span>
               </div>
-              <button
-                type="button"
-                className="section-add-btn"
-                onClick={async () => {
-                  if (activePicker === 'hobbies') {
-                    const ok = await saveHobbies();
-                    if (ok) setActivePicker(null);
-                  } else {
-                    setActivePicker('hobbies');
-                  }
-                }}
-              >
-                {activePicker === 'hobbies' ? '✓' : '+'}
-              </button>
+
+              {/* Only display the '+' button in editing mode */}
+              {isEditing && (
+                <button
+                  type="button"
+                  className="section-add-btn"
+                  onClick={() => setActivePicker(activePicker === 'hobbies' ? null : 'hobbies')}
+                >
+                  {activePicker === 'hobbies' ? '✓' : '+'}
+                </button>
+              )}
             </div>
 
             {activePicker === 'hobbies' ? (

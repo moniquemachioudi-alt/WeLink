@@ -170,7 +170,7 @@
   justify-content: flex-end;
 }
 
-.btn-edit-profile {
+/* .btn-edit-profile {
   width: 100%;
   max-width: 160px;
   padding: 9px 18px;
@@ -186,7 +186,45 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
+} */
+
+.btn-edit-profile {
+  background-color: #ffffff;
+  color: #bd2b26;
+  border: 1.5px solid #bd2b26;
+  border-radius: 999px;
+  padding: 8px 18px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.15s ease;
 }
+
+.btn-edit-profile:hover {
+  background-color: #fbe9e8;
+}
+
+
+/* Solid McGill Red when actively editing so "Save profile" stands out */
+.btn-edit-profile.is-saving {
+  background-color: #bd2b26;
+  color: #ffffff;
+}
+
+.btn-edit-profile.is-saving:hover {
+  background-color: #9e221e;
+}
+
+.btn-edit-profile.is-saving .btn-icon {
+  filter: brightness(0) invert(1); /* Turns dark edit icon white on red button */
+}
+
+
+
+
+
 
 .btn-icon {
   width: 16px;
@@ -263,6 +301,9 @@
   margin-bottom: 4px;
 }
 
+
+
+
 .major-edit-input::placeholder {
   color: rgba(255, 255, 255, 0.75);
 }
@@ -275,6 +316,8 @@
   margin-bottom: 2px;
 }
 
+.social-item input,
+.name-edit-row input,
 .minor-edit-input {
   background-color: rgba(255, 255, 255, 0.14);
   border: 1px dashed rgba(255, 255, 255, 0.85);
@@ -288,10 +331,38 @@
   margin-bottom: 4px;
 }
 
+
+.social-item input:focus,
+.name-edit-row input:focus,
+.major-edit-input:focus,
+.minor-edit-input:focus {
+  border-style: solid;
+  background-color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(189, 43, 38, 0.12);
+}
+
+
+
+
 .minor-edit-input::placeholder {
   color: rgba(255, 255, 255, 0.7);
 }
 
+
+
+.name-edit-row {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin: 8px 0;
+}
+
+.name-edit-row input {
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-align: center;
+  width: 150px;
+}
 
 /* ================ Bottom 2-Column Match Sections ================ */
 .sections-grid {
@@ -410,4 +481,18 @@
 .picker-option.disabled {
   opacity: 0.45;
   cursor: not-allowed;
+}
+
+
+
+.section-column.editing-mode {
+  border: 1.5px dashed #bd2b26;
+  border-radius: 18px;
+  padding: 12px;
+  background-color: #fffcfc;
+}
+
+/* Optional: Let users click an "×" on tags directly while in edit mode */
+.section-column.editing-mode .section-item-row {
+  border: 1px dashed #df8380;
 }
