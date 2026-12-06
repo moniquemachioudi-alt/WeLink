@@ -88,27 +88,27 @@
 }
 
 .social-item input {
-  background-color: #f7f9fb;
-  border: 1.5px dashed #cfd8e3;
+  /* background-color: #ffffff; */
+  border: 1.5px dashed #df8380;
   border-radius: 999px;
   color: #222222;
   font-family: inherit;
   font-size: 0.85rem;
-  padding: 4px 12px;
+  padding: 4px 14px;
   text-align: left;
   outline: none;
-  transition: all 0.15s ease;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
 }
 
 .social-item input::placeholder {
   color: rgba(34, 34, 34, 0.55);
 }
 
-.social-item input:focus {
+/* .social-item input:focus {
   border-style: solid;
   background-color: #ffffff;
   box-shadow: 0 0 0 3px rgba(189, 43, 38, 0.12);
-}
+} */
 
 .social-link-btn {
   text-decoration: none;
@@ -119,9 +119,15 @@
   transition: background-color 0.15s ease, color 0.15s ease;
 }
 
-.social-link-btn:hover {
+/* .social-link-btn:hover {
   background-color: #fbe9e8;
   color: #bd2b26;
+} */
+
+.social-item input:hover,
+.social-item input:focus {
+  border-color: #bd2b26;
+  background-color: #fffcfc;
 }
 
 /* ================ Profile Pic Placeholder ================ */
@@ -184,7 +190,8 @@
 }
 
 .name-edit-row input {
-  background-color: #fdf6f6;
+  /* background-color: #fdf6f6; */
+  /* background-color: rgba(236, 65, 59, 0.45); */
   border: 1.5px solid #bd2b26;
   border-radius: 999px;
   color: #bd2b26;
@@ -202,10 +209,10 @@
   color: rgba(189, 43, 38, 0.45);
 }
 
-.name-edit-row input:focus {
+/* .name-edit-row input:focus {
   background-color: #ffffff;
-  box-shadow: 0 0 0 3px rgba(189, 43, 38, 0.15);
-}
+  /* box-shadow: 0 0 0 3px rgba(189, 43, 38, 0.15); 
+} */
 
 .profile-connections {
   margin: 0;
@@ -213,6 +220,11 @@
   font-size: 0.85rem;
   font-weight: 700;
   color: #111111;
+}
+
+.name-edit-row input:hover,
+.name-edit-row input:focus {
+  background-color: #fffcfc;
 }
 
 /* ================ Edit & Save Profile Buttons ================ */
@@ -226,7 +238,8 @@
   max-width: 160px;
   padding: 9px 18px;
   border-radius: 999px;
-  background-color: #bfe4f9;
+  /* background-color: #bfe4f9; */
+    background-color: #f5f5f5;
   border: 2px solid #bfe4f9;
   color: #111111;
   font-family: system-ui, -apple-system, sans-serif;
@@ -304,7 +317,7 @@
   opacity: 0.95;
 }
 
-.major-edit-input {
+/* .major-edit-input {
   width: auto;
   min-width: 180px;
   max-width: 100%;
@@ -320,7 +333,28 @@
   text-align: center;
   outline: none;
   margin-bottom: 4px;
+} */
+
+
+.major-edit-input {
+  width: auto;
+  min-width: 180px;
+  max-width: 100%;
+  box-sizing: border-box;
+  background-color: rgba(255, 255, 255, 0.16);
+  border: 1.5px solid #ffffff;
+  border-radius: 999px;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 1.1rem;
+  font-weight: 700;
+  padding: 4px 14px;
+  text-align: center;
+  outline: none;
+  margin-bottom: 4px;
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
+
 
 .major-edit-input::placeholder {
   color: rgba(255, 255, 255, 0.75);
@@ -334,8 +368,8 @@
 }
 
 .minor-edit-input {
-  background-color: rgba(255, 255, 255, 0.14);
-  border: 1px dashed rgba(255, 255, 255, 0.85);
+  background-color: rgba(255, 255, 255, 0.12);
+  border: 1.5px dashed rgba(255, 255, 255, 0.9);
   border-radius: 999px;
   color: #ffffff;
   font-family: inherit;
@@ -344,19 +378,27 @@
   text-align: center;
   outline: none;
   margin-bottom: 4px;
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 .minor-edit-input::placeholder {
   color: rgba(255, 255, 255, 0.7);
 }
 
+
+.major-edit-input:hover,
+.minor-edit-input:hover {
+  background-color: rgba(255, 255, 255, 0.24);
+}
+
+
 .major-edit-input:focus,
 .minor-edit-input:focus {
-  border-style: solid;
   background-color: #ffffff;
   color: #111111;
-  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.25);
 }
+
+
 
 /* ================ Bottom 2-Column Match Sections ================ */
 .sections-grid {
