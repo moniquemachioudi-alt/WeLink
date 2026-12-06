@@ -1,3 +1,5 @@
+<!-- POST of hobbies, enforced a maximum of 3 hobbies for the students picks -->
+
 <?php
 require __DIR__ . '/../require_login.php';
 require __DIR__ . '/../db_connect.php';

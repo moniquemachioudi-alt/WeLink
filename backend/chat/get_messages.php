@@ -19,6 +19,11 @@ if (!$otherId || $otherId === $studentId) {
     exit;
 }
 
+$after = filter_var($_GET['after'] ?? 0, FILTER_VALIDATE_INT);
+if ($after === false || $after < 0) {
+    $after = 0;
+}
+
 // load messages in both directions between the logged-in user and the selected student
 $stmt = $conn->prepare(
     "SELECT
@@ -29,11 +34,12 @@ $stmt = $conn->prepare(
         m.sent_at
      FROM messages m
      -- I want to check for both the sender and receiver for both directions
-     WHERE (m.sender_id = ? AND m.receiver_id = ?)
-        OR (m.sender_id = ? AND m.receiver_id = ?)
-     ORDER BY m.sent_at ASC, m.message_id ASC"
+    WHERE ((m.sender_id = ? AND m.receiver_id = ?)
+        OR (m.sender_id = ? AND m.receiver_id = ?))
+       AND m.message_id > ?
+     ORDER BY m.message_id ASC"
 );
-$stmt->bind_param('iiii', $studentId, $otherId, $otherId, $studentId);
+$stmt->bind_param('iiiii', $studentId, $otherId, $otherId, $studentId, $after);
 $stmt->execute();
 $result = $stmt->get_result();
 

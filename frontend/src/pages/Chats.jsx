@@ -22,6 +22,7 @@ function Chats() {
                                        // to rememebr the text you drafted
   const bottomRef = useRef(null);
   const textareaRef = useRef(null);     
+  const lastIdRef = useRef(0); //highest message_id this page has shown
   
   // the user's id returned by the backend to style outgoing
   const [currentUserId, setCurrentUserId] = useState(null); 
@@ -88,6 +89,7 @@ function Chats() {
     }
 
     let isMounted = true;
+    let timer; //for the polling!!!
 
     async function loadMessages() {
       try {
@@ -105,18 +107,52 @@ function Chats() {
         if (data.current_user_id) {
           setCurrentUserId(Number(data.current_user_id));
         }
-        setMessages(data.messages || []);
+        const list = data.messages || [];
+        lastIdRef.current = Math.max(0, ...list.map((m) => Number(m.message_id)));
+        setMessages(list);
       } catch (err) {
         if (isMounted) setError(err.message);
       }
     }
 
-    loadMessages();
+        // for now this only logs what the server says is new
+    async function checkForNew() {
+      try {
+        const res = await fetch(
+          `${API}/chat/get_messages.php?student_id=${encodeURIComponent(selectedFriend.student_id)}&after=${lastIdRef.current}`,
+          { credentials: 'include' }
+        );
+        const data = await res.json();
+        const fresh = data.messages || [];
+
+        if (!isMounted || fresh.length === 0) return;   // nothing new thennnn change nothing
+
+        lastIdRef.current = Number(fresh[fresh.length - 1].message_id);
+
+        setMessages((prev) => {
+          const seen = new Set(prev.map((m) => Number(m.message_id)));
+          const add = fresh.filter((m) => !seen.has(Number(m.message_id)));
+          return add.length ? [...prev, ...add] : prev;   // nothing new thennnnn return the same array
+        });  
+
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    // start the timer only after the history has loaded, so lastIdRef is filled in
+    loadMessages().then(() => {
+      if (isMounted) timer = setInterval(checkForNew, 3000);
+    });
+
     return () => {
       isMounted = false;
+      clearInterval(timer);   // stop the timer when you switch friends or leave the page
     };
   }, [selectedFriend]);
-
+  
+  
+  
   // Auto-scroll to bottom when a new messages arrive
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -142,6 +178,21 @@ function Chats() {
       if (!res.ok || !data.success) {
         throw new Error(data.error || 'Failed to send message'); 
       }
+
+      setMessages((prev) => {
+        if (prev.some((m) => Number(m.message_id) === Number(data.message_id))) return prev;
+        return [
+          ...prev,
+          {
+            message_id: data.message_id,
+            sender_id: Number(data.sender_id),
+            receiver_id: Number(data.receiver_id),
+            content: data.content,
+            sent_at: new Date().toISOString(),
+          },
+        ];
+      });
+
       setCurrentUserId(Number(data.sender_id)); 
       setMessages((prev) => [
         ...prev,

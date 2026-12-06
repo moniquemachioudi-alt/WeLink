@@ -1,4 +1,6 @@
 <?php
+
+// Replaces the student's picks for the current term 
 require __DIR__ . '/../require_login.php';
 require __DIR__ . '/../db_connect.php';
 require __DIR__ . '/../term.php';

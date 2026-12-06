@@ -1,3 +1,5 @@
+<!-- THIS FILE IS ABOUT ALL THE HOBBIES AND THE SELECTED ONES FROM TEH STUDENT -->
+
 <?php
 
 header("Content-Type: application/json");

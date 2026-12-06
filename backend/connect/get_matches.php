@@ -1,4 +1,7 @@
 <?php
+
+// Finds students sharing a hobby or a same-term course, hides anyone you already have a 
+// friends row with, and returns names, shared lists, mutual friends, and matchScore
 require __DIR__ . '/../require_login.php';
 require __DIR__ . '/../db_connect.php';
 
