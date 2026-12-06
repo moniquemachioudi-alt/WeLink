@@ -239,7 +239,7 @@
   padding: 9px 18px;
   border-radius: 999px;
   /* background-color: #bfe4f9; */
-    background-color: #f5f5f5;
+    background-color: #ffffff;
   border: 2px solid #bfe4f9;
   color: #111111;
   font-family: system-ui, -apple-system, sans-serif;
@@ -254,13 +254,15 @@
 }
 
 .btn-edit-profile:hover {
-  background-color: #a6d8f5;
-  border-color: #a6d8f5;
+  background-color: #77bce6;
+  /* border-color: #a6d8f5; */
 }
 
 .btn-edit-profile.is-saving {
-  background-color: #8cc9ee;
-  border-color: #5ba9d9;
+  /* background-color: #8cc9ee;
+  border-color: #5ba9d9; */
+  background-color: #ffffff;
+  border: 2px solid #bfe4f9;
   color: #0b2536;
 }
 
