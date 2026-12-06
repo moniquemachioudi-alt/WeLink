@@ -22,11 +22,13 @@
 }
 
 .nav-item:hover {
-  background-color: rgba(255, 255, 255, 0.30);
+  /* background-color: rgba(255, 255, 255, 0.30); */
+  background-color: rgba(139, 51, 48, 0.45)
 }
 
 .nav-item.active {
-  background-color: #cb706d;
+  /* background-color: #cb706d; */
+  background-color: rgba(139, 51, 48, 0.45)
 }
 
 .logout-btn {
