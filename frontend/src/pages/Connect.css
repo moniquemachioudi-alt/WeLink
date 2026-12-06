@@ -108,6 +108,7 @@
 }
 
 /* ================= Center deck - red box in the middle ================ */
+.center-deck h2
 .center-deck {
   width: 500px;
   max-width: 100%;
@@ -119,6 +120,8 @@
   /* box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28); */
   text-align: center;
 }
+
+.center-deck h2 
 
 /* This is the top part BASIC INFO */
 .card-top {
@@ -156,13 +159,13 @@
 
 /* Name and Last name (first letter) */
 .card-info h1 {
-  margin: 30px;
+  margin: 20px;
   /* margin-bottom: 15px; */
   color: #f9f9f9;
   font-family: "Garamond", "Georgia", "Times New Roman", serif;
   font-size: 3rem;
   font-weight: 500;
-   line-height: 1.2;          /* make sure the first name and last name do not overlap  */
+  line-height: 1.2;          /* make sure the first name and last name do not overlap  */
   overflow-wrap: break-word;
 }
 

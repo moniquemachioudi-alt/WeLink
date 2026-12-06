@@ -36,7 +36,7 @@ function Connect() {
   const [currentIndex, setCurrentIndex] = useState(0);    // which card you are currently looking at
   const currentPerson = candidates[currentIndex];    
   const [friends, setFriends] = useState([]);            // the list that comes back from the server
-  const [showFriends, setShowFriends] = useState(false); // is the panel open?     
+  // const [showFriends, setShowFriends] = useState(false); // is the panel open?     
 
   // loading the deck (LHS center RHS)
   useEffect(() => {
@@ -163,21 +163,21 @@ const handleCancel = async (studentId) => {
   }
 };
 
-  const toggleFriends = async () => {
-    if (showFriends) {            // already open: just close it
-      setShowFriends(false);
-      return;
-    }
-    try {
-      const res = await fetch(`${API}/connect/list_friends.php`, { credentials: 'include' });
-      const data = await res.json();
-      setFriends(data.friends || []);
-      setShowFriends(true);
-    } catch (err) {
-      console.error('Could not load friends', err);
-      alert('Could not reach the server');
-    }
-  };
+  // const toggleFriends = async () => {
+  //   if (showFriends) {            // already open: just close it
+  //     setShowFriends(false);
+  //     return;
+  //   }
+  //   try {
+  //     const res = await fetch(`${API}/connect/list_friends.php`, { credentials: 'include' });
+  //     const data = await res.json();
+  //     setFriends(data.friends || []);
+  //     setShowFriends(true);
+  //   } catch (err) {
+  //     console.error('Could not load friends', err);
+  //     alert('Could not reach the server');
+  //   }
+  // };
 
 
   return (
@@ -212,11 +212,13 @@ const handleCancel = async (studentId) => {
               ))}
             </div>
           )}
-                    <button type="button" className="btn-accept" onClick={toggleFriends}>
-            {showFriends ? 'Hide friends' : 'See friends'}
-          </button>
 
-          {showFriends && (
+
+          {/* <button type="button" className="btn-accept" onClick={toggleFriends}>
+            {showFriends ? 'Hide friends' : 'See friends'}
+          </button> */}
+
+          {/* {showFriends && (
             friends.length === 0 ? (
               <p className="stack-empty">No friends yet</p>
             ) : (
@@ -238,7 +240,9 @@ const handleCancel = async (studentId) => {
                 ))}
               </div>
             )
-          )}
+          )} */}
+
+
         </div>
 
 

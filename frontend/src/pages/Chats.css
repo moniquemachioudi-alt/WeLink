@@ -16,7 +16,7 @@
 
 .chats-page {
   width: 100%;
-  max-width: 900px;
+  max-width: 1160px; /* Room for Friends column + Existing Chats + Convo window */
   height: 100%;
   display: grid;
   grid-template-rows: auto 1fr; 
@@ -41,6 +41,7 @@
   border-radius: 20px;
   background: transparent;
   color: #555;
+  font-family: system-ui, -apple-system, sans-serif;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.2s ease;
@@ -54,7 +55,6 @@
   background: #bd2b26; /* McGill red */
   color: #fff;
 }
-
 
 /* =================== Groups Chats & Class Chats => Coming Soon Box =================== */
 .coming-soon-box {
@@ -73,11 +73,29 @@
 /* =================== Split Container =================== */
 .chat-split-container {
   display: grid;
-  /* grid-template-columns: 300px 1fr;  */
-  grid-template-columns: minmax(140px, 1fr) 2fr;      /* Left = 1/3 (min 140px), Right = 2/3 */
+  /* Far-left Friends column | Existing Chats sidebar | Convo window */
+  grid-template-columns: minmax(175px, 230px) minmax(160px, 1fr) 2fr;
   height: 100%;
   min-height: 0;
   overflow: hidden;
+}
+
+/* ---------------- Far-Left Column : Connected Friends ---------------- */
+.friends-column {
+  overflow-y: auto;
+  min-height: 0;
+  border-right: 2px solid #dcd5ca;
+  background: #f6f1e9;
+}
+
+.sidebar-section-title {
+  padding: 12px 14px 4px;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #555555;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
 
 /* ---------------- Left Panel : Only display accepted connections ---------------- */
@@ -92,6 +110,7 @@
 .empty-sidebar {
   padding: 24px 16px;
   color: #777;
+  font-family: system-ui, -apple-system, sans-serif;
   text-align: center;
   font-size: 0.9rem;
 }
@@ -135,13 +154,13 @@
 }
 
 .contact-preview {
+  font-family: system-ui, -apple-system, sans-serif;
   font-size: 0.85rem;
   color: #666;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
-
 
 /* ---------------- Right Panel : Display the convo ----------------  */
 .convo-window {
@@ -150,7 +169,6 @@
   flex-direction: column; 
   height: 100%;
   min-height: 0; /* Crucial: stops messages from pushing the input bar out */
-  /* overflow: hidden; */
 }
 
 /* to make the text input stick to the bottom! */
@@ -161,11 +179,11 @@
   min-height: 0; /* Crucial: passes the height lock down to the feed */
 }
 
-
 /* ---------------- everything chat customization ----------------  */
 .chat-placeholder {
   margin: auto;
   color: #777;
+  font-family: system-ui, -apple-system, sans-serif;
 }
 
 .chat-window-header {
@@ -212,7 +230,7 @@
   border-radius: 18px;
   outline: none;
   font-size: 0.95rem;
-  font-family: inherit;
+  font-family: system-ui, -apple-system, sans-serif;
   line-height: 1.4;
   resize: none;          /* Hides manual drag corner */
   overflow-y: auto;      /* Scrolls internally once it hits max-height */
@@ -231,6 +249,7 @@
   border-radius: 20px;
   outline: none;
   font-size: 0.95rem;
+  font-family: system-ui, -apple-system, sans-serif;
 }
 
 .chat-input-bar input:focus {
@@ -243,6 +262,7 @@
   border-radius: 20px;
   background: #bd2b26;
   color: #fff;
+  font-family: system-ui, -apple-system, sans-serif;
   font-weight: 600;
   cursor: pointer;
 }
@@ -256,6 +276,7 @@
   max-width: 66%;               /* Caps bubble width at 2/3 of the convo window */
   padding: 10px 14px;
   border-radius: 16px;
+  font-family: system-ui, -apple-system, sans-serif;
   line-height: 1.4;
   overflow-wrap: break-word;    /* Breaks long continuous words/URLs onto a new line */
   word-wrap: break-word;
@@ -286,4 +307,54 @@
   background: #f6f2eb; 
   color: #222;
   border-bottom-left-radius: 4px;
+}
+
+/* =================== The friends panel =================== */
+.friend-card {
+  background-color: #9e221e;
+  border-radius: 14px;
+  padding: 12px 14px;
+  margin: 10px 12px;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border: 2px solid transparent;
+}
+
+.friend-card.selected {
+  border-color: #ffffff;
+}
+
+.friend-card-name {
+  font-family: "Garamond", "Georgia", "Times New Roman", serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.friend-card-sub {
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 0.82rem;
+  opacity: 0.9;
+  line-height: 1.25;
+}
+
+.say-hi-btn {
+  width: 100%;
+  padding: 7px 14px;
+  border: none;
+  border-radius: 999px;
+  background-color: #ffffff;
+  color: #222222;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.say-hi-btn:hover {
+  background-color: #fff8ef;
+  transform: scale(1.02);
 }
