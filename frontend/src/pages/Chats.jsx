@@ -253,11 +253,13 @@ function Chats() {
       (c) => Number(c.student_id) === Number(friend.student_id)
     );
 
+    // If a chat already exists, just display that existing chat
     if (existingConvo) {
       setSelectedFriend(existingConvo);
       return;
     }
 
+    // Otherwise open the chat draft with "Hi!" without adding to active chats yet
     setSelectedFriend({
       student_id: Number(friend.student_id),
       first_name: friend.first_name,
@@ -330,10 +332,10 @@ function Chats() {
 
               {/* ---------------- Far-Left Column : Connected Friends + Say Hi ---------------- */}
               <aside className="friends-column">
-                <div className="sidebar-section-title">Friends ({friends.length})</div>
+                <div className="sidebar-section-title">Connections ({friends.length})</div>
 
                 {friends.length === 0 ? (
-                  <p className="empty-sidebar">No friends yet. Link with students in Connect!</p>
+                  <p className="empty-sidebar">No connections yet. Link with students in Connect!</p>
                 ) : (
                   friends.map((friend) => {
                     const hasExistingChat = connections.some(
