@@ -277,7 +277,7 @@ function MyProfile() {
                   type="text"
                   value={profile.instagram}
                   onChange={(e) => setProfile({ ...profile, instagram: e.target.value })}
-                  placeholder="Instagram handle or URL"
+                  placeholder="Instagram username or URL"
                 />
               </div>
             ) : igLink ? (
@@ -423,7 +423,7 @@ function MyProfile() {
                   value={profile.minor || ''}
                   size={Math.max((profile.minor || '').length, 18)}  // make the text box grow wider as your type
                   onChange={(e) => setProfile({ ...profile, minor: e.target.value })}
-                  placeholder="Minor (optional)..."
+                  placeholder="Minor (optional)"
                 />
               </>
             ) : (

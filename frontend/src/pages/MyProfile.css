@@ -119,14 +119,14 @@
   transition: background-color 0.15s ease, color 0.15s ease;
 }
 
-/* .social-link-btn:hover {
+.social-link-btn:hover {
   background-color: #fbe9e8;
   color: #bd2b26;
-} */
+}
 
-.social-item input:hover,
+/* .social-item input:hover, */
 .social-item input:focus {
-  border-color: #bd2b26;
+  /* border-color: #bd2b26; */
   background-color: #fffcfc;
 }
 
@@ -254,7 +254,7 @@
 }
 
 .btn-edit-profile:hover {
-  background-color: #77bce6;
+  background-color: #bfe4f9;
   /* border-color: #a6d8f5; */
 }
 
