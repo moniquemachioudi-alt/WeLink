@@ -183,12 +183,18 @@
 
 /* ---------------- everything chat customization ----------------  */
 .chat-placeholder {
-  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  text-align: center;
   color: #777;
   font-family: system-ui, -apple-system, sans-serif;
 }
 
-.chat-window-header {
+.chat-window-header {git 
   font-family: "Garamond", "Georgia", "Times New Roman", serif;
   flex-shrink: 0;
   padding: 14px 20px;
