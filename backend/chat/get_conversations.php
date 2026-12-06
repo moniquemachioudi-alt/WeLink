@@ -33,26 +33,25 @@ if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
 // Fetch all Accepted friends in either direction, plus their latest chat message (if any)
 // Instead of looking at the "conversations" table, which only gets a row after someone sends a message
 // isntead we look at "friends" table for everyone that actually "Accepted" status
+// UPDATE : Only return conversations that actually have at least one message,
+// so newly connected friends stay in Friends until a message is sent.
 $stmt = $conn->prepare(
     "SELECT
         c.conversation_id,
-        COALESCE(c.last_message_at, f.created_at) AS last_message_at,
+        c.last_message_at,
         u.student_id AS other_student_id,
         COALESCE(p.firstname, 'Student') AS firstname,
         COALESCE(p.lastname, CAST(u.student_id AS CHAR)) AS lastname,
-        COALESCE(m.content, 'Say hi!') AS last_message,
+        m.content AS last_message,
         m.sender_id AS last_sender_id
-     FROM friends f
+     FROM conversations c
      JOIN users u
-       ON u.student_id = CASE WHEN f.sender_id = ? THEN f.receiver_id ELSE f.sender_id END
+       ON u.student_id = CASE WHEN c.user_1 = ? THEN c.user_2 ELSE c.user_1 END
      LEFT JOIN profile p ON p.student_id = u.student_id
-     LEFT JOIN conversations c
-       ON c.user_1 = LEAST(f.sender_id, f.receiver_id)
-      AND c.user_2 = GREATEST(f.sender_id, f.receiver_id)
-     LEFT JOIN messages m ON m.message_id = c.last_message_id
-     WHERE (f.sender_id = ? OR f.receiver_id = ?)
-       AND f.status = 'Accepted'
-     ORDER BY last_message_at DESC"
+     INNER JOIN messages m ON m.message_id = c.last_message_id
+     WHERE (c.user_1 = ? OR c.user_2 = ?)
+       AND c.last_message_id IS NOT NULL
+     ORDER BY c.last_message_at DESC"
 );
 
 
@@ -66,7 +65,6 @@ while ($row = $result->fetch_assoc()) {
     $conversations[] = $row;
 }
 
-// echo json_encode(['success' => true, 'conversations' => $conversations]);
 echo json_encode([
     'success'         => true,
     'current_user_id' => $studentId,

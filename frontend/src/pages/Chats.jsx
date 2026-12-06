@@ -62,12 +62,22 @@ function Chats() {
           last_message_at: c.last_message_at,
         }));
 
-        const normalizedFriends = (friendsData.friends || []).map((f) => ({
-          student_id: Number(f.student_id),
-          first_name: f.firstname || '',
-          last_name: f.lastname || '',
-          major: f.major || '',
-        }));
+        const rawFriends = Array.isArray(friendsData.friends) ? friendsData.friends : [];
+
+        const normalizedFriends =
+          rawFriends.length > 0
+            ? rawFriends.map((f) => ({
+                student_id: Number(f.student_id ?? f.id ?? f.friend_id),
+                first_name: f.firstname ?? f.first_name ?? '',
+                last_name: f.lastname ?? f.last_name ?? '',
+                major: f.major ?? f.program_major ?? '',
+              }))
+            : normalized.map((c) => ({
+                student_id: c.student_id,
+                first_name: c.first_name,
+                last_name: c.last_name,
+                major: '',
+              }));
 
         setConnections(normalized);
         setFriends(normalizedFriends);
@@ -75,7 +85,6 @@ function Chats() {
         if (convosData.current_user_id) {
           setCurrentUserId(Number(convosData.current_user_id));
         }
-        setSelectedFriend((prev) => prev ?? normalized[0] ?? null);
       } catch (err) {
         if (isMounted) setError(err.message);
       } finally {

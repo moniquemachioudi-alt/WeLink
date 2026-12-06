@@ -108,7 +108,7 @@
 }
 
 /* ================= Center deck - red box in the middle ================ */
-.center-deck h2
+
 .center-deck {
   width: 500px;
   max-width: 100%;
@@ -121,7 +121,7 @@
   text-align: center;
 }
 
-.center-deck h2 
+
 
 /* This is the top part BASIC INFO */
 .card-top {
