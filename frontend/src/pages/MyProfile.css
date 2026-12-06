@@ -239,9 +239,10 @@
   padding: 9px 18px;
   border-radius: 999px;
   /* background-color: #bfe4f9; */
-    background-color: #ffffff;
+    background-color: #bfe4f9;
   border: 2px solid #bfe4f9;
   color: #111111;
+  /* font-family: system-ui, -apple-system, sans-serif; */
   font-family: system-ui, -apple-system, sans-serif;
   font-size: 0.85rem;
   font-weight: 700;
@@ -254,7 +255,7 @@
 }
 
 .btn-edit-profile:hover {
-  background-color: #bfe4f9;
+  background-color: #9bc3da;
   /* border-color: #a6d8f5; */
 }
 

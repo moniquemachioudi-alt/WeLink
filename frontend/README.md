@@ -1,3 +1,23 @@
+# Fonts used 
+
+for buttons :   
+
+    font-family: system-ui, -apple-system, sans-serif;
+
+for headings and labels
+
+    font-family: "Garamond", "Georgia", "Times New Roman", serif;
+
+for normal body text 
+
+      font-family: "Victor Mono", "Cascadia Code", monospace;
+
+
+
+
+
+
+
 # React + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
