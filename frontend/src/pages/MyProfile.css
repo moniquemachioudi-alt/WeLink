@@ -6,11 +6,11 @@
   color: #ffffff;
   font-family: "Garamond", "Georgia", "Times New Roman", serif;
   display: flex;
-  justify-content: flex-start; /* make space between WeLink and Fall 2026 */
+  justify-content: flex-start;
   align-items: center;
   padding: 0 36px;
   box-sizing: border-box;
-  gap: 16px; /* make space between WeLink and Fall 2026 */
+  gap: 16px;
 }
 
 .header-left {
@@ -44,21 +44,6 @@
 }
 
 /* ================ Campus Banner ================ */
-/* .campus-banner {
-  width: 100%;
-  height: 166px;
-  display: flex;
-  align-items: center;
-  box-sizing: border-box;
-}
-
-.mcgill-banner {
-  height: 100%;
-  width: 100%;
-  object-fit: cover;
-  display: block;
-} */
-
 .mcgill-banner {
   width: 100%;
   height: 166px;
@@ -66,10 +51,9 @@
   display: block;
 }
 
-/* ================ for the socials media stuff ================ */
 .profile-container {
   width: 100%;
-  padding: 0 36px;  /* make the socials & buttons line up with the top nav bar */
+  padding: 0 36px; /* Aligns socials & buttons with the top nav bar */
   box-sizing: border-box;
   margin: 0 auto;
 }
@@ -81,14 +65,13 @@
   padding-top: 14px;
 }
 
-/* Left Socials */
+/* ================ Left Socials ================ */
 .social-links {
   display: flex;
   flex-direction: column;
   gap: 10px;
   font-family: system-ui, -apple-system, sans-serif;
-  /* font-size: 0.9rem; */
-  font-size: clamp(0.7rem, 0.9vw, 1.3rem); /* to resize as the window reiszes too */
+  font-size: clamp(0.7rem, 0.9vw, 1.3rem);
   color: #222222;
 }
 
@@ -104,7 +87,50 @@
   object-fit: contain;
 }
 
-/* ================ for the profile pic placeholder ================ */
+.social-item input {
+  /* background-color: #ffffff; */
+  border: 1.5px dashed #df8380;
+  border-radius: 999px;
+  color: #222222;
+  font-family: inherit;
+  font-size: 0.85rem;
+  padding: 4px 14px;
+  text-align: left;
+  outline: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.social-item input::placeholder {
+  color: rgba(34, 34, 34, 0.55);
+}
+
+/* .social-item input:focus {
+  border-style: solid;
+  background-color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(189, 43, 38, 0.12);
+} */
+
+.social-link-btn {
+  text-decoration: none;
+  color: #222222;
+  padding: 5px 12px 5px 8px;
+  border-radius: 999px;
+  width: fit-content;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.social-link-btn:hover {
+  background-color: #fbe9e8;
+  color: #bd2b26;
+}
+
+/* .social-item input:hover, */
+.social-item input:focus {
+  /* border-color: #bd2b26; */
+  background-color: #fffcfc;
+}
+
+/* ================ Profile Pic Placeholder ================ */
 .profile-center {
   display: flex;
   flex-direction: column;
@@ -112,15 +138,13 @@
   text-align: center;
 }
 
-/* the place holder for the profile pic */
 .profile-oval {
   width: 205px;
   height: 240px;
-  border-radius: 42%; /* Creates a smooth oval when width != height */
+  border-radius: 42%; /* Smooth oval when width != height */
   border: 6px solid #ffffff;
-  /* background-color: #ffe682; */
   background-color: rgba(186, 130, 72, 1);
-  margin-top: -125px; /* Overlaps the bottom half of the campus banner */
+  margin-top: -125px; /* Overlaps bottom half of the campus banner */
   overflow: hidden;
   display: flex;
   align-items: center;
@@ -129,15 +153,10 @@
   transition: transform 0.2s ease;
 }
 
-/* make the profil pic hovering (when you want to add a photo */
-/* .profile-oval:hover {
-  transform: scale(1.02);
-} */
-
 .profile-oval-img {
   width: 100%;
   height: 100%;
-  object-fit: cover; /* Crops any uploaded photo cleanly inside the oval */
+  object-fit: cover;
 }
 
 .upload-hint {
@@ -147,6 +166,14 @@
   font-weight: 700;
 }
 
+/* no hovering thingy when not in editing mode  */
+.profile-oval.is-locked {
+  cursor: default;
+}
+
+
+/* ================ Name and Last name edits ================ */
+
 .profile-name {
   margin: 10px 0 2px;
   font-family: "Garamond", "Georgia", "Times New Roman", serif;
@@ -154,6 +181,38 @@
   font-weight: 400;
   color: #bd2b26;
 }
+
+.name-edit-row {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin: 10px 0 6px;
+}
+
+.name-edit-row input {
+  /* background-color: #fdf6f6; */
+  /* background-color: rgba(236, 65, 59, 0.45); */
+  border: 1.5px solid #bd2b26;
+  border-radius: 999px;
+  color: #bd2b26;
+  font-family: "Garamond", "Georgia", "Times New Roman", serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  padding: 5px 16px;
+  text-align: center;
+  width: 155px;
+  outline: none;
+  transition: all 0.15s ease;
+}
+
+.name-edit-row input::placeholder {
+  color: rgba(189, 43, 38, 0.45);
+}
+
+/* .name-edit-row input:focus {
+  background-color: #ffffff;
+  /* box-shadow: 0 0 0 3px rgba(189, 43, 38, 0.15); 
+} */
 
 .profile-connections {
   margin: 0;
@@ -163,8 +222,12 @@
   color: #111111;
 }
 
+.name-edit-row input:hover,
+.name-edit-row input:focus {
+  background-color: #fffcfc;
+}
 
-/* ================ Edit and Add sections buttons ================ */
+/* ================ Edit & Save Profile Buttons ================ */
 .profile-actions {
   display: flex;
   justify-content: flex-end;
@@ -175,9 +238,11 @@
   max-width: 160px;
   padding: 9px 18px;
   border-radius: 999px;
-  background-color: #bfe4f9;
+  /* background-color: #bfe4f9; */
+    background-color: #ffffff;
   border: 2px solid #bfe4f9;
   color: #111111;
+  /* font-family: system-ui, -apple-system, sans-serif; */
   font-family: system-ui, -apple-system, sans-serif;
   font-size: 0.85rem;
   font-weight: 700;
@@ -186,7 +251,26 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
+  transition: all 0.15s ease;
 }
+
+.btn-edit-profile:hover {
+  background-color: #9bc3da;
+  border-color: #9bc3da;
+}
+
+.btn-edit-profile.is-saving:hover 
+.btn-edit-profile.is-saving {
+  /* background-color: #8cc9ee;
+  border-color: #5ba9d9; */
+  background-color: #bfe4f9;
+  border: 2px solid #bfe4f9;
+  color: #0b2536;
+}
+
+/* .btn-edit-profile.is-saving:hover {
+  background-color: #bfe4f9;
+} */
 
 .btn-icon {
   width: 16px;
@@ -194,16 +278,13 @@
   object-fit: contain;
 }
 
-/* ================ For the major ================ */
+/* ================ Major & Minor Pill ================ */
 .major-pill {
-  /* max-width: 400px;       allow for the red text box holder to adjust */
-  position: relative; /* Anchor for the fixed left icon */
-  width: 100%;         /* Fills available width on smaller screens */
-  max-width: 800px; /* Fixed width so the pill never resizes when text changes
-  max-width: 100%; /* Keeps it responsive on smaller screens */
+  position: relative;
+  width: 100%;
+  max-width: 800px;
   min-height: 68px;
   box-sizing: border-box;
-
   margin: 20px auto 28px;
   background-color: #bd2b26;
   color: #ffffff;
@@ -217,9 +298,6 @@
 }
 
 .major-icon {
-  /* position: absolute; */
-  left: 10 px; /* Locks the grad cap at the exact same spot from the left edge */
-  top: 50%;
   width: 36px;
   height: 36px;
   object-fit: contain;
@@ -243,13 +321,11 @@
   opacity: 0.95;
 }
 
-.major-edit-input {
-  /* max-width: 700px; */
+/* .major-edit-input {
   width: auto;
   min-width: 180px;
-  max-width: 100%; /* Stops expanding before hitting the 64px icon buffer */
+  max-width: 100%;
   box-sizing: border-box;
-  
   background-color: rgba(255, 255, 255, 0.18);
   border: 1.5px solid #ffffff;
   border-radius: 999px;
@@ -261,13 +337,33 @@
   text-align: center;
   outline: none;
   margin-bottom: 4px;
+} */
+
+
+.major-edit-input {
+  width: auto;
+  min-width: 180px;
+  max-width: 100%;
+  box-sizing: border-box;
+  background-color: rgba(255, 255, 255, 0.16);
+  border: 1.5px solid #ffffff;
+  border-radius: 999px;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 1.1rem;
+  font-weight: 700;
+  padding: 4px 14px;
+  text-align: center;
+  outline: none;
+  margin-bottom: 4px;
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
+
 
 .major-edit-input::placeholder {
   color: rgba(255, 255, 255, 0.75);
 }
 
-/* ================ For the minor ================ */
 .minor-label {
   font-size: 1rem;
   font-weight: 600;
@@ -276,8 +372,8 @@
 }
 
 .minor-edit-input {
-  background-color: rgba(255, 255, 255, 0.14);
-  border: 1px dashed rgba(255, 255, 255, 0.85);
+  background-color: rgba(255, 255, 255, 0.12);
+  border: 1.5px dashed rgba(255, 255, 255, 0.9);
   border-radius: 999px;
   color: #ffffff;
   font-family: inherit;
@@ -286,6 +382,7 @@
   text-align: center;
   outline: none;
   margin-bottom: 4px;
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 .minor-edit-input::placeholder {
@@ -293,12 +390,26 @@
 }
 
 
+.major-edit-input:hover,
+.minor-edit-input:hover {
+  background-color: rgba(255, 255, 255, 0.24);
+}
+
+
+.major-edit-input:focus,
+.minor-edit-input:focus {
+  background-color: #ffffff;
+  color: #111111;
+}
+
+
+
 /* ================ Bottom 2-Column Match Sections ================ */
 .sections-grid {
   max-width: 820px;
   margin: 0 auto 48px;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr)); /* make both colums equal width */
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 32px;
 }
 
@@ -322,9 +433,7 @@
 }
 
 .section-pill-text b {
-  /* font-size: 1.2rem; */
-  font-size: clamp(0.5rem, 3vw, 1rem); /* to resize as the window reiszes too */
-
+  font-size: clamp(0.5rem, 3vw, 1rem);
 }
 
 .section-pill-text span {

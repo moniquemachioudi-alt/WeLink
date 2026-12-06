@@ -34,7 +34,9 @@ function Connect() {
   const [outgoing, setOutgoing] = useState([]);           // Added incoming state
   const [loading, setLoading] = useState(true);           // 'loading' = "finding your matches"
   const [currentIndex, setCurrentIndex] = useState(0);    // which card you are currently looking at
-  const currentPerson = candidates[currentIndex];         
+  const currentPerson = candidates[currentIndex];    
+  const [friends, setFriends] = useState([]);            // the list that comes back from the server
+  // const [showFriends, setShowFriends] = useState(false); // is the panel open?     
 
   // loading the deck (LHS center RHS)
   useEffect(() => {
@@ -153,13 +155,30 @@ const handleCancel = async (studentId) => {
       alert(data.error || 'Could not cancel request');
       return;
     }
-    // Remove from left stack once accepted or declined
-    setIncoming((prev) => prev.filter((p) => p.student_id !== studentId));
+     // remove from the right stack (outgoing) once cancelled
+    setOutgoing((prev) => prev.filter((p) => p.student_id !== studentId));
   } catch (err) {
     console.error('Could not cancel request', err);
     alert('Could not reach the server');
   }
 };
+
+  // const toggleFriends = async () => {
+  //   if (showFriends) {            // already open: just close it
+  //     setShowFriends(false);
+  //     return;
+  //   }
+  //   try {
+  //     const res = await fetch(`${API}/connect/list_friends.php`, { credentials: 'include' });
+  //     const data = await res.json();
+  //     setFriends(data.friends || []);
+  //     setShowFriends(true);
+  //   } catch (err) {
+  //     console.error('Could not load friends', err);
+  //     alert('Could not reach the server');
+  //   }
+  // };
+
 
   return (
     <>
@@ -193,6 +212,37 @@ const handleCancel = async (studentId) => {
               ))}
             </div>
           )}
+
+
+          {/* <button type="button" className="btn-accept" onClick={toggleFriends}>
+            {showFriends ? 'Hide friends' : 'See friends'}
+          </button> */}
+
+          {/* {showFriends && (
+            friends.length === 0 ? (
+              <p className="stack-empty">No friends yet</p>
+            ) : (
+              <div className="mini-card-list">
+                {friends.map((f) => (
+                  <div className="mini-card" key={f.student_id}>
+                    <div className="mini-name">{f.firstname} {f.lastname}</div>
+                    {f.major && <div className="mini-major">{f.major}</div>}
+                    <div className="mini-actions">
+                      <button
+                        type="button"
+                        className="btn-accept"
+                        onClick={() => console.log('message', f.student_id)}
+                      >
+                        Message
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )
+          )} */}
+
+
         </div>
 
 
