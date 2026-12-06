@@ -2,7 +2,8 @@ import React from 'react';
 import { imageSrc, formatPrice, CATEGORY_ICONS } from '../api/marketplace';
 
 // One square in the grid. Clicking it opens the details; the heart saves it.
-function ListingCard({ listing, onOpen, onToggleSave }) {
+// Your own listings get a visible Delete button.
+function ListingCard({ listing, onOpen, onToggleSave, onDelete }) {
   const src = imageSrc(listing.image_url);
   const where = [listing.postal_area, listing.distance_km != null ? `${listing.distance_km} km` : null]
     .filter(Boolean)
@@ -42,6 +43,22 @@ function ListingCard({ listing, onOpen, onToggleSave }) {
         <div className="mk-card-title">{listing.title}</div>
         <div className="mk-card-meta">{where}</div>
       </div>
+
+      {listing.is_mine && onDelete && (
+        <div className="mk-card-actions">
+          <span className="mk-tag">Your listing</span>
+          <button
+            type="button"
+            className="mk-btn small danger"
+            onClick={(e) => {
+              e.stopPropagation();
+              onDelete(listing);
+            }}
+          >
+            🗑 Delete
+          </button>
+        </div>
+      )}
     </div>
   );
 }
