@@ -34,9 +34,56 @@ if ($stmt->fetch() && password_verify($password, $passwordHash)) {
     header("Location: /#/profile");
     exit();
 } else {
-    echo "Invalid student ID, email or password.";
+    http_response_code(401);
 }
 
 $stmt->close();
 $conn->close();
 ?>
+
+//make the login error page pretty
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login Failed</title>
+    <style>
+        body {
+            background-color: #fbe9e8;
+            font-family: Garamond, Georgia, serif;
+            text-align: center;
+            padding-top: 150px;
+        }
+
+        h2 {
+            color: #bd2b26;
+            font-size: 2rem;
+        }
+
+        p {
+            color: #555;
+            font-size: 1.1rem;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 11px 28px;
+            background-color: #bd2b26;
+            color: white;
+            text-decoration: none;
+            border-radius: 999px;
+            font-size: 1.1rem;
+        }
+
+        a:hover {
+            background-color: #9e221e;
+        }
+    </style>
+</head>
+<body>
+    <h2>Login Unsuccessful</h2>
+    <p>Invalid student ID, email or password. Please try again.</p>
+    <a href="/">Back to Login</a>
+</body>
+</html>
