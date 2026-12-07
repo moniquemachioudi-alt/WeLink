@@ -46,10 +46,11 @@ try {
         exit();
     }
 } catch (mysqli_sql_exception $e) {
+    
     if ($e->getCode() === 1062) {
-        echo "<h2>Student ID or email already exists.</h2>";
+        $errorMessage = "Student ID or email already exists. Please try again.";
     } else {
-        echo "<h2>Registration failed.</h2>";
+        $errorMessage = "Registration failed. Please try again.";
     }
 }}
 
