@@ -309,7 +309,7 @@ function listing_select(?array $origin = null): string {
     $dist = $origin ? ', ' . distance_sql($origin['lat'], $origin['lng']) . ' AS distance_km' : '';
     return "
     SELECT l.listing_id, l.seller_id, l.title, l.description, l.price, l.category,
-           l.postal_code, l.location_text, l.latitude, l.longitude, l.image_path,
+           l.postal_code, l.location_text, l.contact_info, l.latitude, l.longitude, l.image_path,
            l.lease_start, l.lease_end, l.bedrooms, l.status, l.created_at,
            p.firstname AS seller_firstname, p.lastname AS seller_lastname,
            (s.student_id IS NOT NULL) AS saved$dist
@@ -332,6 +332,7 @@ function format_listing(array $r, int $viewerId): array {
         'postal_area'   => substr($r['postal_code'], 0, 3),        // e.g. 'H3A' (public)
         'postal_code'   => $mine ? $r['postal_code'] : null,       // full code only for the seller
         'location_text' => $r['location_text'],
+        'contact_info'  => $r['contact_info'] ?? '',
         'latitude'      => $r['latitude'] !== null ? (float)$r['latitude'] : null,
         'longitude'     => $r['longitude'] !== null ? (float)$r['longitude'] : null,
         'distance_km'   => isset($r['distance_km']) ? round((float)$r['distance_km'], 1) : null,
@@ -390,6 +391,11 @@ function validate_listing_fields(array $in, bool $partial): array {
         if (text_len($l) > 100) fail(400, 'location_text is limited to 100 characters');
         $out['location_text'] = $l === '' ? null : $l;
     }
+    if (!$partial || array_key_exists('contact_info', $in)) {
+        $ci = trim((string)($in['contact_info'] ?? ''));
+        if ($ci === '' || text_len($ci) > 150) fail(400, 'contact_info is required (max 150 characters)');
+        $out['contact_info'] = $ci;
+    }
 
     // lease extras (only meaningful for Housing)
     foreach (['lease_start', 'lease_end'] as $k) {
@@ -421,7 +427,7 @@ function validate_listing_fields(array $in, bool $partial): array {
 // prepared-statement type letter for each column
 const LISTING_COLUMN_TYPES = [
     'title' => 's', 'description' => 's', 'price' => 'd', 'category' => 's',
-    'postal_code' => 's', 'location_text' => 's', 'latitude' => 'd', 'longitude' => 'd',
+    'postal_code' => 's', 'location_text' => 's', 'contact_info' => 's', 'latitude' => 'd', 'longitude' => 'd',
     'lease_start' => 's', 'lease_end' => 's', 'bedrooms' => 'i',
     'image_path' => 's', 'status' => 's',
 ];

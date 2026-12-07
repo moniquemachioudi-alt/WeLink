@@ -191,6 +191,57 @@
 .mk-modal-tags, .mk-modal-lease { display: flex; flex-direction: column; gap: 4px; margin: 12px 0; font-size: 0.98rem; color: #4a3a3a; }
 .mk-modal-desc { white-space: pre-wrap; line-height: 1.35; }
 .mk-modal-seller { color: #6b5a5a; font-size: 0.95rem; margin-top: 12px; }
+/* seller contact info card inside listing details pop-up */
+.mk-contact-card {
+  margin-top: 14px;
+  padding: 12px 14px;
+  background: var(--mk-bg);
+  border: 1px solid var(--mk-pink);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.mk-contact-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--mk-dark);
+}
+.mk-contact-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.mk-contact-link, .mk-contact-value {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #2b1a1a;
+  text-decoration: none;
+  word-break: break-word;
+}
+.mk-contact-link:hover {
+  color: var(--mk-red);
+  text-decoration: underline;
+}
+.mk-copy-btn {
+  background: #fff;
+  color: var(--mk-red);
+  border: 1px solid var(--mk-pink);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.mk-copy-btn:hover {
+  background: #fdeaea;
+}
 .mk-modal-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
 
 /* create form: the fields scroll, the Save / Cancel buttons always stay visible */

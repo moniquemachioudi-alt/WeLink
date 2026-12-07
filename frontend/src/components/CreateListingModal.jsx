@@ -30,7 +30,7 @@ async function shrinkImage(file) {
 function CreateListingModal({ onClose, onCreated }) {
   const [form, setForm] = useState({
     title: '', price: '', category: 'Class material', postal_code: '',
-    location_text: '', description: '', lease_start: '', lease_end: '', bedrooms: '',
+    location_text: '', contact_info: '', description: '', lease_start: '', lease_end: '', bedrooms: '',
   });
   const [photo, setPhoto] = useState(null);
   const [preview, setPreview] = useState(null);
@@ -67,6 +67,9 @@ function CreateListingModal({ onClose, onCreated }) {
     if (form.price === '' || Number(form.price) < 0) return setError('Please add a valid price');
     if (!normalizePostalCode(form.postal_code)) {
       return setError('Please add a valid Canadian postal code, like H3A 0G4. It puts your listing on the map.');
+    }
+    if (!form.contact_info.trim()) {
+      return setError('Please add a phone number or email so buyers can contact you.');
     }
 
     const fd = new FormData();
@@ -127,6 +130,16 @@ function CreateListingModal({ onClose, onCreated }) {
               <input name="location_text" value={form.location_text} onChange={handleChange} maxLength={100} placeholder="Plateau" />
             </label>
           </div>
+
+          <label>Contact info (phone or email) *
+            <input
+              name="contact_info"
+              value={form.contact_info}
+              onChange={handleChange}
+              maxLength={150}
+              placeholder="(514) 555-0199 or you@mail.mcgill.ca"
+            />
+          </label>
 
           {isHousing && (
             <div className="mk-row">

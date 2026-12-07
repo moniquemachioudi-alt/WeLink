@@ -11,6 +11,7 @@ CREATE TABLE IF NOT EXISTS listings (
   category      ENUM('Class material', 'Electronics', 'Housing', 'Furniture') NOT NULL,
   postal_code   CHAR(7) NOT NULL,             -- 'H3A 0G4' (required when creating a listing)
   location_text VARCHAR(100),                 -- optional label, e.g. 'Plateau'
+  contact_info  VARCHAR(150) NOT NULL,        -- seller's phone number or email for out-of-app contact
   latitude      DECIMAL(9,6) NULL,            -- filled by the server from postal_code (map pins)
   longitude     DECIMAL(9,6) NULL,
   image_path    VARCHAR(255) NULL,            -- relative path, e.g. uploads/listings/abc.jpg
