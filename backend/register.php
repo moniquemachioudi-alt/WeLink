@@ -2,19 +2,30 @@
 session_start();
 include 'db_connect.php';
 
+//only alllows POST requests
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     http_response_code(405);
     exit("Invalid request method.");
 }
 
 $studentId = (int) ($_POST['studentId'] ?? 0);
+$confirmStudentId = (int) ($_POST['confirmStudentId'] ?? 0);
 $email = trim($_POST['email'] ?? '');
 $password = $_POST['password'] ?? '';
 
 if ($studentId <= 0 || empty($email) || empty($password)) {
     http_response_code(400);
-    exit("Please fill in all fields.");
-}
+    $errorMessage = "Please fill in all fields.";
+
+} elseif ($studentId !== $confirmStudentId) {
+    http_response_code(400);
+    $errorMessage = "Your student IDs do not match. Please try again.";
+
+} elseif (!str_ends_with($email, '@mail.mcgill.ca')) {
+    http_response_code(400);
+    $errorMessage = "Please use your McGill student email.";
+
+} else {
 
 $passwordHash = password_hash($password, PASSWORD_DEFAULT);
 
@@ -24,6 +35,7 @@ $sql = "INSERT INTO users
 
 $stmt = $conn->prepare($sql);
 $stmt->bind_param("iss", $studentId, $email, $passwordHash);
+
 
 try {
     if ($stmt->execute()) {
@@ -39,7 +51,7 @@ try {
     } else {
         echo "<h2>Registration failed.</h2>";
     }
-}
+}}
 
 $stmt->close();
 $conn->close();
