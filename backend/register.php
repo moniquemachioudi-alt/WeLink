@@ -39,9 +39,55 @@ try {
     } else {
         echo "<h2>Registration failed.</h2>";
     }
-    echo '<a href="/"><button>Back to Landing Page</button></a>';
 }
 
 $stmt->close();
 $conn->close();
 ?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Registration Failed</title>
+
+    <style>
+        body {
+            background-color: #fbe9e8;
+            font-family: Garamond, Georgia, serif;
+            text-align: center;
+            padding-top: 150px;
+        }
+
+        h2 {
+            color: #bd2b26;
+            font-size: 2rem;
+        }
+
+        p {
+            color: #555;
+            font-size: 1.1rem;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 11px 28px;
+            background-color: #bd2b26;
+            color: white;
+            text-decoration: none;
+            border-radius: 999px;
+            font-size: 1.1rem;
+        }
+
+        a:hover {
+            background-color: #9e221e;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>Registration Unsuccessful</h2>
+    <p><?php echo htmlspecialchars($errorMessage); ?></p>
+    <a href="/">Back to Registration</a>
+</body>
+</html>
