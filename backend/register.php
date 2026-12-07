@@ -13,35 +13,42 @@ $confirmStudentId = (int) ($_POST['confirmStudentId'] ?? 0);
 $email = trim($_POST['email'] ?? '');
 $password = $_POST['password'] ?? '';
 
+$errorMessage = '';
+
 if ($studentId <= 0 || empty($email) || empty($password)) {
-    http_response_code(400);
+    
     $errorMessage = "Please fill in all fields.";
 
 } elseif ($studentId !== $confirmStudentId) {
-    http_response_code(400);
+    
     $errorMessage = "Your student IDs do not match. Please try again.";
 
 } elseif (!str_ends_with($email, '@mail.mcgill.ca')) {
-    http_response_code(400);
+    
     $errorMessage = "Please use your McGill student email.";
 
 } else {
 
-$passwordHash = password_hash($password, PASSWORD_DEFAULT);
+    $passwordHash = password_hash($password, PASSWORD_DEFAULT);
 
-$sql = "INSERT INTO users
+    $sql = "INSERT INTO users
         (student_id, school_email, password_hash)
         VALUES (?, ?, ?)";
 
-$stmt = $conn->prepare($sql);
-$stmt->bind_param("iss", $studentId, $email, $passwordHash);
-
 
 try {
+    $stmt = $conn->prepare($sql);
+    $stmt->bind_param("iss", $studentId, $email, $passwordHash);
+    
     if ($stmt->execute()) {
-        session_regenerate_id(true);
+        
         $_SESSION['student_id'] = $studentId;
         $_SESSION['school_email'] = $email;
+
+        $stmt->close();
+        $conn->close();
+
+        session_regenerate_id(true);
         header("Location: /#/profile");
         exit();
     }
@@ -52,11 +59,14 @@ try {
     } else {
         $errorMessage = "Registration failed. Please try again.";
     }
-}}
-
-$stmt->close();
+}
+if (isset($stmt)) {
+        $stmt->close();
+    }
+}
 $conn->close();
 ?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
