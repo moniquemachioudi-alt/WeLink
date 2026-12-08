@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-
+//Yun Lei Lin 
+//Kayla Nguyen
 //import { useNavigate } from 'react-router-dom';
 
 import './LandingPage.css';
