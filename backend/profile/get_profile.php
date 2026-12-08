@@ -1,4 +1,8 @@
 <?php
+
+// Monique Machioudi
+// Yun Lei Lin
+
 require_once __DIR__ . '/../cors.php';
 require_once __DIR__ . '/../db_connect.php';
 require_once __DIR__ . '/../require_login.php';

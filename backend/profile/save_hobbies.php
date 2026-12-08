@@ -1,5 +1,9 @@
 <?php
-// <!-- POST of hobbies, enforced a maximum of 3 hobbies for the students picks -->
+
+// Monique Machioudi
+// Yun Lei Lin
+
+// <!-- POST of hobbies, makes sure its only a maximum of 3 hobbies for the students picks -->
 
 require __DIR__ . '/../require_login.php';
 require __DIR__ . '/../db_connect.php';

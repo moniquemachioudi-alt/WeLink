@@ -1,3 +1,5 @@
+/* Yun Lei Lin 
+Monique Machioudi */
 /* ================ Header ================ */
 .header {
   width: 100%;
@@ -53,7 +55,7 @@
 
 .profile-container {
   width: 100%;
-  padding: 0 36px; /* Aligns socials & buttons with the top nav bar */
+  padding: 0 36px; 
   box-sizing: border-box;
   margin: 0 auto;
 }
@@ -141,7 +143,7 @@
 .profile-oval {
   width: 205px;
   height: 240px;
-  border-radius: 42%; /* Smooth oval when width != height */
+  border-radius: 42%; 
   border: 6px solid #ffffff;
   background-color: rgba(186, 130, 72, 1);
   margin-top: -125px; /* Overlaps bottom half of the campus banner */
@@ -320,25 +322,6 @@
   font-size: 0.9rem;
   opacity: 0.95;
 }
-
-/* .major-edit-input {
-  width: auto;
-  min-width: 180px;
-  max-width: 100%;
-  box-sizing: border-box;
-  background-color: rgba(255, 255, 255, 0.18);
-  border: 1.5px solid #ffffff;
-  border-radius: 999px;
-  color: #ffffff;
-  font-family: inherit;
-  font-size: 1.1rem;
-  font-weight: 700;
-  padding: 4px 14px;
-  text-align: center;
-  outline: none;
-  margin-bottom: 4px;
-} */
-
 
 .major-edit-input {
   width: auto;

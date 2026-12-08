@@ -1,3 +1,6 @@
+/* Yun Lei Lin 
+Monique Machioudi */
+
 /* ================ Header ================ */
 :root {
   color-scheme: light;
@@ -11,7 +14,7 @@
   font-family: "Garamond", "Georgia", "Times New Roman", serif;
   display: flex;
   /* justify-content: space-between; */
-  justify-content: flex-start; /* make space between WeLink and Fall 2026 */
+  justify-content: flex-start; 
   align-items: center;
   padding: 0 36px;
   box-sizing: border-box;

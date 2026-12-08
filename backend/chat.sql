@@ -1,3 +1,5 @@
+-- Monique Machioudi
+-- Yun Lei Lin
 
 -- The chat history, everytime you hit send, you insert a row in this table. 
 

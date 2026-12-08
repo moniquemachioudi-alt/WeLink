@@ -1,5 +1,7 @@
 -- =============== THIS IS A PRE-SELECTION OF CLASSES TO BE PICKED FROM! ================
 
+-- Monique Machioudi
+-- Yun Lei Lin
 
 INSERT IGNORE INTO courses (name) VALUES 
   ('COMP-202 - FOUNDATIONS OF PROGRAMMING'),

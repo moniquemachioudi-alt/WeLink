@@ -1,9 +1,14 @@
+/* Yun Lei Lin 
+Monique Machioudi */
+
 import React, { useState, useEffect } from 'react';
 import Navbar from '../components/Navbar';
 import './Connect.css';
 import mcgillBanner from '../images/banner1.png';
 const API = '/backend';
 
+
+// for testing purposes
 // const MOCK_CANDIDATES = [
 //   {
 //     firstname: 'Mia',
@@ -56,9 +61,6 @@ function Connect() {
       .then((data) => setOutgoing(data.requests || []))
       .catch((err) => console.error('Could not load outgoing', err));
   }, []);
-
-
-
 
 
 
@@ -213,36 +215,6 @@ const handleCancel = async (studentId) => {
             </div>
           )}
 
-
-          {/* <button type="button" className="btn-accept" onClick={toggleFriends}>
-            {showFriends ? 'Hide friends' : 'See friends'}
-          </button> */}
-
-          {/* {showFriends && (
-            friends.length === 0 ? (
-              <p className="stack-empty">No friends yet</p>
-            ) : (
-              <div className="mini-card-list">
-                {friends.map((f) => (
-                  <div className="mini-card" key={f.student_id}>
-                    <div className="mini-name">{f.firstname} {f.lastname}</div>
-                    {f.major && <div className="mini-major">{f.major}</div>}
-                    <div className="mini-actions">
-                      <button
-                        type="button"
-                        className="btn-accept"
-                        onClick={() => console.log('message', f.student_id)}
-                      >
-                        Message
-                      </button>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            )
-          )} */}
-
-
         </div>
 
 
@@ -312,8 +284,6 @@ const handleCancel = async (studentId) => {
         )}
 
 
-
-
         {/* ============= On the RHS : Outgoing requests ============= */}
         <div className="right-stack">
           <div className="pill-header">Outgoing Request ({outgoing.length})</div>
@@ -336,12 +306,6 @@ const handleCancel = async (studentId) => {
             </div>
           )}
         </div>
-
-
-
-
-
-
 
       </div>
     </>

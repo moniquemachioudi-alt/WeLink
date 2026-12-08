@@ -1,3 +1,6 @@
+/* Yun Lei Lin 
+Monique Machioudi */
+
 /* ================ Background image ================ */
 .connect-page,
 .background-banner {
@@ -81,7 +84,7 @@
   overflow: hidden;
 }
 
-/* ---------------- Far-Left Panel: All Connections ---------------- */
+/* ---------------- MOST MOST - Left Panel: All Connections ---------------- */
 .friends-column {
   font-family: "Garamond", "Georgia", "Times New Roman", serif;
   overflow-y: auto;
@@ -216,7 +219,7 @@
   display: flex; 
   flex-direction: column; 
   height: 100%;
-  min-height: 0; /* Crucial: stops messages from pushing the input bar out */
+  min-height: 0; 
   /* overflow: hidden; */
 }
 
@@ -225,7 +228,7 @@
   display: flex;
   flex-direction: column;
   height: 100%;
-  min-height: 0; /* Crucial: passes the height lock down to the feed */
+  min-height: 0; 
 }
 
 
@@ -320,14 +323,14 @@
 
 /* ---------------- Message Bubbles ---------------- */
 .message-bubble {
-  max-width: 66%;               /* Caps bubble width at 2/3 of the convo window */
+  max-width: 66%;               /* capping the bubble text width at 2/3 of the convo window */
   padding: 10px 14px;
   border-radius: 16px;
   line-height: 1.4;
-  overflow-wrap: break-word;    /* Breaks long continuous words/URLs onto a new line */
+  overflow-wrap: break-word;    /* Breaking long lines into two lines*/
   word-wrap: break-word;
   word-break: break-word;
-  white-space: pre-wrap;        /* Preserves Shift+Enter line breaks */
+  white-space: pre-wrap;        /* wraping long lines */
 }
 
 .message-bubble p {

@@ -1,3 +1,6 @@
+/* Yun Lei Lin 
+Monique Machioudi */
+
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'

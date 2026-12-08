@@ -1,10 +1,9 @@
 <?php
-// <!-- THIS FILE IS ABOUT ALL THE HOBBIES AND THE SELECTED ONES FROM TEH STUDENT -->
+
+// Monique Machioudi
+// Yun Lei Lin
 
 header("Content-Type: application/json");
-
-
-
 
 
 require __DIR__ . '/../require_login.php';

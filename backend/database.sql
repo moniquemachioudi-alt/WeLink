@@ -1,4 +1,8 @@
 -- =============== THIS IS USED TO STORE EACH PERSONS INFO (ex. hobbies, classes, etc. ) ================
+
+-- Monique Machioudi
+-- Yun Lei Lin
+
 -- i.e. designed for multiple people
 
 

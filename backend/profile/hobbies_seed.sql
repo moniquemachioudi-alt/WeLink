@@ -1,4 +1,7 @@
--- =============== THIS IS A PRE-SELECTION OF HOBBIES TO BE PICKED FROM! ================
+-- =============== THIS IS A PRE-SELECTION OF HOBBIES WE CAN PICKED FROM! ================
+
+-- Monique Machioudi
+-- Yun Lei Lin
 
 INSERT IGNORE INTO hobbies (name) VALUES 
 ('GAMING'),

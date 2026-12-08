@@ -1,3 +1,8 @@
+-- Monique Machioudi
+-- Yun Lei Lin
+
+-- Preset people
+
 INSERT IGNORE INTO users (student_id, school_email, password_hash) VALUES
   (111, 'me@mail.mcgill.ca', 'xxxx'),
   (222, 'a@mail.mcgill.ca', 'yyyy'),

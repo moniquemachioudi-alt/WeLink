@@ -1,5 +1,8 @@
 <?php
 
+// Monique Machioudi
+// Yun Lei Lin
+
 header("Content-Type: application/json");
 
 // the necessities fo rthe code to run, need sto be a loggged in session

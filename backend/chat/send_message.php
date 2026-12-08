@@ -1,5 +1,8 @@
 <?php
 
+// Monique Machioudi
+// Yun Lei Lin
+
 // To ensure authetication to be able 
 require __DIR__ . '/../require_login.php'; 
 require __DIR__ . '/../db_connect.php'; 

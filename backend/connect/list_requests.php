@@ -1,4 +1,8 @@
 <?php
+
+// Monique Machioudi
+// Yun Lei Lin
+
 // Lists the Pending requests sent to you
 require __DIR__ . '/../require_login.php';
 require __DIR__ . '/../db_connect.php';

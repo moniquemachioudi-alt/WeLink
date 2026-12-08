@@ -1,9 +1,12 @@
+/* Yun Lei Lin 
+Monique Machioudi */
+
 /* ================ Background image ================ */
 .background-banner {
   background-image: url("../images/banner1.png");
   background-position: center;
   background-repeat: no-repeat;
-  background-size: 100% 100%; /* Stretches full image to fill the container */
+  background-size: 100% 100%;     /* Stretches full image to fill the container */
   width: 100%;
   min-height: calc(100vh - 66px); /* Full screen height minus the 66px header */
 }
