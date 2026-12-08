@@ -1,5 +1,5 @@
 <?php
-// Anastasia
+// Anastasia Burtovyy
 // POST /marketplace/delete_listing.php   Body: { "listing_id": 3 }
 // Only the seller can delete. It is a soft delete (status = 'Removed') so saved items don't break.
 require __DIR__ . '/bootstrap.php';   // login + database + helpers
