@@ -1,4 +1,5 @@
 <?php
+// Anastasia
 // POST /marketplace/create_listing.php
 // Body: JSON or multipart/form-data (use multipart to include a photo in field "image").
 //   title*, price*, category*, postal_code*   (category: Class material | Electronics | Housing | Furniture)
