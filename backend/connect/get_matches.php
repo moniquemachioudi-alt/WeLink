@@ -1,3 +1,4 @@
+//Monique Machioudi
 <?php
 
 // Finds students sharing a hobby or a same-term course, hides anyone you already have a 
