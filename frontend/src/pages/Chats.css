@@ -81,6 +81,72 @@
   overflow: hidden;
 }
 
+/* ---------------- Far-Left Panel: All Connections ---------------- */
+.friends-column {
+  font-family: "Garamond", "Georgia", "Times New Roman", serif;
+  overflow-y: auto;
+  min-height: 0;
+  padding: 12px;
+  border-right: 1px solid #e5e0d8;
+  background: #f7f4ef;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sidebar-section-title {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #bd2b26;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #e5e0d8;
+}
+
+.friend-card {
+  background: #ffffff;
+  border: 1px solid #e5e0d8;
+  border-radius: 12px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.friend-card.selected {
+  border-color: #bd2b26;
+  background: #fdf6f5;
+}
+
+.friend-card-name {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #222;
+}
+
+.friend-card-sub {
+  font-size: 0.8rem;
+  color: #666;
+}
+
+.say-hi-btn {
+  margin-top: 6px;
+  padding: 5px 10px;
+  border: 1px solid #bd2b26;
+  border-radius: 999px;
+  background: #fff;
+  color: #bd2b26;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  align-self: flex-start;
+}
+
+.say-hi-btn:hover {
+  background: #bd2b26;
+  color: #fff;
+}
+
+
 /* ---------------- Left Panel : Only display accepted connections ---------------- */
 .chat-sidebar {
   font-family: "Garamond", "Georgia", "Times New Roman", serif;
