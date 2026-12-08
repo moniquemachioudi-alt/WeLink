@@ -21,7 +21,7 @@ const MAX_IMAGE_BYTES    = 5 * 1024 * 1024; // 5 MB
 set_exception_handler(function ($e) {
     error_log($e);
     http_response_code(500);
-    echo json_encode(['error' => 'Server error']);
+    echo json_encode(['error' => 'Server error', 'detail' => $e->getMessage()]);
 });
 
 function fail(int $code, string $msg): void {
