@@ -1,4 +1,6 @@
 <?php
+//Yun Lei Lin
+//Monique Machioudi
 
 // authentication 
 require __DIR__ . '/../require_login.php'; 
