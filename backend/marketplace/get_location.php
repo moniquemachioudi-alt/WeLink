@@ -1,4 +1,5 @@
 <?php
+// Anastasia
 // GET /marketplace/get_location.php
 // My saved location, or { "location": null } if none yet (then ask for geolocation / postal code).
 require __DIR__ . '/bootstrap.php';   // login + database + helpers
