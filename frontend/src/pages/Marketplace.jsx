@@ -1,7 +1,8 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import './Marketplace.css';
 import Navbar from '../components/Navbar';
 import MarketplaceMap from '../components/MarketplaceMap';
+import NearMeBar from '../components/NearMeBar';
 import ListingCard from '../components/ListingCard';
 import ListingModal from '../components/ListingModal';
 import CreateListingModal from '../components/CreateListingModal';
@@ -16,9 +17,14 @@ function Marketplace() {
   const [picks, setPicks] = useState([]);          // "Today's Picks"
   const [listings, setListings] = useState([]);    // the grid under the picks
   const [pins, setPins] = useState([]);            // markers on the map
-  const [origin, setOrigin] = useState(null);      // where I am (blue pin), null if unknown
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [notice, setNotice] = useState('');        // one-time message, e.g. "posted without a map pin"
+
+  // ----- where am I, and how far do I want to look? -----
+  const [location, setLocation] = useState(null);       // { postal_code, latitude, longitude, source } or null
+  const [locationReady, setLocationReady] = useState(false); // true once the server has answered
+  const [radius, setRadius] = useState('10');            // km, '' = any distance
 
   // ----- filters (changing any of these reloads the grid + the map) -----
   const [view, setView] = useState('browse');      // 'browse' | 'mine' | 'saved'
@@ -26,28 +32,47 @@ function Marketplace() {
   const [searchText, setSearchText] = useState(''); // what is typed in the box
   const [q, setQ] = useState('');                  // what was actually searched (after pressing Enter)
   const [sort, setSort] = useState('newest');
-  const [maxKm, setMaxKm] = useState('');
   const [refreshKey, setRefreshKey] = useState(0); // bump to force a reload
 
   // ----- pop-ups -----
   const [selected, setSelected] = useState(null);  // listing open in the details pop-up
   const [showCreate, setShowCreate] = useState(false);
-
-  // ----- location -----
-  const [hasLocation, setHasLocation] = useState(null); // null = still checking
-  const [postalInput, setPostalInput] = useState('');
-  const [locationError, setLocationError] = useState('');
+  const [focusId, setFocusId] = useState(null);    // listing the map should zoom to (the one just created)
 
   const refresh = () => setRefreshKey((k) => k + 1);
 
-  // ===== 1. Runs ONCE each time the page loads or is refreshed: new random picks + do we know where I am? =====
+  // The distance only applies once we know where the student is
+  const effectiveKm = location ? radius : '';
+  const locationKey = location ? `${location.latitude},${location.longitude}` : '';
+
+  // memo: the map redraws only when the location really changes
+  const origin = useMemo(
+    () => (location ? { lat: Number(location.latitude), lng: Number(location.longitude) } : null),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [locationKey]
+  );
+
+  // ===== 1. Once, when the page opens: where am I? =====
   useEffect(() => {
-    market.getTodaysPicks().then((d) => setPicks(d.listings)).catch((e) => console.error(e));
-    market.getMyLocation().then((d) => setHasLocation(!!d.location)).catch(() => setHasLocation(false));
+    market.getMyLocation()
+      .then((d) => setLocation(d.location))
+      .catch((err) => setError(err.message))
+      .finally(() => setLocationReady(true));
   }, []);
 
-  // ===== 2. Runs whenever a filter changes: reload the grid and the map pins =====
+  // ===== 2. Today's Picks: new random picks on every page load / refresh (and when the area changes) =====
   useEffect(() => {
+    if (!locationReady) return;
+    let ignore = false;
+    market.getTodaysPicks({ max_km: effectiveKm })
+      .then((d) => { if (!ignore) setPicks(d.listings); })
+      .catch((e) => console.error(e));
+    return () => { ignore = true; };
+  }, [locationReady, effectiveKm, locationKey]);
+
+  // ===== 3. Whenever a filter changes: reload the grid and the map pins =====
+  useEffect(() => {
+    if (!locationReady) return;
     let ignore = false; // if the filters change again before this answer arrives, throw this answer away
 
     async function load() {
@@ -59,13 +84,12 @@ function Marketplace() {
           setPins(data.listings.filter((l) => l.latitude != null));
         } else {
           const [data, pinData] = await Promise.all([
-            market.getListings({ q, category, sort, max_km: maxKm }),
-            market.getPins({ q, category, max_km: maxKm }),
+            market.getListings({ q, category, sort, max_km: effectiveKm }),
+            market.getPins({ q, category, max_km: effectiveKm }),
           ]);
           if (ignore) return;
           setListings(data.listings);
           setPins(pinData.listings);
-          setOrigin(pinData.origin);
         }
         setError('');
       } catch (err) {
@@ -77,11 +101,11 @@ function Marketplace() {
 
     load();
     return () => { ignore = true; };
-  }, [view, category, q, sort, maxKm, refreshKey, hasLocation]);
+  }, [locationReady, view, category, q, sort, effectiveKm, locationKey, refreshKey]);
 
   // ===== sidebar actions =====
   const goBrowseAll = () => {
-    setView('browse'); setCategory(''); setQ(''); setSearchText(''); setSort('newest'); setMaxKm('');
+    setView('browse'); setCategory(''); setQ(''); setSearchText(''); setSort('newest');
   };
 
   const handleSearch = (e) => {
@@ -94,6 +118,37 @@ function Marketplace() {
     setView('browse');
     setCategory(c === category ? '' : c); // clicking the active category again clears it
   };
+
+  // ===== location actions (used by the bar at the top) =====
+  const reloadLocation = async () => {
+    const d = await market.getMyLocation();
+    setLocation(d.location);
+  };
+
+  const handleSavePostal = async (postal) => {
+    const normalized = market.normalizePostalCode(postal);
+    if (!normalized) throw new Error('Please enter a valid Canadian postal code, like H3A 0G4');
+    const spot = await market.lookupPostalCode(normalized); // the browser looks the code up; null if nobody knows it
+    await market.setMyLocation({ postal_code: normalized, ...(spot || {}) });
+    await reloadLocation();
+  };
+
+  const handleUseGps = () =>
+    new Promise((resolve, reject) => {
+      if (!navigator.geolocation) return reject(new Error('Your browser cannot share its location'));
+      navigator.geolocation.getCurrentPosition(
+        async (pos) => {
+          try {
+            await market.setMyLocation({ latitude: pos.coords.latitude, longitude: pos.coords.longitude });
+            await reloadLocation();
+            resolve();
+          } catch (err) {
+            reject(err);
+          }
+        },
+        () => reject(new Error('Location permission was denied. Type your postal code instead.'))
+      );
+    });
 
   // ===== listing actions =====
   // change one listing everywhere it appears (picks, grid, open pop-up) without reloading
@@ -125,7 +180,7 @@ function Marketplace() {
   };
 
   const handleDelete = async (listing) => {
-    if (!window.confirm('Delete this listing?')) return;
+    if (!window.confirm('Delete this listing? This cannot be undone.')) return;
     try {
       await market.deleteListing(listing.listing_id);
       setPicks((prev) => prev.filter((l) => l.listing_id !== listing.listing_id));
@@ -136,47 +191,23 @@ function Marketplace() {
     }
   };
 
-  const handleCreated = () => {
+  const handleCreated = (res) => {
     setShowCreate(false);
-    setView('mine'); // show the student their new listing
+    setView('mine'); // show the student their new listing...
+    setFocusId(res?.listing?.listing_id ?? null); // ...and zoom the map to its new pin
+    setNotice(res?.warning || '');
     refresh();
   };
 
-  // ===== location actions =====
-  const savePostalCode = async (e) => {
-    e.preventDefault();
-    setLocationError('');
-    try {
-      await market.setMyLocation({ postal_code: postalInput });
-      setHasLocation(true);
-    } catch (err) {
-      setLocationError(err.message);
-    }
-  };
-
-  const useMyPosition = () => {
-    setLocationError('');
-    if (!navigator.geolocation) return setLocationError('Your browser cannot share its location');
-    navigator.geolocation.getCurrentPosition(
-      async (pos) => {
-        try {
-          await market.setMyLocation({ latitude: pos.coords.latitude, longitude: pos.coords.longitude });
-          setHasLocation(true);
-        } catch (err) {
-          setLocationError(err.message);
-        }
-      },
-      () => setLocationError('Location permission was denied. Type your postal code instead.')
-    );
-  };
-
-  const reshufflePicks = () => market.getTodaysPicks().then((d) => setPicks(d.listings));
+  const reshufflePicks = () => market.getTodaysPicks({ max_km: effectiveKm }).then((d) => setPicks(d.listings));
 
   const title =
     view === 'mine' ? 'My listings' :
     view === 'saved' ? 'Saved' :
     q ? `Results for “${q}”` :
     category ? category : 'Browse all';
+
+  const nearText = location && effectiveKm && view === 'browse' ? ` within ${effectiveKm} km` : '';
 
   return (
     <>
@@ -225,42 +256,49 @@ function Marketplace() {
 
         {/* ================ MAIN ================ */}
         <main className="mk-main">
-          {hasLocation === false && (
-            <div className="mk-location-box">
-              <strong>Where are you?</strong> We use it to show what is near you.
-              <form onSubmit={savePostalCode}>
-                <input
-                  value={postalInput}
-                  onChange={(e) => setPostalInput(e.target.value)}
-                  placeholder="Postal code, e.g. H3A 0G4"
-                  maxLength={7}
-                />
-                <button type="submit" className="mk-btn small">Save</button>
-                <button type="button" className="mk-btn small ghost" onClick={useMyPosition}>Use my current location</button>
-              </form>
-              {locationError && <p className="mk-error">{locationError}</p>}
+          {/* ----- WHERE AM I + HOW FAR TO LOOK ----- */}
+          {locationReady && (
+            <NearMeBar
+              location={location}
+              radius={radius}
+              onRadiusChange={setRadius}
+              onSavePostal={handleSavePostal}
+              onUseGps={handleUseGps}
+            />
+          )}
+
+          {notice && (
+            <div className="mk-notice">
+              <span>{notice}</span>
+              <button type="button" onClick={() => setNotice('')} aria-label="Dismiss">×</button>
             </div>
           )}
 
-          {/* ----- MAP AT THE TOP ----- */}
-          <MarketplaceMap pins={pins} origin={origin} onSelectPin={(id) => {
-            const found = listings.find((l) => l.listing_id === id) || picks.find((l) => l.listing_id === id);
-            if (found) setSelected(found);
-          }} />
+          {/* ----- MAP AT THE TOP: pins + the search radius ----- */}
+          <MarketplaceMap
+            pins={pins}
+            origin={origin}
+            radiusKm={view === 'browse' && location && radius ? Number(radius) : null}
+            focusId={focusId}
+            onSelectPin={(id) => {
+              const found = listings.find((l) => l.listing_id === id) || picks.find((l) => l.listing_id === id);
+              if (found) setSelected(found);
+            }}
+          />
 
           {/* ----- TODAY'S PICKS (new random picks on every page refresh) ----- */}
           {view === 'browse' && !category && !q && (
             <section>
               <div className="mk-section-head">
-                <h2>Today’s Picks</h2>
+                <h2>Today’s Picks{nearText}</h2>
                 <button type="button" className="mk-link" onClick={reshufflePicks}>↻ Shuffle</button>
               </div>
               {picks.length === 0 ? (
-                <p className="mk-empty">No picks yet. Be the first to create a listing!</p>
+                <p className="mk-empty">No picks here yet. Try a bigger distance, or create a listing!</p>
               ) : (
                 <div className="mk-grid">
                   {picks.map((l) => (
-                    <ListingCard key={l.listing_id} listing={l} onOpen={setSelected} onToggleSave={handleToggleSave} />
+                    <ListingCard key={l.listing_id} listing={l} onOpen={setSelected} onToggleSave={handleToggleSave} onDelete={handleDelete} />
                   ))}
                 </div>
               )}
@@ -270,20 +308,14 @@ function Marketplace() {
           {/* ----- RESULTS ----- */}
           <section>
             <div className="mk-section-head">
-              <h2>{title}</h2>
+              <h2>{title}{view === 'browse' ? nearText : ''}</h2>
               {view === 'browse' && (
                 <div className="mk-filters">
                   <select value={sort} onChange={(e) => setSort(e.target.value)} aria-label="Sort">
                     <option value="newest">Newest</option>
                     <option value="price_asc">Price: low to high</option>
                     <option value="price_desc">Price: high to low</option>
-                    <option value="distance" disabled={!hasLocation}>Nearest first</option>
-                  </select>
-                  <select value={maxKm} onChange={(e) => setMaxKm(e.target.value)} aria-label="Distance" disabled={!hasLocation}>
-                    <option value="">Any distance</option>
-                    <option value="2">Within 2 km</option>
-                    <option value="5">Within 5 km</option>
-                    <option value="10">Within 10 km</option>
+                    <option value="distance" disabled={!location}>Nearest first</option>
                   </select>
                 </div>
               )}
@@ -294,12 +326,14 @@ function Marketplace() {
               <p className="mk-empty">Loading…</p>
             ) : listings.length === 0 ? (
               <p className="mk-empty">
-                {view === 'mine' ? 'You have no listings yet.' : view === 'saved' ? 'Nothing saved yet.' : 'No listings found.'}
+                {view === 'mine' ? 'You have no listings yet.' :
+                 view === 'saved' ? 'Nothing saved yet.' :
+                 'No listings found here. Try a bigger distance.'}
               </p>
             ) : (
               <div className="mk-grid">
                 {listings.map((l) => (
-                  <ListingCard key={l.listing_id} listing={l} onOpen={setSelected} onToggleSave={handleToggleSave} />
+                  <ListingCard key={l.listing_id} listing={l} onOpen={setSelected} onToggleSave={handleToggleSave} onDelete={handleDelete} />
                 ))}
               </div>
             )}

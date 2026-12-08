@@ -1,21 +1,46 @@
 import React, { useState } from 'react';
-import { imageSrc, formatPrice, CATEGORY_ICONS, linkWithSeller } from '../api/marketplace';
+import { imageSrc, formatPrice, CATEGORY_ICONS } from '../api/marketplace';
 
-// Pop-up with the full listing. Buyers can save it or link with the seller; sellers can mark it sold or delete it.
+// Helper to render clickable mailto: / tel: links when a phone or email is detected
+function ContactDisplay({ value }) {
+  const text = (value || '').trim();
+  if (!text) return <span className="mk-contact-value">No contact info provided</span>;
+
+  const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(text);
+  const digits = text.replace(/[^\d+]/g, '');
+  const isPhone = !isEmail && /^[+\d][\d\s().-]{6,}$/.test(text) && digits.replace(/\D/g, '').length >= 7;
+
+  if (isEmail) {
+    return (
+      <a className="mk-contact-link" href={`mailto:${text}`}>
+        ✉️ {text}
+      </a>
+    );
+  }
+  if (isPhone) {
+    return (
+      <a className="mk-contact-link" href={`tel:${digits}`}>
+        📞 {text}
+      </a>
+    );
+  }
+  return <span className="mk-contact-value">💬 {text}</span>;
+}
+
+// Pop-up with the full listing. Buyers see the seller's contact info for out-of-app coordination and can save the item.
 function ListingModal({ listing, onClose, onToggleSave, onSetStatus, onDelete }) {
-  const [linkMsg, setLinkMsg] = useState('');
+  const [copied, setCopied] = useState(false);
   const src = imageSrc(listing.image_url);
+  const contact = (listing.contact_info || '').trim();
 
-  const handleLink = async () => {
+  const handleCopy = async () => {
+    if (!contact) return;
     try {
-      const data = await linkWithSeller(listing.seller_id);
-      setLinkMsg(
-        data.status === 'Accepted' ? 'You are now linked!' :
-        data.status === 'Pending' ? 'Request sent, they will see it in Connect.' :
-        `Status: ${data.status}`
-      );
-    } catch (err) {
-      setLinkMsg(err.message);
+      await navigator.clipboard.writeText(contact);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // ignore clipboard errors on non-HTTPS origins
     }
   };
 
@@ -48,6 +73,18 @@ function ListingModal({ listing, onClose, onToggleSave, onSetStatus, onDelete })
           {listing.description && <p className="mk-modal-desc">{listing.description}</p>}
           <div className="mk-modal-seller">Sold by {listing.is_mine ? 'you' : listing.seller_name}</div>
 
+          <div className="mk-contact-card">
+            <div className="mk-contact-label">Contact seller to buy</div>
+            <div className="mk-contact-row">
+              <ContactDisplay value={contact} />
+              {contact && (
+                <button type="button" className="mk-copy-btn" onClick={handleCopy}>
+                  {copied ? '✓ Copied' : 'Copy'}
+                </button>
+              )}
+            </div>
+          </div>
+
           <div className="mk-modal-actions">
             {listing.is_mine ? (
               <>
@@ -56,18 +93,14 @@ function ListingModal({ listing, onClose, onToggleSave, onSetStatus, onDelete })
                 ) : (
                   <button type="button" className="mk-btn" onClick={() => onSetStatus(listing, 'Active')}>Re-activate</button>
                 )}
-                <button type="button" className="mk-btn danger" onClick={() => onDelete(listing)}>Delete</button>
+                <button type="button" className="mk-btn danger" onClick={() => onDelete(listing)}>🗑 Delete listing</button>
               </>
             ) : (
-              <>
-                <button type="button" className="mk-btn" onClick={handleLink}>Link with seller</button>
-                <button type="button" className="mk-btn ghost" onClick={() => onToggleSave(listing)}>
-                  {listing.saved ? '♥ Saved' : '♡ Save'}
-                </button>
-              </>
+              <button type="button" className="mk-btn ghost" onClick={() => onToggleSave(listing)}>
+                {listing.saved ? '♥ Saved' : '♡ Save'}
+              </button>
             )}
           </div>
-          {linkMsg && <p className="mk-note">{linkMsg}</p>}
         </div>
       </div>
     </div>

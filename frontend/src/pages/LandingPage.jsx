@@ -21,6 +21,7 @@ function LandingPage() {
   const [isRegisterMode, setIsRegisterMode] = useState(false);
   const [email, setEmail] = useState('');
   const [studentId, setStudentId] = useState('');
+  const [confirmStudentId, setConfirmStudentId] = useState('');
   const [password, setPassword] = useState('');
 
   // const navigate = useNavigate();
@@ -83,14 +84,16 @@ function LandingPage() {
                 method="POST"
                 >
                   <input
-                  type="email"
-                  name="email"
-                  placeholder="McGill email"
-                  className="auth-input"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  required
-                  />
+                    type="email"
+                    name="email"
+                    placeholder="McGill email"
+                    className="auth-input"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    pattern={isRegisterMode ? "[a-zA-Z0-9._%+-]+@mail\\.mcgill\\.ca" : undefined}
+                    title="Please use your @mail.mcgill.ca email address."
+                    required
+                    />
                   <input
                   type="text"
                   name="studentId"
@@ -100,6 +103,17 @@ function LandingPage() {
                   onChange={(e) => setStudentId(e.target.value)}
                   required
                   />
+                  {isRegisterMode && (
+                    <input
+                      type="text"
+                      name="confirmStudentId"
+                      placeholder="Confirm Student ID"
+                      className="auth-input"
+                      value={confirmStudentId}
+                      onChange={(e) => setConfirmStudentId(e.target.value)}
+                      required
+                    />
+                  )}
                   <input
                   type="password"
                   name="password"
