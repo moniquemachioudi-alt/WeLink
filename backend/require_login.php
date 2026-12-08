@@ -1,4 +1,6 @@
 <?php
+//Kayla Nguyen
+//needed for testing when we didn't have the common server
 require_once __DIR__ . '/cors.php';
 header('Content-Type: application/json');
 if (session_status() === PHP_SESSION_NONE) {
