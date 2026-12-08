@@ -1,3 +1,4 @@
+// Anastasia Burtovyy
 import React, { useState, useEffect, useMemo } from 'react';
 import './Marketplace.css';
 import Navbar from '../components/Navbar';
