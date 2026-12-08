@@ -1,3 +1,5 @@
+//Yun Lei Lin
+//Kayla Nguyen
 import React, { useState } from 'react';
 import { NavLink } from 'react-router-dom';
 import './Navbar.css';
