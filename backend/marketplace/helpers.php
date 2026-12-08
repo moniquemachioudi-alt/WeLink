@@ -1,5 +1,5 @@
 <?php
-// Anastasia
+// Anastasia Burtovyy
 // Shared helpers for the marketplace endpoints.
 // Loaded by bootstrap.php, which every endpoint includes. Don't include it directly.
 
