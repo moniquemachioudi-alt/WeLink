@@ -1,5 +1,6 @@
 -- =============== THIS IS USED TO STORE EACH PERSONS INFO (ex. hobbies, classes, etc. ) ================
 -- i.e. designed for multiple people
+--Monique Machioudi--
 
 
 -- Users Table for Login -- 
