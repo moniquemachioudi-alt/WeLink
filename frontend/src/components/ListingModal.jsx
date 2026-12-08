@@ -1,3 +1,4 @@
+// Anastasia Burtovyy
 import React, { useState } from 'react';
 import { imageSrc, formatPrice, CATEGORY_ICONS } from '../api/marketplace';
 
