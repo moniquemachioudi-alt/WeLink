@@ -1,5 +1,5 @@
-
 <?php
+//Kayla Nguyen 261241747
 require_once 'cors.php';
 session_start();
 
