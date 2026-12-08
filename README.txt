@@ -5,7 +5,8 @@ https://fall2026-comp307-group16.cs.mcgill.ca/
 
 AI statement:
 Used AI for the Leaflet map functionality in marketplace.
-Used AI for edge case and error handling. Namely, 
+Used AI for edge case and error handling. Namely, "ini_set('display_errors', 1);
+error_reporting(E_ALL); and http_response_code(401);" in login.php
 
 Table of contributors
 
@@ -13,7 +14,7 @@ Name                 | Student ID                 | Description of tasks
 -------------------- |--------------------------------------------------------------------------------------------- 
 Kayla Nguyen         | 261241747                  | Backend: Registration, login, logout, session handling,
                                                   | deployed website on common server, 
-                                                  | connected backend elements to Landing Page and NavBar.
+                                                  | connected backend elements to Landing Page and NavBar. 
 --------------------   ---------------------------|-----------------------------------------------------------------                    
 Yun Lei Lin          | 261100786                  | Frontend: implemented the React user interface, 
                                                   | page layouts, navigation, and frontend integration 
